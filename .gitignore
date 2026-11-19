@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments and secrets (API keys live in .env)
+.venv/
+venv/
+env/
+.env
+
+# Data stays out of git (see data/README.md); only the toy samples are committed
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/annotation/*
+!data/annotation/.gitkeep
+
+# Raw API replies, per-word model outputs, model files
+cache/
+models/
+*.pkl
+*.joblib
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

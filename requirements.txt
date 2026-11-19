@@ -1,0 +1,9 @@
+# Needed now
+jieba>=0.42.1      # Chinese word segmentation (the tokenizer falls back to single characters without it)
+pytest>=7.0        # tests
+
+# Add a package here when your part starts to need it, for example:
+#   numpy, scipy, statsmodels    metrics, bootstrap, Wilcoxon and McNemar tests
+#   scikit-learn                 TF-IDF features, logistic regression
+#   torch, transformers          zero-shot scoring and open classifiers (on Colab)
+#   requests                     commercial detector APIs
