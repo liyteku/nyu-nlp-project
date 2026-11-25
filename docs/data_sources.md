@@ -2,6 +2,8 @@
 
 Human text must be older than ChatGPT, so every human post needs a date before 30 November 2022: the day it was posted or, when a source has no dates for single posts, the date by which the corpus was already public. Raw files go in `data/raw/<source>/` and are never committed (see [../data/README.md](../data/README.md)).
 
+`python scripts/fetch_all.py` downloads every source below with one script per source (`scripts/fetch/`), skipping files already on disk. The GitHub files are fetched from pinned commits, so a fresh download is byte-identical to the team's copy. The Reddit comments come from a live archive and may differ when fetched again, so the usual way to get the data is to unzip the team's shared copy of `data/raw/`.
+
 Availability was checked on 18 November 2026. "Downloaded" means the file was fetched and inspected that day; "page seen" means the hosting page listed the files but we still have to download them ourselves.
 
 ## Candidate counts
@@ -104,7 +106,7 @@ Update this table as the work goes on.
 
 | Source | Downloaded | Loader written | Candidates filtered | Screened | Owner |
 |---|---|---|---|---|---|
-| weibo_senti_100k | | | | | Lewis |
-| reddit_china_irl | | | | | Lewis |
-| calvillo2020 | | | n/a | n/a | Lewis |
-| beep, nsmc, kote | | | | | Lewis, with the Korean-speaking member |
+| weibo_senti_100k | 20 Nov | | | | Lewis |
+| reddit_china_irl | 20 Nov: first 3 days of each month, Jan 2020 – Nov 2022, 263,861 comments (`scripts/fetch/reddit.py`) | | | | Lewis |
+| calvillo2020 | 20 Nov | | n/a | n/a | Lewis |
+| beep, nsmc, kote | 20 Nov | | | | Lewis, with the Korean-speaking member |

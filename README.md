@@ -49,6 +49,7 @@ Raw and processed data are not in this repository (see [data/README.md](data/REA
 | `csdetect/offtheshelf/` | The existing detectors we evaluate (stubs) | Gunn |
 | `csdetect/evaluation/` | Splits, metrics, statistics, agreement (stubs); simple baselines (written) | Gunn |
 | `scripts/check_samples.py` | Validate a data file and show where each text switches | shared |
+| `scripts/fetch_all.py`, `scripts/fetch/` | Download every raw source (one script per source) | shared |
 | `tests/` | pytest tests | everyone |
 | `data/` | `raw/`, `processed/` and `annotation/` stay out of git; `samples/` has toy examples | |
 | `results/` | Detector scores by record id, and result tables | Gunn |
@@ -69,6 +70,7 @@ pip install -r requirements.txt
 
 python -m pytest                       # run the tests
 python scripts/check_samples.py        # check the toy data
+python scripts/fetch_all.py            # download any raw data you are missing
 ```
 
 Run commands from the repository root. The trigram-LM tests are skipped until `TrigramLM.fit` is written.
