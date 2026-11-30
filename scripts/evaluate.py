@@ -1,4 +1,4 @@
-"""Evaluate every scored detector (HANDOVER.md, step 9; docs/research_plan.md, section 9).
+"""Evaluate every scored detector (docs/research_plan.md, section 9).
 
     python scripts/evaluate.py --split dev
     python scripts/evaluate.py --split test --final     # the one final run

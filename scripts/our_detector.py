@@ -1,4 +1,4 @@
-"""Train and evaluate our detector, its ablation, the baselines and the probes (HANDOVER.md, step 8).
+"""Train and evaluate our detector, its ablation, the baselines and the probes.
 
     python scripts/our_detector.py             # train on Block A train, tune and report on dev
     python scripts/our_detector.py --final     # also score the test split with the frozen settings

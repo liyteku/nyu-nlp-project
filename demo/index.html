@@ -106,7 +106,7 @@
 <main>
   <header>
     <h1>Is this comment AI-written?</h1>
-    <p>Our fine-tuned detector for short Chinese–English social-media posts. Paste one text, or many comments one per line.</p>
+    <p>Our detector for short Chinese–English social-media posts, trained on four platforms and AI texts by ten model families. Paste one text, or many comments one per line.</p>
   </header>
 
   <section class="card" aria-label="Input">
@@ -145,11 +145,11 @@
 
   <details>
     <summary>How to read the numbers</summary>
-    <p><b>AI probability</b> is the detector's score mapped to a probability on our dev posts, about half of which are AI-written. It assumes that half-and-half mix: where AI comments are rarer, a high number is less certain than it looks.</p>
-    <p id="thresholds"><b>Verdicts</b> use the thresholds of our paper, set on human Chinese-only posts: <i>possibly AI</i> flags about 5% of human posts, <i>likely AI</i> about 1%; below them a text is <i>uncertain</i> or <i>likely human</i>.</p>
-    <p><b>Where it works.</b> The detector was trained and tested on short Weibo- and Reddit-style posts and comments, most of the AI ones written by DeepSeek-V4.1-Flash. There it separates human from AI posts almost perfectly (AUROC 0.99). On other platforms, other models and other genres it is weaker, very short texts are hard for any detector, and it reads only the first 160 tokens. Use it as a screening signal, never as proof that a person used AI.</p>
+    <p><b>AI probability</b> is the detector's score mapped to a probability on our dev texts, with human and AI texts weighted equally, as if half of all texts were AI-written. Where AI comments are rarer, a high number is less certain than it looks.</p>
+    <p id="thresholds"><b>Verdicts</b> use the thresholds of our paper, set on human dev texts of the four platforms, each weighted equally: <i>possibly AI</i> flags about 5% of human texts, <i>likely AI</i> about 1%; below them a text is <i>uncertain</i> or <i>likely human</i>.</p>
+    <p id="where"><b>Where it works.</b> The detector was trained on Weibo posts, r/China_irl comments, Xiaohongshu notes and Weibo replies, with AI texts by ten model families (DeepSeek, Qwen, GPT, Gemini, GLM, Kimi, MiniMax, Hunyuan, Llama, Mistral) and by older local models. On other platforms, other models and other genres it is weaker, very short texts are hard for any detector, and it reads only the first 160 tokens. Use it as a screening signal, never as proof that a person used AI.</p>
   </details>
-  <footer>CSCI-UA 0469 · Group 32 · runs locally; texts you paste are not stored. Examples are real texts drawn at random from our dev data: human posts, comments, notes and reviews from Weibo, Reddit, Xiaohongshu, Douban and a student forum, and AI texts by 20 models (DeepSeek, Qwen, InternLM, Gemma, GPT, Claude, Gemini, GLM), with and without English.</footer>
+  <footer>CSCI-UA 0469 · Group 32 · runs locally; texts you paste are not stored. Examples are real texts drawn at random from our data: human and AI-written posts, comments, notes and replies from Weibo, Reddit and Xiaohongshu, by more than twenty models, with and without English; after the final test, also Douban reviews, student-forum sentences and texts by Claude and Seed, which the detector never saw in training.</footer>
 </main>
 
 <script>
@@ -379,9 +379,9 @@ async function loadInfo() {
     $("thresholds").innerHTML = "";
     $("thresholds").append(
       el("b", "", "Verdicts"),
-      document.createTextNode(" use the thresholds of our paper, set on human Chinese-only posts: "),
+      document.createTextNode(" use the thresholds of our paper, set on human dev texts of the four platforms, each weighted equally: "),
       el("i", "", "possibly AI"),
-      document.createTextNode(" from " + pct(t.possibly_ai.probability) + " up flags about 5% of human posts, "),
+      document.createTextNode(" from " + pct(t.possibly_ai.probability) + " up flags about 5% of human texts, "),
       el("i", "", "likely AI"),
       document.createTextNode(" from " + pct(t.likely_ai.probability) + " up about 1%. Below the first line a text is "),
       el("i", "", "uncertain"),
@@ -389,7 +389,15 @@ async function loadInfo() {
       el("i", "", "likely human"),
       document.createTextNode(" under it."),
     );
-  } catch (err) { /* the static sentence stays */ }
+    const r = info.results || {};
+    if (r.test_auroc != null) {
+      const parts = ["AUROC " + r.test_auroc.toFixed(2) + " on test texts of the four platforms"];
+      if (r.test_auroc_held_out != null) parts.push(r.test_auroc_held_out.toFixed(2) + " on texts by Claude and Seed, which it never saw");
+      if (r.test_douban_auroc != null) parts.push(r.test_douban_auroc.toFixed(2) + " on Douban film reviews");
+      if (r.test_cred_auroc != null) parts.push(r.test_cred_auroc.toFixed(2) + " on the C-ReD benchmark");
+      $("where").append(document.createTextNode(" Results of the one test run: " + parts.join(", ") + " (1 is perfect, 0.5 is chance)."));
+    }
+  } catch (err) { /* the static sentences stay */ }
 }
 
 $("mode-single").addEventListener("click", () => setMode(false));

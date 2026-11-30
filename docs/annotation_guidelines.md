@@ -53,7 +53,7 @@ Decisions made while screening (they apply to the rule and to every judge):
 - A word used as part of a name does not count, even if it is an ordinary word on its own ("Range Rover", "singapore river", "steam deck").
 - Single advertising, prize and sales posts by brand accounts are not casual messages: they stay out of Block A (filter `promo`).
 
-### Procedure (HANDOVER.md, decision 4)
+### Procedure
 
 Screening is no longer done by two people by hand. A fixed rule assigns the level (`cs_level` in `csdetect/data/candidates.py`), independent judges label samples, and the rule is corrected where they disagree. The judges are Claude subagents that see only the post id and the normalized text, read the post texts as data, label them with the instructions of this section, and never see the rule's level. Their labels decide nothing about provenance.
 

@@ -27,8 +27,8 @@ are the published ones and are checked on the dev split.
 Scoring models: ``Qwen/Qwen2.5-1.5B`` and, as the performer of Binoculars,
 ``Qwen/Qwen2.5-1.5B-Instruct``, as in the plan; and a second pair from
 another family, because one of our generators is a Qwen model and a
-same-family scoring model may have an advantage (HANDOVER.md, section 3,
-item 2). The scoring model is reported with every result. Published
+same-family scoring model may have an advantage (docs/detectors.md). The
+scoring model is reported with every result. Published
 thresholds do not carry over to another scoring model: all thresholds are
 set on our dev split.
 

@@ -6,7 +6,7 @@ corpus older than ChatGPT. The filters remove posts whose format would let
 a detector tell human from AI text without reading the content (news and
 share posts, bot messages, encoding damage), and posts that are not
 Simplified Chinese. Posts that fail a filter can still go into the
-language-model pool (HANDOVER.md, sections 4 and 5, step 4).
+language-model pool (scripts/build_data.py).
 
 ``format_reasons`` returns every reason that applies to one post, so that
 the counts of dropped posts can be reported per reason.

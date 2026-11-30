@@ -1,4 +1,4 @@
-"""Score every record of a split with the off-the-shelf detectors (HANDOVER.md, step 7).
+"""Score every record of a split with the off-the-shelf detectors.
 
     python scripts/score_detectors.py --split dev                     # all detectors
     python scripts/score_detectors.py --split dev --only zero_shot --scoring qwen25
@@ -56,7 +56,7 @@ def save(name: str, ids: list[str], scores: list, meta: dict, split: str,
     """Add the scores to results/scores/<name>.jsonl, and the run's details to
     results/scores/meta.json under the detector and the split, with how many texts got a
     score. With ``provenance`` (dev only), also record the direction check: AI texts must
-    get the higher mean score (HANDOVER.md, step 7)."""
+    get the higher mean score."""
     n_scored = sum(s is not None for s in scores)
     meta = {**meta, "texts": len(scores), "scored": n_scored}
     if provenance is not None:

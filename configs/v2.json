@@ -1,0 +1,50 @@
+{
+  "_comment": "v2 (docs/v2_plan.md): multi-corpus, balanced detector. Written before any v2 text was generated or any v2 detector trained.",
+  "openrouter": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "token_env": "OPENROUTER_API_KEY",
+    "budget_usd": 6.0
+  },
+  "describer": "deepseek-v4.1-flash",
+  "models": {
+    "deepseek-v4.1-flash": {"api_model": "deepseek/deepseek-v4.1-flash", "family": "DeepSeek", "role": "train",
+                            "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "qwen3.8-flash": {"api_model": "qwen/qwen3.8-flash", "family": "Qwen", "role": "train",
+                      "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "glm-5.3-flash": {"api_model": "z-ai/glm-5.3-flash", "family": "GLM", "role": "train",
+                      "extra_body": {"reasoning": {"effort": "low", "exclude": true}, "usage": {"include": true}}},
+    "kimi-k2.5": {"api_model": "moonshotai/kimi-k2.5", "family": "Kimi", "role": "train",
+                  "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "minimax-m3.1-flash": {"api_model": "minimax/minimax-m3.1-flash", "family": "MiniMax", "role": "train", "max_tokens": 2000,
+                           "extra_body": {"reasoning": {"effort": "low", "exclude": true}, "usage": {"include": true}}},
+    "hy4-flash": {"api_model": "tencent/hy4-flash", "family": "Hunyuan", "role": "train",
+                  "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "gpt-6-luna": {"api_model": "openai/gpt-6-luna", "family": "GPT", "role": "train",
+                   "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "gemini-3.5-flash-lite": {"api_model": "google/gemini-3.5-flash-lite", "family": "Gemini", "role": "train",
+                              "extra_body": {"reasoning": {"effort": "low", "exclude": true}, "usage": {"include": true}}},
+    "llama-4-scout": {"api_model": "meta-llama/llama-4-scout", "family": "Llama", "role": "train",
+                      "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "mistral-small-2603": {"api_model": "mistralai/mistral-small-2603", "family": "Mistral", "role": "train",
+                           "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "claude-haiku-5.5": {"api_model": "anthropic/claude-haiku-5.5", "family": "Claude", "role": "held_out",
+                         "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}},
+    "seed-2.0-mini": {"api_model": "bytedance-seed/seed-2.0-mini", "family": "Seed (Doubao)", "role": "held_out",
+                      "extra_body": {"reasoning": {"enabled": false}, "usage": {"include": true}}}
+  },
+  "held_out_families": ["anthropic", "claude", "bytedance", "doubao", "seed"],
+  "split": {"train": 0.6, "dev": 0.2, "test": 0.2, "seed": 2026},
+  "generation": {
+    "seed": 2026,
+    "max_tokens": 600,
+    "groups": {"weibo": 2400, "reddit": 1500, "xhs": 2400, "lccc": 1500, "douban": 1200},
+    "models_per_group": {"weibo": 2, "reddit": 2, "xhs": 2, "lccc": 2, "douban": 1}
+  },
+  "supplement": {
+    "_comment": "Training-only texts added after the plan, before any v2 detector was trained (docs/v2_plan.md): DeepSeek texts, so that the deepseek-only variant can match the balanced variant's AI count in every cell; and more LCCC replies by the other training models, because the length check rejects many short replies.",
+    "model": "deepseek-v4.1-flash", "split": "train", "groups": {"xhs": 2500, "lccc": 1250}, "cs_groups": {"xhs": 1000},
+    "more_groups": {"lccc": 1000}, "more_models": {"lccc": 900}, "seed": 2027,
+    "budget_usd": 3.0
+  },
+  "cred": {"per_domain_generator": 100, "human_per_domain": 400, "seed": 2026}
+}

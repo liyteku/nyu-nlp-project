@@ -147,7 +147,7 @@ Draft prompts are in `csdetect/generation/prompts.py`. They are frozen before th
 
 ### 6.2 Generators
 
-Changed on 26 November 2026 (HANDOVER.md, section 3): the AI texts come from local open models on our own GPU (an RTX 3060 laptop GPU with 6 GB), not from paid APIs, so no human post leaves the computer. The models, files, quantizations, server and sampling settings are listed in `configs/generation.json`.
+Changed on 26 November 2026: the AI texts come from local open models on our own GPU (an RTX 3060 laptop GPU with 6 GB), not from paid APIs, so no human post leaves the computer. The models, files, quantizations, server and sampling settings are listed in `configs/generation.json`.
 
 - Two main generators from two families, each writing for half of the groups of every split, source and condition: `Qwen3.5-4B` (Alibaba) and `InternLM3-8B-Instruct` (Shanghai AI Laboratory), both as 4-bit GGUF files (Q4_K_M).
 - A third family's model, held out: `Gemma 4 E4B` (Google, Q4_K_M) writes one extra `topic` text for each code-switched group of the Block A test split, so we can test on a generator that our classifier never saw.
@@ -184,7 +184,7 @@ After cleaning, AI texts go through the same `normalize` function as human texts
 |---|---|---|
 | Zero-shot (a language model scores the text; no training) | Log-likelihood, log-rank, entropy, LRR, Fast-DetectGPT and Binoculars, each with two scoring families: `Qwen/Qwen2.5-1.5B` (performer `-Instruct`) as planned, and `baidu/ERNIE-4.5-0.3B-Base-PT` (performer `ERNIE-4.5-0.3B-PT`), a Chinese family that none of our generators belongs to | Free; on our own GPU |
 | Open classifiers trained by others | `Hello-SimpleAI/chatgpt-detector-roberta-chinese`, `yuchuantian/AIGC_detector_zhv3short`, `desklib/ai-text-detector-v1.01` (English-trained, as a "wrong language" baseline); for Korean, XDAC-D (deferred with Block C) | Free |
-| Commercial | Sapling and Pangram: deferred until there are results (HANDOVER.md, section 3, item 5) | |
+| Commercial | Sapling and Pangram: deferred until there are results (section 12) | |
 
 Why two scoring families (changed 26 November): one of our generators is a Qwen model, so a Qwen scoring model may find Qwen-written texts more predictable than texts by other families. Running both families, and reporting every zero-shot result by generator, turns this risk into a measured effect instead of a hidden one.
 
@@ -284,52 +284,15 @@ None of these decides the provenance of a text.
 
 If we run late, we cut in this order: Pangram, the fine-tuned upper bound, Block C, `paraphrase`, the held-out generator.
 
-Decided on 26 November (HANDOVER.md, section 3, item 5): basics first. Deferred until there are results: the `paraphrase` version, Block C (Korean, with XDAC), the commercial detectors (Sapling, Pangram) and the mDeBERTa upper bound. The maxent classifier and the trigram LM are written from scratch with numpy (item 6).
+Decided on 26 November: basics first. Deferred until there are results: the `paraphrase` version, Block C (Korean, with XDAC), the commercial detectors (Sapling, Pangram) and the mDeBERTa upper bound. The maxent classifier and the trigram LM are written from scratch with numpy.
 
 ## 13. Roles
 
-Proposed; to confirm at the next team meeting.
-
-| Member | Tasks | Delivers |
-|---|---|---|
-| James | Day one: request XDAC access, apply for Pangram research credits, create a Sapling key. Prompts and the generation pipeline; cleaning; refusal and one-language rates. Lead author of the paper and the setup figure | The AI side of the data and its log; paper and slides |
-| Lewis | Download, filter, clean and de-duplicate the human posts; length-matched monolingual sample; the Calvillo groups; splits, with the test split sealed; the trigram language model | The human side of the data and the split files; the language model with tests |
-| Gunn | Zero-shot scoring on Colab; open classifiers; commercial APIs with caching; thresholds, bootstrap intervals and paired tests; all tables and figures; the one test run | Score files; evaluation code; result tables |
-| Levi | Extra rules for the script rule; code-switching features; the maxent classifier, the ablation and the three probes; optionally the fine-tuned upper bound | Feature and classifier code; ablation table |
-
-The two Chinese–English bilingual members do the Chinese annotation, and the Korean–English bilingual member screens the Korean candidates. Whoever is not annotating on those days takes more of the engineering.
+Not part of the public version.
 
 ## 14. Schedule
 
-**Revised on 26 November (a proposal, to be confirmed by the team).** The data, the level rule and the language model are done; everything after them waits for local generation.
-
-**Changed again on the evening of 26 November (Lewis):** generation and the dev runs finished a day early, so the freeze and the one test run happen as soon as the last scoring family is scored on dev, instead of on 2 and 3 December (`scripts/final_run.py`). The presentations can then show test results; the days until 10 December go to analysis, the annotation tasks and the paper. **Done:** the test run took place on 26 November, 19:37–19:49 (`results/final_run_manifest.json`).
-
-| Dates | Work |
-|---|---|
-| Thu 26 Nov | Pilot of 40 texts per model as soon as the local server can be reached; freeze the prompts (v1); start the full generation run overnight |
-| Fri 27 Nov | Finish generation; score every off-the-shelf detector on the dev split; our detector, its ablation and the probes on dev; remove any shortcut a probe finds |
-| Sat 28 – Sun 29 Nov | Dev results and tables; paper draft (method and dev results); slides |
-| Mon 30 Nov – Tue 1 Dec | Optional first draft (1 Dec) |
-| Wed 2 Dec | Freeze code, thresholds and the final-run configuration |
-| Thu 3 Dec | Presentation with dev results if we present that day; then the one run on the test split |
-| Fri 4 – Wed 9 Dec | Analysis and error analysis; finish the paper; possible presentations on 8 and 10 Dec |
-| Thu 10 Dec | Hand in paper and code |
-
-The original schedule of 18 November:
-
-| Dates | Work |
-|---|---|
-| Wed 18 – Thu 19 Nov | Fix the Korean gate; send the three access requests; download the Chinese sources and run the candidate rule; write the screening guidelines and try them on 50 posts; 30 pilot texts per generator; send 20 test posts each to Sapling and Pangram |
-| Fri 20 – Sun 22 Nov | Screen the Chinese candidates; screen 300 Korean candidates and decide on Block C (22 Nov); finish the trigram model with its tests; zero-shot scoring works end to end on the dev part of Block B |
-| Mon 23 – Tue 24 Nov | Freeze the human data and the splits; generate and clean the AI texts; first probe check |
-| Wed 25 – Sun 29 Nov (Thanksgiving on the 26th) | All existing detectors scored on the dev split; first version of our classifier and the ablation; blind test; remove any shortcut the probes found |
-| Mon 30 Nov – Tue 1 Dec | Write and hand in the optional first draft: introduction, related work, data, method and dev results, with the setup figure and the component table up front |
-| Wed 2 – Thu 3 Dec | Revise after feedback; freeze code, thresholds and the final-run configuration on the 3rd. If we present on the 3rd, we present dev results and say so |
-| Fri 4 Dec | The one run on the test split |
-| Sat 5 – Mon 7 Dec | Analysis, error analysis, figures; extras only if time is left |
-| Tue 8 – Wed 9 Dec | Finish the paper (6 to 10 pages, ACL format); clean up code and README. Possible presentation on the 8th |
-| Thu 10 Dec | Hand in paper and code. Possible presentation |
+Not part of the public version.
 
 ## 15. Risks and fallbacks
 
@@ -373,15 +336,12 @@ A positive result would still be limited: a 5% false-positive rate is far too hi
 - *An in-domain detector works but learns the generators.* Our maxent detector separates human from AI posts well, does not depend on punctuation, and holds up on the held-out generator, but loses accuracy across the two main generators. That it beats the zero-shot detectors is expected, not a finding (see above).
 - *Little evidence that detectors flag human code-switched writers more often.* The zero-shot detectors flag them less often, in Block A and in Block B. Among the ready-made detectors, the exception is HC3 RoBERTa: its threshold set on Chinese-only posts flags 7% of the human code-switched posts of Block A instead of 5%. The main harm we find is to detection, not to bilingual writers.
 
-## 17. Open decisions
+## 17. Decisions taken after the first plan
 
-1. Ask the professor or our mentor to confirm the revised plan, and whether the classifier may use scikit-learn's logistic regression for the optimization.
-2. Result of the Korean gate (22 November).
-3. Length limits for posts. *Decided:* 15 to 200 characters after normalizing, with at least 4 Chinese characters (`csdetect/data/blocks.py`; counts in [data_sources.md](data_sources.md)).
-4. Final prompt wording and exact generator model names. *Decided 26 November* after the pilots (section 6.2).
-5. The scoring model for the zero-shot detectors. *Decided 26 November:* both scoring families are run and reported (section 7).
-6. Whether to unify full-width and half-width punctuation. *Decided 26 November,* after the first probe check: yes, together with spacing, ellipses and final punctuation (section 10).
-7. A second Korean–English bilingual to double-annotate 150 Korean posts; otherwise the Korean screening is reported as done by one person.
+1. Length limits for posts. *Decided:* 15 to 200 characters after normalizing, with at least 4 Chinese characters (`csdetect/data/blocks.py`; counts in [data_sources.md](data_sources.md)).
+2. Final prompt wording and exact generator model names. *Decided 26 November* after the pilots (section 6.2).
+3. The scoring model for the zero-shot detectors. *Decided 26 November:* both scoring families are run and reported (section 7).
+4. Whether to unify full-width and half-width punctuation. *Decided 26 November,* after the first probe check: yes, together with spacing, ellipses and final punctuation (section 10).
 
 ## 18. Changes from the proposal
 
@@ -418,7 +378,7 @@ At most 3 attempts per text, as in the main generation (section 6.3); outputs ar
 
 **Generators** (`configs/attack.json`). Each writes every condition for every context:
 
-- DeepSeek-V4.1-Flash (`deepseek-flash`) through DeepSeek's API, with the API's default sampling and thinking disabled. Lewis chose it on 28 November, after the pilot showed that the small local models often ignore the code-switching instruction; it is also the closest of our generators to what comment bots run on. Unlike every other generator in this project, it sees the context posts on DeepSeek's servers (public Weibo and Reddit posts; Lewis's decision). The key is in `.env`, never in the cache or the logs.
+- DeepSeek-V4.1-Flash (`deepseek-flash`) through DeepSeek's API, with the API's default sampling and thinking disabled. We chose it on 28 November, after the pilot showed that the small local models often ignore the code-switching instruction; it is also the closest of our generators to what comment bots run on. Unlike every other generator in this project, it sees the context posts on DeepSeek's servers (public Weibo and Reddit posts; Lewis's decision). The key is in `.env`, never in the cache or the logs.
 - The local models, with the settings of `configs/generation.json`: the main generators Qwen3.5-4B and InternLM3-8B, which our detector saw in training, and the held-out Gemma 4 E4B, which it did not. DeepSeek is unseen by our detector too.
 
 **Pilot** (20 contexts, 28 November). r1 gave no number of English words, and Qwen3.5-4B answered 44 of 51 code-switched requests in Chinese only. r2 asked for "two or three" English words; Qwen3.5-4B and InternLM3-8B still answered 38 of 48 and 43 of 53 requests in Chinese only. r3 puts the post (or the comment to edit) first and the task after it, in every condition. With r3, code-switched comments were accepted for 20 of 20 contexts by DeepSeek, 18 by Gemma, 16 by Qwen and 8 by InternLM3. Two fixes came from reading the outputs: a repeated "评论：" label is removed before cleaning (a wrapper, like those `clean_output` removes), and the token-based length check above.
@@ -456,7 +416,7 @@ Not done: training a detector on code-switched comments (fold 0 only, reported o
 
 ## 20. Run 2: the project redone with DeepSeek (29 November)
 
-Lewis's decision of 29 November: redo the project with DeepSeek-V4.1-Flash as the generator, because the small local models of run 1 (Qwen3.5-4B, InternLM3-8B, Gemma 4 E4B, 4-bit) often ignored the code-switching instruction and do not represent the text that comment bots post today, while a cheap, strong API model such as DeepSeek is what most of them run on. Fixed before any run-2 text was generated:
+Decided on 29 November: redo the project with DeepSeek-V4.1-Flash as the generator, because the small local models of run 1 (Qwen3.5-4B, InternLM3-8B, Gemma 4 E4B, 4-bit) often ignored the code-switching instruction and do not represent the text that comment bots post today, while a cheap, strong API model such as DeepSeek is what most of them run on. Fixed before any run-2 text was generated:
 
 - **Unchanged:** the human posts, the level rule, Blocks A and B with their splits, the language model, the prompts (`v1`, `d1`), the checks, the detectors and every threshold rule.
 - **Every main AI text is new.** DeepSeek-V4.1-Flash (`deepseek-flash`) through DeepSeek's API, with the API's default sampling and thinking disabled, describes every human post and writes every `topic` text and every Block B `mono_rewrite`; it is the one main generator (`configs/generation.json`). The pilot on the 40 training groups of run 1: 39 of 40 described, all 39 written (29 of 29 code-switched), at 0.97 times the human length (`results/tables/generation_pilot_stats.json`).
@@ -464,7 +424,7 @@ Lewis's decision of 29 November: redo the project with DeepSeek-V4.1-Flash as th
 - **Our detector** is trained and its L2 strengths chosen again on the run-2 train and dev texts.
 - **Test split.** Run 2 has its own single final run (`configs/final_run.json`, `"run": 2`). The human test posts were scored in run 1, so their scores were seen; nothing in run 2 is tuned on them, and the paper says so. Run 1's files, results and manifest are in `data/archive/run1_local/` and `results/final_run_manifest_run1.json`.
 - **Q4** keeps its comments; our detector's scores of them are recomputed with the run-2 detector.
-- **Annotation** (Lewis's choice): a new blind test of 100 human and 100 DeepSeek code-switched posts of the test split, which he has not seen, and the language-tag file with its AI half replaced by the DeepSeek posts of the same groups (`scripts/annotation_files.py run2`). The blind test shows posts to a person only; it changes nothing in any detector.
+- **Annotation**: a new blind test of 100 human and 100 DeepSeek code-switched posts of the test split, which the annotator has not seen, and the language-tag file with its AI half replaced by the DeepSeek posts of the same groups (`scripts/annotation_files.py run2`). The blind test shows posts to a person only; it changes nothing in any detector.
 
 ## 21. The detector lab and its frozen detector (29 November)
 

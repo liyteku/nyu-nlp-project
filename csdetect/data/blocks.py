@@ -4,7 +4,7 @@ See docs/research_plan.md, section 5, for what each block is for, and
 docs/data_format.md for the record format. Every record made here has
 ``provenance`` "human": the posts come from sources older than ChatGPT.
 
-Pipeline for Block A (HANDOVER.md, step 4):
+Pipeline for Block A:
 
 1. ``prepare_post`` normalizes and tokenizes each post and computes its
    code-switching level with the fixed rule (``csdetect.data.candidates``).

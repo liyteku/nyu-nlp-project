@@ -1,5 +1,5 @@
 """Tests for csdetect.data.normalize: one test per pattern found in the raw
-sources (HANDOVER.md, sections 4.1 and 4.3), plus idempotence."""
+sources, plus idempotence."""
 
 import pytest
 

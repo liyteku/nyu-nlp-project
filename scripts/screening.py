@@ -1,6 +1,6 @@
 """The screening loop: the code-switching level rule against independent judges.
 
-HANDOVER.md, step 3. Each round
+Each round
 
 1. ``sample`` draws posts that could enter Block A and contain Latin
    letters, stratified by source and rule level, never reusing a post from
@@ -179,7 +179,7 @@ def cmd_compare(args) -> None:
 
 
 def cmd_hand_sample(args) -> None:
-    """A human anchor for the final check (HANDOVER.md, step 3): ``n`` of its posts, half of
+    """A human anchor for the final check: ``n`` of its posts, half of
     them code-switched by the rule, for one person to label with Task 1 of the guidelines.
     The file shows the text the judges saw, without the rule's or the judges' answers."""
     from annotation_files import SHEETS  # the Excel layout of the annotation tables (scripts/ is on the path)

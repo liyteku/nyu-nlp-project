@@ -14,7 +14,7 @@ those counts. After links and @mentions are removed, a post is
   Latin-letter words of 2 or more letters.
 
 **The level rule** (``cs_level``) decides which posts enter the data as
-code-switched (HANDOVER.md, step 3). It reads the tokens of the
+code-switched (checked against independent judges by scripts/screening.py). It reads the tokens of the
 *normalized* text. A token counts as an English word when
 
 1. it has letters only (apostrophes and hyphens are allowed inside), at

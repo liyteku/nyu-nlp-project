@@ -11,9 +11,8 @@ The model is binary maximum entropy, i.e. logistic regression:
 
 trained by minimizing the mean log-loss plus (l2 / 2) * ||w||^2 (the bias
 is not penalized) with L-BFGS, implemented here with numpy (two-loop
-recursion and a backtracking line search). We do not use scikit-learn,
-because the professor did not say whether it counts (HANDOVER.md,
-section 3, item 6).
+recursion and a backtracking line search). We do not use scikit-learn, so
+that the whole method is our own code.
 
 ``score`` follows the convention of every detector in this project: a
 higher score means "more likely AI-written". Thresholds are not fixed

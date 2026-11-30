@@ -1,8 +1,9 @@
 """Generate the AI texts with local open models (owner: James; docs/research_plan.md, section 6).
 
-The models run on our own GPU behind an OpenAI-compatible server (LM Studio
-or llama.cpp's ``llama-server``), so no human post leaves the computer
-(HANDOVER.md, section 3, item 1). The models, the server and the sampling
+In run 1 the models ran on our own GPU behind an OpenAI-compatible server (LM
+Studio or llama.cpp's ``llama-server``), so no human post left the computer;
+from run 2 on, the same client sends the requests to DeepSeek's API, and in v2
+to OpenRouter (scripts/v2_generate.py). The models, the server and the sampling
 settings are listed in ``configs/generation.json``.
 
 A 6 GB GPU holds one model at a time, so generation runs in passes, one

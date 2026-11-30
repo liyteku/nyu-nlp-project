@@ -1,4 +1,4 @@
-"""Build the human side of Blocks A and B, the splits and the LM pool (HANDOVER.md, step 4).
+"""Build the human side of Blocks A and B, the splits and the LM pool.
 
     python scripts/build_data.py [--per-source 750] [--seed 0]
 

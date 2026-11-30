@@ -1,4 +1,4 @@
-"""Train the trigram LM and write per-token surprisals (HANDOVER.md, step 5).
+"""Train the trigram LM and write per-token surprisals.
 
     python scripts/train_lm.py              # tune, train, save, write surprisals
     python scripts/train_lm.py --surprisals-only

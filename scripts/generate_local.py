@@ -1,4 +1,4 @@
-"""Generate the AI texts with local models (HANDOVER.md, step 6).
+"""Generate the AI texts with local models (run 1) or an API (run 2).
 
 The models run in llama.cpp's llama-server, which speaks the OpenAI chat API
 (configs/generation.json). A 6 GB GPU holds one model at a time, so each command

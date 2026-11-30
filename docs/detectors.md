@@ -21,7 +21,7 @@ The existing detectors we evaluate ([research_plan.md](research_plan.md), sectio
 | Open classifier | `yuchuantian/AIGC_detector_zhv3short` (AIGC short) | Released in 2025 for short Chinese texts and newer generators. The model card is empty and the config has no labels; output 1 is the AI class (checked, see above) |
 | Open classifier | `desklib/ai-text-detector-v1.01` | English-trained: our "wrong language" baseline |
 
-Every zero-shot score is computed with two scoring families (decided 26 November, [HANDOVER.md](../HANDOVER.md), section 3, item 2): `Qwen/Qwen2.5-1.5B` with `-Instruct` as the Binoculars performer, and `baidu/ERNIE-4.5-0.3B-Base-PT` with `ERNIE-4.5-0.3B-PT`. ERNIE belongs to no generator's family; Qwen does to one of Q4's local generators.
+Every zero-shot score is computed with two scoring families (decided 26 November): `Qwen/Qwen2.5-1.5B` with `-Instruct` as the Binoculars performer, and `baidu/ERNIE-4.5-0.3B-Base-PT` with `ERNIE-4.5-0.3B-PT`. ERNIE belongs to no generator's family; Qwen does to one of Q4's local generators.
 
 **Language-aware variant (Q4, exploratory).** `csdetect/offtheshelf/token_stats.py` recomputes each zero-shot score from the same forward passes, leaving out the tokens that contain a Latin letter (and, in a second variant, also the token after each run of them). A text without Latin letters gets the same score as before, so thresholds set on Chinese-only posts carry over unchanged. With every token kept, the scores equal those of `zero_shot.py`; `scripts/attack.py tokens` checks this on every text it scores.
 

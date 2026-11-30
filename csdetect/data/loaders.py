@@ -130,7 +130,7 @@ def load_calvillo2020(raw_dir: str | Path) -> list[dict]:
 def load_korean_comments(raw_dir: str | Path, source: str) -> list[dict]:
     """Korean comments (pair "ko-en") for Block C: "beep", "nsmc" or "kote".
 
-    Deferred with Block C (HANDOVER.md, section 3, item 5).
+    Deferred with Block C (docs/research_plan.md, section 12).
     """
     raise NotImplementedError
 

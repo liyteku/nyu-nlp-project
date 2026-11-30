@@ -15,7 +15,7 @@ can also be names.
 
 The list was started from the most frequent Latin-letter tokens in the
 normalized Weibo and Reddit posts and is extended in the rounds of the
-screening loop (HANDOVER.md, step 3). Every change must be re-checked on a
+screening loop (scripts/screening.py). Every change must be re-checked on a
 new screening sample.
 """
 
