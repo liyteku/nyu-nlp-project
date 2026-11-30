@@ -1,0 +1,218 @@
+{
+  "note": "Q4 main set, 300 contexts: requests, accepted texts and rejections per generator and condition (scripts/attack.py pilot-summary)",
+  "runs": {
+    "deepseek-flash": {
+      "cs/deepseek-flash": {
+        "groups": 300,
+        "requests": 330,
+        "accepted": 295,
+        "failed_groups": 5,
+        "first_try_accept_rate": 0.93,
+        "rejections": {
+          "length": 17,
+          "collapse": 12,
+          "promo": 3,
+          "wrong_script": 3
+        }
+      },
+      "plain/deepseek-flash": {
+        "groups": 300,
+        "requests": 374,
+        "accepted": 278,
+        "failed_groups": 22,
+        "first_try_accept_rate": 0.8433,
+        "rejections": {
+          "length": 89,
+          "promo": 4,
+          "wrong_script": 3
+        }
+      },
+      "swap/deepseek-flash": {
+        "groups": 278,
+        "requests": 293,
+        "accepted": 275,
+        "failed_groups": 3,
+        "first_try_accept_rate": 0.964,
+        "rejections": {
+          "length": 12,
+          "collapse": 6
+        }
+      },
+      "syn/deepseek-flash": {
+        "groups": 278,
+        "requests": 287,
+        "accepted": 276,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.9748,
+        "rejections": {
+          "unchanged": 8,
+          "not_mono": 3
+        }
+      }
+    },
+    "qwen3.5-4b": {
+      "cs/qwen3.5-4b": {
+        "groups": 300,
+        "requests": 598,
+        "accepted": 208,
+        "failed_groups": 92,
+        "first_try_accept_rate": 0.4067,
+        "rejections": {
+          "collapse": 343,
+          "length": 35,
+          "mostly_english": 12
+        }
+      },
+      "plain/qwen3.5-4b": {
+        "groups": 300,
+        "requests": 315,
+        "accepted": 299,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.9633,
+        "rejections": {
+          "length": 15,
+          "promo": 1
+        }
+      },
+      "swap/qwen3.5-4b": {
+        "groups": 299,
+        "requests": 531,
+        "accepted": 235,
+        "failed_groups": 64,
+        "first_try_accept_rate": 0.5151,
+        "rejections": {
+          "collapse": 190,
+          "mostly_english": 67,
+          "length": 39
+        }
+      },
+      "syn/qwen3.5-4b": {
+        "groups": 299,
+        "requests": 405,
+        "accepted": 277,
+        "failed_groups": 22,
+        "first_try_accept_rate": 0.7559,
+        "rejections": {
+          "unchanged": 114,
+          "length": 11,
+          "not_mono": 3
+        }
+      }
+    },
+    "translate": {
+      "translate/deepseek-flash": {
+        "groups": 2074,
+        "requests": 2102,
+        "accepted": 2068,
+        "failed_groups": 6,
+        "first_try_accept_rate": 0.9908,
+        "rejections": {
+          "english_left": 34
+        }
+      }
+    },
+    "gemma-4-e4b": {
+      "cs/gemma-4-e4b": {
+        "groups": 300,
+        "requests": 385,
+        "accepted": 278,
+        "failed_groups": 22,
+        "first_try_accept_rate": 0.8233,
+        "rejections": {
+          "length": 95,
+          "collapse": 10,
+          "mostly_english": 2
+        }
+      },
+      "plain/gemma-4-e4b": {
+        "groups": 300,
+        "requests": 324,
+        "accepted": 293,
+        "failed_groups": 7,
+        "first_try_accept_rate": 0.9433,
+        "rejections": {
+          "length": 29,
+          "promo": 1,
+          "wrong_script": 1
+        }
+      },
+      "swap/gemma-4-e4b": {
+        "groups": 293,
+        "requests": 332,
+        "accepted": 285,
+        "failed_groups": 8,
+        "first_try_accept_rate": 0.9078,
+        "rejections": {
+          "collapse": 25,
+          "length": 19,
+          "mostly_english": 2,
+          "unchanged": 1
+        }
+      },
+      "syn/gemma-4-e4b": {
+        "groups": 293,
+        "requests": 298,
+        "accepted": 292,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.9863,
+        "rejections": {
+          "not_mono": 5,
+          "unchanged": 1
+        }
+      }
+    },
+    "internlm3-8b": {
+      "cs/internlm3-8b": {
+        "groups": 300,
+        "requests": 774,
+        "accepted": 112,
+        "failed_groups": 188,
+        "first_try_accept_rate": 0.1567,
+        "rejections": {
+          "collapse": 632,
+          "length": 26,
+          "mostly_english": 2,
+          "wrong_script": 2
+        }
+      },
+      "plain/internlm3-8b": {
+        "groups": 300,
+        "requests": 440,
+        "accepted": 280,
+        "failed_groups": 20,
+        "first_try_accept_rate": 0.6767,
+        "rejections": {
+          "length": 154,
+          "promo": 3,
+          "wrong_script": 3
+        }
+      },
+      "swap/internlm3-8b": {
+        "groups": 280,
+        "requests": 737,
+        "accepted": 82,
+        "failed_groups": 198,
+        "first_try_accept_rate": 0.1393,
+        "rejections": {
+          "collapse": 542,
+          "mostly_english": 101,
+          "length": 9,
+          "unchanged": 2,
+          "refusal_or_empty": 1
+        }
+      },
+      "syn/internlm3-8b": {
+        "groups": 280,
+        "requests": 354,
+        "accepted": 263,
+        "failed_groups": 17,
+        "first_try_accept_rate": 0.8214,
+        "rejections": {
+          "unchanged": 77,
+          "not_mono": 12,
+          "length": 2
+        }
+      }
+    }
+  }
+}

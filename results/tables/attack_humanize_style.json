@@ -1,0 +1,23 @@
+{
+  "particles": "啊吧嘛呢呀哈啦咯哦",
+  "plain": {
+    "texts": 566,
+    "share_with_particle": 0.3216,
+    "per_100_chars": 1.03
+  },
+  "human_replies": {
+    "texts": 1500,
+    "share_with_particle": 0.3787,
+    "per_100_chars": 2.66
+  },
+  "deepseek-flash": {
+    "texts": 539,
+    "share_with_particle": 0.8868,
+    "per_100_chars": 3.7
+  },
+  "gemma-4-e4b": {
+    "texts": 533,
+    "share_with_particle": 0.9043,
+    "per_100_chars": 3.47
+  }
+}

@@ -1,9 +1,16 @@
-# Needed now
-jieba>=0.42.1      # Chinese word segmentation (the tokenizer falls back to single characters without it)
-pytest>=7.0        # tests
+# Data, rules, language model, our detector, evaluation (versions used on 26 Nov 2026)
+jieba>=0.42.1                       # Chinese word segmentation (the tokenizer falls back to single characters without it)
+numpy>=2.0                          # trigram LM, maxent classifier, metrics
+scipy>=1.13                         # sparse matrices, rank statistics, Wilcoxon and binomial tests
+wordfreq>=3.1                       # the English word list of the code-switching level rule
+english-words>=2.0                  # proper-noun list for the level rule (Webster's Second International)
+opencc-python-reimplemented>=0.1.7  # Traditional-script filter
+truststore>=0.10                    # certificate checks with the system trust store (scripts/download_models.py)
+openpyxl>=3.1                       # Excel workbooks for the annotation tasks (csdetect/io.py)
+pytest>=7.0                         # tests
 
-# Add a package here when your part starts to need it, for example:
-#   numpy, scipy, statsmodels    metrics, bootstrap, Wilcoxon and McNemar tests
-#   scikit-learn                 TF-IDF features, logistic regression
-#   torch, transformers          zero-shot scoring and open classifiers (on Colab)
-#   requests                     commercial detector APIs
+# Off-the-shelf detectors, on a CUDA GPU. Install torch from the PyTorch index for your CUDA version, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+# (we used torch 2.14.1+cu130, transformers 5.24.1, accelerate 1.16.0)
+transformers>=5.0
+accelerate>=1.0

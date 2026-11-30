@@ -1,0 +1,129 @@
+{
+  "maxent_G1": {
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "maxent_G1_G2": {
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "maxent_G1_G2_G3": {
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "maxent_G3": {
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "maxent_G1-nopunct": {
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "maxent_G1_G2_G3-nopunct": {
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "perplexity_trigram": {
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "log_likelihood_qwen25": {
+    "scoring_model": "Qwen/Qwen2.5-1.5B",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "log_rank_qwen25": {
+    "scoring_model": "Qwen/Qwen2.5-1.5B",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "entropy_qwen25": {
+    "scoring_model": "Qwen/Qwen2.5-1.5B",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "lrr_qwen25": {
+    "scoring_model": "Qwen/Qwen2.5-1.5B",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "fast_detectgpt_qwen25": {
+    "scoring_model": "Qwen/Qwen2.5-1.5B",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "binoculars_qwen25": {
+    "observer": "Qwen/Qwen2.5-1.5B",
+    "performer": "Qwen/Qwen2.5-1.5B-Instruct",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "log_likelihood_ernie45": {
+    "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "log_rank_ernie45": {
+    "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "entropy_ernie45": {
+    "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "lrr_ernie45": {
+    "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "fast_detectgpt_ernie45": {
+    "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "binoculars_ernie45": {
+    "observer": "baidu/ERNIE-4.5-0.3B-Base-PT",
+    "performer": "baidu/ERNIE-4.5-0.3B-PT",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "hc3_roberta_zh": {
+    "model": "Hello-SimpleAI/chatgpt-detector-roberta-chinese",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "aigc_short_zh": {
+    "model": "yuchuantian/AIGC_detector_zhv3short",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  },
+  "desklib_en": {
+    "model": "desklib/ai-text-detector-v1.01",
+    "date": "2026-11-29",
+    "texts": 1096,
+    "scored": 1096
+  }
+}

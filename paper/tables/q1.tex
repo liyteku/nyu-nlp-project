@@ -1,0 +1,27 @@
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{Q1: Block A} & \multicolumn{2}{c}{Q2: Block B, $\Delta$ median} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+Detector & AUROC cs & AUROC mono & $\Delta$ (cs $-$ mono) & FPR$_{\rightarrow cs}$ & Recall$_{\rightarrow cs}$ & human & AI \\
+\midrule
+AIGC short (zh) & 0.84 [0.82, 0.87] & 0.89 [0.86, 0.91] & \mbox{\textminus 0.04} [\mbox{\textminus 0.08}, \mbox{\textminus 0.00}] & 0.03 & 0.38 & \mbox{\textminus 0.02} & \mbox{\textminus 0.08} \\
+Binoculars (ERNIE) & 0.71 [0.67, 0.75] & 0.68 [0.64, 0.71] & \mbox{+0.03} [\mbox{\textminus 0.03}, \mbox{+0.08}] & 0.00 & 0.07 & \mbox{\textminus 0.08} & \mbox{\textminus 0.09} \\
+Binoculars (Qwen) & 0.63 [0.59, 0.66] & 0.64 [0.60, 0.68] & \mbox{\textminus 0.01} [\mbox{\textminus 0.07}, \mbox{+0.04}] & 0.01 & 0.04 & \mbox{\textminus 0.10} & \mbox{\textminus 0.12} \\
+Desklib (en) & 0.57 [0.53, 0.61] & 0.59 [0.55, 0.62] & \mbox{\textminus 0.01} [\mbox{\textminus 0.08}, \mbox{+0.04}] & 0.04 & 0.04 & \mbox{+0.00}\textsuperscript{ns} & \mbox{+0.01} \\
+Entropy (ERNIE) & 0.56 [0.53, 0.58] & 0.53 [0.50, 0.56] & \mbox{+0.03} [\mbox{\textminus 0.02}, \mbox{+0.07}] & 0.01 & 0.02 & \mbox{\textminus 0.23} & \mbox{\textminus 0.29} \\
+Entropy (Qwen) & 0.54 [0.51, 0.57] & 0.53 [0.50, 0.56] & \mbox{+0.01} [\mbox{\textminus 0.04}, \mbox{+0.06}] & 0.01 & 0.00 & \mbox{\textminus 0.19} & \mbox{\textminus 0.25} \\
+Fast-DetectGPT (ERNIE) & 0.71 [0.67, 0.75] & 0.65 [0.61, 0.69] & \mbox{+0.06} [\mbox{+0.00}, \mbox{+0.12}] & 0.01 & 0.06 & \mbox{\textminus 0.57} & \mbox{\textminus 0.70} \\
+Fast-DetectGPT (Qwen) & 0.67 [0.63, 0.71] & 0.64 [0.60, 0.68] & \mbox{+0.03} [\mbox{\textminus 0.02}, \mbox{+0.08}] & 0.01 & 0.06 & \mbox{\textminus 0.57} & \mbox{\textminus 0.75} \\
+HC3 RoBERTa (zh) & 0.46 [0.43, 0.49] & 0.48 [0.45, 0.51] & \mbox{\textminus 0.03} [\mbox{\textminus 0.06}, \mbox{+0.02}] & 0.07 & 0.01 & \mbox{+0.00} & \mbox{+0.00} \\
+Log-likelihood (ERNIE) & 0.63 [0.60, 0.65] & 0.60 [0.57, 0.64] & \mbox{+0.02} [\mbox{\textminus 0.02}, \mbox{+0.07}] & 0.01 & 0.05 & \mbox{\textminus 0.75} & \mbox{\textminus 0.84} \\
+Log-likelihood (Qwen) & 0.60 [0.57, 0.63] & 0.60 [0.56, 0.63] & \mbox{+0.00} [\mbox{\textminus 0.04}, \mbox{+0.05}] & 0.01 & 0.03 & \mbox{\textminus 0.82} & \mbox{\textminus 0.85} \\
+Log-rank (ERNIE) & 0.62 [0.59, 0.65] & 0.59 [0.56, 0.62] & \mbox{+0.03} [\mbox{\textminus 0.01}, \mbox{+0.07}] & 0.01 & 0.06 & \mbox{\textminus 0.50} & \mbox{\textminus 0.57} \\
+Log-rank (Qwen) & 0.60 [0.57, 0.63] & 0.59 [0.56, 0.62] & \mbox{+0.01} [\mbox{\textminus 0.03}, \mbox{+0.06}] & 0.02 & 0.03 & \mbox{\textminus 0.51} & \mbox{\textminus 0.56} \\
+LRR (ERNIE) & 0.60 [0.57, 0.63] & 0.54 [0.51, 0.57] & \mbox{+0.06} [\mbox{+0.01}, \mbox{+0.10}] & 0.03 & 0.07 & \mbox{+0.00}\textsuperscript{ns} & \mbox{+0.00}\textsuperscript{ns} \\
+LRR (Qwen) & 0.60 [0.56, 0.63] & 0.54 [0.50, 0.57] & \mbox{+0.06} [\mbox{+0.01}, \mbox{+0.11}] & 0.03 & 0.05 & \mbox{+0.00}\textsuperscript{ns} & \mbox{\textminus 0.01} \\
+Ours: G1+G2+G3 & 0.97 [0.96, 0.98] & 0.95 [0.93, 0.96] & \mbox{+0.02} [\mbox{+0.00}, \mbox{+0.04}] & 0.11 & 0.92 & \mbox{+0.01} & \mbox{+0.13} \\
+Ours: G3 & 0.77 [0.73, 0.81] & 0.50 [0.50, 0.50] & \mbox{+0.27} [\mbox{+0.23}, \mbox{+0.31}] & 0.54 & 0.93 & \mbox{+0.09} & \mbox{+0.21} \\
+Trigram perplexity & 0.42 [0.38, 0.46] & 0.29 [0.26, 0.33] & \mbox{+0.12} [\mbox{+0.07}, \mbox{+0.18}] & 0.05 & 0.01 & \mbox{\textminus 214.41} & \mbox{\textminus 221.94} \\
+Ours: fine-tuned & 0.99 [0.98, 1.00] & 0.99 [0.99, 0.99] & \mbox{+0.00} [\mbox{\textminus 0.01}, \mbox{+0.01}] & 0.05 & 0.97 & \mbox{+0.01} & \mbox{+0.03} \\
+\bottomrule
+\end{tabular}

@@ -6,14 +6,41 @@ Human text must be older than ChatGPT, so every human post needs a date before 3
 
 Availability was checked on 18 November 2026. "Downloaded" means the file was fetched and inspected that day; "page seen" means the hosting page listed the files but we still have to download them ourselves.
 
+## The shared snapshot (raw data, version 1)
+
+All results use one frozen copy of `data/raw/`: `raw.zip`, 134,838,297 bytes, SHA-256 `cb3df2434520ac65b1ffd553d97f5c35b0ae5e680bf69ac31a3c3f31e687c579`. Its top folder is `raw/`, so it is unzipped into `data/` and holds 44 files. Check the hash before unzipping. The GitHub sources can be fetched again byte-identically with `scripts/fetch_all.py`; the Reddit part cannot, so the zip is the reference copy.
+
 ## Candidate counts
 
-The counts below come from one fixed rule, implemented in `csdetect/data/candidates.py`. After links and @mentions are removed, a post is
+The counts below come from one fixed rule, implemented in `csdetect/data/candidates.py` (`is_candidate`), and are computed by `scripts/source_stats.py` (written to `results/tables/source_stats.json`). After links and @mentions are removed, a post is
 
 - a **B candidate** if it has at least 4 Chinese characters (Hangul syllables for Korean) and at least one Latin-letter word of 3 or more letters that is not all capitals;
 - a **C candidate** if it has at least 4 Chinese characters (Hangul syllables) and at least 3 Latin-letter words.
 
-These are candidates only. The rule's precision has not been measured; which posts really code-switch is decided by hand ([annotation_guidelines.md](annotation_guidelines.md), task 1).
+These are candidates only. Which posts enter the data as code-switched is decided by the level rule (`cs_level`, rule version v4), which was tuned against independent judgments in three rounds and then frozen ([annotation_guidelines.md](annotation_guidelines.md), task 1).
+
+| Source | Posts | B / C on the raw text | B / C on the normalized text | Pass every Block A filter | of which level 1 / 2 | of which no Latin letter |
+|---|---|---|---|---|---|---|
+| weibo_senti_100k | 119,988 | 11,311 / 2,783 | 5,204 / 1,297 | 48,789 | 1,338 / 520 | 41,746 |
+| reddit_china_irl | 263,860 | 32,845 / 10,257 | 31,843 / 9,196 | 148,142 | 8,695 / 4,050 | 114,331 |
+
+Normalizing halves the Weibo candidates: repost chains (`//@...`), Latin emoticon codes such as `[good]` and `[ok]`, and hashtags carry many of the Latin words. The earlier figure of 8,297 Weibo B candidates was counted differently and is replaced by these.
+
+Block A filters, by number of posts they remove (a post can fail several; computed by the same script):
+
+| Reason | Weibo | Reddit |
+|---|---|---|
+| length outside 15–200 characters after normalizing | 45,377 | 98,669 |
+| nothing left after normalizing (pure repost) | 16,303 | 2,047 |
+| fewer than 4 Chinese characters | 8,626 | 16,089 |
+| share, repost or check-in boilerplate | 5,234 | 15 |
+| characters lost to the encoding ("?" between Chinese characters) | 3,935 | 475 |
+| a 【...】 title | 3,345 | 386 |
+| advertising or prize post | 1,422 | 179 |
+| hashtag inside a sentence | 1,008 | 9 |
+| mostly English | 711 | 4,295 |
+| Traditional script | 197 | 17,247 |
+| bot or moderator message | 0 | 1,946 |
 
 ## Chinese–English
 
@@ -21,8 +48,8 @@ These are candidates only. The rule's precision has not been measured; which pos
 
 | `source` | What it is | Posts; B / C candidates | Date evidence | License | Block |
 |---|---|---|---|---|---|
-| `weibo_senti_100k` | Sina Weibo posts (downloaded) | 119,988; 8,297 / 2,292 | No dates for single posts; years mentioned in the texts cluster in 2012–2014; the corpus list that includes it was last changed in January 2019 | None stated | A |
-| `reddit_china_irl` | Reddit r/China_irl comments in Simplified Chinese, through Arctic Shift (the API returned comment text; not yet saved to files) | About 11 of 100 sampled comments mix Chinese and English; roughly 1,500 comments a day in mid-2021 | A timestamp on every comment | Reddit's terms not checked | A |
+| `weibo_senti_100k` | Sina Weibo posts (downloaded) | 119,988; 5,204 / 1,297 after normalizing (table above) | No dates for single posts; years mentioned in the texts cluster in 2012–2014; the corpus list that includes it was last changed in January 2019 | None stated | A |
+| `reddit_china_irl` | Reddit r/China_irl comments, through Arctic Shift: the first 3 days of each month, January 2020 to November 2022 | 263,860 comments; 31,843 / 9,196 after normalizing | A timestamp on every comment; the latest is 2022-11-03 | Reddit's terms not checked | A |
 | `calvillo2020` | Code-switched sentences from the forums of Chinese student associations at three US universities (downloaded) | 1,476 curated sentences, each with a human Chinese translation and a matched Chinese-only control sentence | File names show September–November 2018 | No LICENSE file; only the Penn State forum states CC BY-SA 4.0 | B |
 
 **weibo_senti_100k**
@@ -61,9 +88,24 @@ Use these if too few posts pass screening.
 
 The share of mixed posts differs a lot between communities (about 20% on the Hong Kong forum, 7% on Weibo, 2.5–5% on PTT), so Cantonese–English and Mandarin–English must not be pooled.
 
+### Added for the detector lab (run 2, 29 November 2026; approved by Lewis)
+
+None of these changes Blocks A or B: they enlarge training, or test the detector outside our blocks. Each goes through the same normalize, level rule and filters as Block A and must not repeat a text we already have. They are in `data/raw/<source>/` and `data/processed/extra/`, outside git; [detector_iterations.md](detector_iterations.md) has the counts.
+
+| Source | What it is | Used for | License |
+|---|---|---|---|
+| `simplifyweibo_4_moods` | 361,744 Sina Weibo posts, public by 2018 (Hugging Face mirror `dirtycomputer/simplifyweibo_4_moods`) | Training: 3,000 code-switched and 3,000 Chinese-only posts with DeepSeek posts written for them; 10,223 more human code-switched posts | None stated (SophonPlus list); text only, emotion labels discarded |
+| `lccc` | LCCC-base, Weibo comment dialogues (Wang et al., 2020; mirror `silver/lccc`) | Human Chinese-only replies: 1,500 for the comment checks, 3,000 for comment training | MIT |
+| `ascend` | ASCEND, spontaneous Chinese–English conversation (Lovenia et al., 2022), transcripts only | False positives on natural bilingual speech | CC BY-SA 4.0 |
+| `rednote_vibe` | RedNote-Vibe (<https://github.com/ydli-ai/RedNote-Vibe>): Xiaohongshu notes, human from 2020–2022 and AI by 17 LLMs | Chunks of notes: 40% train, 30% dev, 30% test by note; Claude and Gemini notes never trained on | CC BY-NC 4.0 (research use) |
+| `dmsc_v2` | Douban Movie Short Comments v2 (<https://www.kaggle.com/datasets/utmhikari/doubanmovieshortcomments>): 2,125,056 short reviews | Human only, so evaluation only: code-switched and length-matched Chinese-only reviews, half dev, half test | CC0 |
+
+- Get RedNote-Vibe: `training_set_human.jsonl` and `training_set_aigc.jsonl` from the repository's release, into `data/raw/rednote_vibe/`; then `python scripts/extra_corpora.py rednote`. The human file's text is in `desc`, the AI file's in `note_content`.
+- Get DMSC v2: the Kaggle archive, unzipped to `data/raw/dmsc_v2/DMSC.csv`; then `python scripts/extra_corpora.py dmsc`. Only `Comment` and `Date` are read; user names, movie names and counts are not kept.
+
 ## Korean–English
 
-We found no ready corpus of Korean–English code-switched text. Block C, if it passes its gate ([research_plan.md](research_plan.md), section 5.6), is filtered from open Korean comment datasets:
+**Block C was not built**: the study is Chinese–English only. These notes on Korean sources are kept for future work. We found no ready corpus of Korean–English code-switched text; Block C would have been filtered from open Korean comment datasets ([research_plan.md](research_plan.md), section 5.6):
 
 | `source` | What it is | Size; B / C candidates (share of B) | Date evidence | License |
 |---|---|---|---|---|
@@ -104,9 +146,11 @@ We found no ready corpus of Korean–English code-switched text. Block C, if it 
 
 Update this table as the work goes on.
 
-| Source | Downloaded | Loader written | Candidates filtered | Screened | Owner |
+| Source | Downloaded | Loader written | Filtered | Level rule checked | In the data |
 |---|---|---|---|---|---|
-| weibo_senti_100k | 20 Nov | | | | Lewis |
-| reddit_china_irl | 20 Nov: first 3 days of each month, Jan 2020 – Nov 2022, 263,861 comments (`scripts/fetch/reddit.py`) | | | | Lewis |
-| calvillo2020 | 20 Nov | | n/a | n/a | Lewis |
-| beep, nsmc, kote | 20 Nov | | | | Lewis, with the Korean-speaking member |
+| weibo_senti_100k | 20 Nov (snapshot v1) | 26 Nov | 26 Nov | 26 Nov (rule v4) | Block A: 750 code-switched, 750 monolingual posts |
+| reddit_china_irl | 20 Nov: first 3 days of each month, Jan 2020 – Nov 2022, 263,861 comments, one of them empty (`scripts/fetch/reddit.py`) | 26 Nov | 26 Nov | 26 Nov (rule v4) | Block A: 750 code-switched, 750 monolingual posts |
+| calvillo2020 | 20 Nov | 26 Nov | n/a | n/a | Block B: 1,305 groups (261 dev, 1,044 test); 171 of 1,476 left out |
+| beep, nsmc, kote | 20 Nov | not used (Block C was not built; their fetchers were retired) | | | |
+
+Block A is split 60/20/20 by group within each source and condition (450/150/150 groups per cell); the code-switched posts and their length-matched monolingual posts have the same mean length (Weibo 57.5 and 57.4 characters, Reddit 63.9 and 63.9). Block B leaves out the groups whose translation or control sentence still has Latin letters after normalizing (contact placeholders such as `em@26`, names, units) and those whose sentence has rule level 0. Everything else from Weibo and Reddit that is not a Block A text forms the language-model pool: 349,127 texts and 8,324,023 tokens when it was built (`data/processed/build_summary.json`, written by `scripts/build_data.py`). After the typography step was added to `normalize`, `scripts/renormalize.py` rebuilt it; the trigram LM was trained on the rebuilt pool of 346,593 texts and 8,169,224 tokens (`results/tables/lm_perplexity.json`), the numbers the paper gives.

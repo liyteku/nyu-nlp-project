@@ -1,6 +1,6 @@
 import pytest
 
-from csdetect.io import read_jsonl, write_jsonl
+from csdetect.io import find_table, read_jsonl, read_table, write_jsonl
 from csdetect.schema import detector_input, validate_record, validate_records
 
 HUMAN = {
@@ -141,3 +141,36 @@ def test_a_group_stays_together():
 def test_ai_version_of_a_post_keeps_its_condition():
     problems = validate_records([HUMAN, dict(AI, condition="mono")], check_groups=True)
     assert any("same 'condition'" in p for p in problems)
+
+
+# Tables filled in by annotators: every way Excel, WPS or an editor may save them.
+
+TABLE_ROWS = [{"item": "b001", "text": "今天meeting太多了", "guess": "H"}, {"item": "b002", "text": "好, ok", "guess": ""}]
+
+
+def _table_text(delimiter):
+    lines = [delimiter.join(TABLE_ROWS[0])]
+    for row in TABLE_ROWS:
+        cells = [f'"{v}"' if delimiter in v else v for v in row.values()]
+        lines.append(delimiter.join(cells))
+    return "\r\n".join(lines) + "\r\n"
+
+
+@pytest.mark.parametrize("encoding,delimiter", [
+    ("utf-8-sig", "\t"),   # as we write it
+    ("utf-8", "\t"),       # a text editor without a byte-order mark
+    ("utf-16", "\t"),      # Excel: "Unicode Text"
+    ("gb18030", "\t"),     # Excel or WPS: "Text (Tab delimited)" on Chinese Windows
+    ("utf-8-sig", ","),    # Excel: "CSV UTF-8"
+])
+def test_read_table_accepts_what_spreadsheets_save(tmp_path, encoding, delimiter):
+    path = tmp_path / "blind_x.tsv"
+    path.write_bytes(_table_text(delimiter).encode(encoding))
+    assert read_table(path) == TABLE_ROWS
+
+
+def test_find_table_falls_back_to_other_suffixes(tmp_path):
+    (tmp_path / "blind_x.txt").write_text("item\n", encoding="utf-8")
+    assert find_table(tmp_path / "blind_x.tsv") == tmp_path / "blind_x.txt"
+    with pytest.raises(FileNotFoundError):
+        find_table(tmp_path / "tags_x.tsv")

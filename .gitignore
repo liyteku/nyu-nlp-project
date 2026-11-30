@@ -18,6 +18,8 @@ data/processed/*
 !data/processed/.gitkeep
 data/annotation/*
 !data/annotation/.gitkeep
+# Earlier runs and retired files, kept locally for the record (docs/research_plan.md, section 20)
+data/archive/
 
 # Raw API replies, per-word model outputs, model files
 cache/
@@ -42,3 +44,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+.claude/
+
+# Local PDF builds of the paper (compile the final one on Overleaf)
+paper/build/

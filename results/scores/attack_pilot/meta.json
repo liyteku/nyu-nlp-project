@@ -1,0 +1,37 @@
+{
+  "maxent_G1": {
+    "date": "2026-11-28",
+    "texts": 279,
+    "scored": 279
+  },
+  "maxent_G1_G2": {
+    "date": "2026-11-28",
+    "texts": 279,
+    "scored": 279
+  },
+  "maxent_G1_G2_G3": {
+    "date": "2026-11-28",
+    "texts": 279,
+    "scored": 279
+  },
+  "maxent_G3": {
+    "date": "2026-11-28",
+    "texts": 279,
+    "scored": 279
+  },
+  "maxent_G1-nopunct": {
+    "date": "2026-11-28",
+    "texts": 279,
+    "scored": 279
+  },
+  "maxent_G1_G2_G3-nopunct": {
+    "date": "2026-11-28",
+    "texts": 279,
+    "scored": 279
+  },
+  "perplexity_trigram": {
+    "date": "2026-11-28",
+    "texts": 279,
+    "scored": 279
+  }
+}

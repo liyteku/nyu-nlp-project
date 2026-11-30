@@ -36,7 +36,7 @@ A group is one original human post plus every text made from it: its AI versions
 | `generator` | AI only | string | Exact model name and version |
 | `cs_level` | no | `0`, `1`, `2` | Code-switching level from screening by hand ([annotation_guidelines.md](annotation_guidelines.md)); code-switched posts have 1 or 2 |
 | `split` | no | `train`, `dev`, `test` | Set by the split code. Blocks B and C have no `train` |
-| `text_raw` | no | string | The text as published, with only user names and links replaced by `@USER` and `HTTPURL` |
+| `text_raw` | no | string | The text before `normalize`, with only user names and links replaced by `@USER` and `HTTPURL`: for a human text, the post as published; for an AI text, the model's reply after the wrappers were stripped (`csdetect.generation.clean`) |
 | `tokens` | no | list of strings | Tokens from `csdetect.data.tokenizer.tokenize`, stored once so that every stage uses the same ones |
 | `lang_tags` | no | list of strings | One language tag per token. Needs `tokens` |
 | `meta` | no | object | Anything else: prompt version, the topic description, notes |
@@ -77,3 +77,13 @@ A human post and the two AI texts made from it:
 
 - **Scores** go to `results/scores/<detector>.jsonl`, one line per record: `{"id": ..., "score": ...}`. A higher score always means more AI-like; `null` means the detector gave no score. Score files hold no text, so they can be committed.
 - **Annotation files** hold post text, so they stay in `data/annotation/`, outside git.
+
+## Q4 files (code-switching as an evasion attack)
+
+Made by `scripts/attack.py` (docs/research_plan.md, section 19), all outside git except the score files:
+
+- `data/processed/attack/contexts.jsonl`: the human posts the comments reply to, `{id, source, text, tokens, set, fold, target_chars}`; `set` is `pilot` or `main`.
+- `data/processed/attack/ai_attack_<set>.jsonl`: the AI comments. They are not Block A, B or C records and are not checked by `validate_records`: `version` is replaced by `attack_condition` (`plain`, `cs`, `syn`, `swap`), and `group_id` is the context. Other fields as above (`provenance` is always `ai`), plus `generator`, `fold`, `cs_level`, `n_english` and the generation details in `meta`.
+- `data/processed/attack/attack_back_main.jsonl`: the defense that translates English words back into Chinese, one record per translated text, with `source_id` (the comment or the Block A dev human post it came from) and the original's `provenance`.
+- `data/processed/attack/token_stats_<kind>_<scoring>.jsonl`: per-token values of the zero-shot scores (`csdetect/offtheshelf/token_stats.py`), no text.
+- Scores: `results/scores/attack/` (comments), `attack_back/` (translations) and `attack_pilot/`, in the format above.

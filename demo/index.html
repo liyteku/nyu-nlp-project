@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is this comment AI-written? · Code-switching detector demo</title>
+<style>
+  /* Dark tokens of the dataviz reference palette: page plane, surface, ink, hairlines, and the
+     accent -> warning -> critical steps that the meters use for severity. */
+  :root {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --surface-2: #232322;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --muted: #898781;
+    --hairline: rgba(255, 255, 255, 0.10);
+    --grid: #2c2c2a;
+    --accent: #3987e5;
+    --warning: #fab219;
+    --critical: #d03b3b;
+    --radius: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-size: 15px; line-height: 1.5; }
+  main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+  header h1 { font-size: 28px; font-weight: 650; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--ink-2); }
+  .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 20px; margin-top: 24px; }
+
+  .modes { display: inline-flex; background: var(--page); border: 1px solid var(--hairline); border-radius: 8px; padding: 3px; gap: 2px; }
+  .modes button { background: none; border: 0; color: var(--ink-2); font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+  .modes button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hairline); }
+  .modes button:focus-visible, .btn:focus-visible, textarea:focus-visible, .sort button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  textarea { width: 100%; min-height: 190px; margin-top: 14px; resize: vertical; background: var(--page); color: var(--ink);
+             border: 1px solid var(--hairline); border-radius: 8px; padding: 14px; font: inherit; font-size: 15px; line-height: 1.6; }
+  textarea::placeholder { color: var(--muted); }
+  .actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { font: inherit; font-size: 14px; border-radius: 8px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--hairline); background: var(--surface-2); color: var(--ink); }
+  .btn:hover { border-color: rgba(255, 255, 255, 0.22); }
+  .btn.primary { background: var(--ink); color: #0b0b0b; border-color: var(--ink); font-weight: 600; }
+  .btn.primary:hover { background: #ffffff; }
+  .btn[disabled] { opacity: 0.55; cursor: progress; }
+  .count { margin-left: auto; color: var(--muted); font-size: 13px; }
+  .hint { color: var(--muted); font-size: 13px; }
+
+  .error { margin-top: 16px; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(208, 59, 59, 0.5); background: rgba(208, 59, 59, 0.10); color: var(--ink); }
+  [hidden] { display: none !important; }
+
+  /* one text */
+  .hero { display: flex; align-items: baseline; gap: 12px; }
+  .hero .figure { font-size: 56px; font-weight: 650; line-height: 1; }
+  .hero .label { color: var(--ink-2); }
+  .meter { --c: var(--accent); position: relative; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--c) 22%, transparent); overflow: hidden; }
+  .meter > span { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--c); }
+  .meter.big { height: 12px; border-radius: 6px; margin: 18px 0 16px; }
+  .meter.big > span { border-radius: 6px; }
+  .v-human { --c: var(--accent); }
+  .v-unsure { --c: var(--muted); }
+  .v-maybe { --c: var(--warning); }
+  .v-ai { --c: var(--critical); }
+  .v-empty { --c: var(--muted); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; white-space: nowrap;
+          color: var(--ink); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+  .chip .icon { color: var(--c); font-weight: 700; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: var(--ink-2); }
+  .notes { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { display: inline-block; font-size: 12px; color: var(--ink-2); border: 1px solid var(--hairline); border-radius: 6px; padding: 2px 8px; }
+  .tag.warn { border-color: rgba(250, 178, 25, 0.45); }
+  .tag.right { border-color: rgba(57, 135, 229, 0.55); color: var(--ink); }
+  .tag.wrong { border-color: rgba(208, 59, 59, 0.60); color: var(--ink); }
+  .truth { margin-top: 4px; }
+  .detail { margin-top: 14px; color: var(--muted); font-size: 13px; }
+
+  /* many comments: a meter list, sorted */
+  .summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .summary .total { color: var(--ink-2); margin-right: 4px; }
+  .sort { margin-left: auto; display: inline-flex; gap: 2px; background: var(--page); border: 1px solid var(--hairline); border-radius: 8px; padding: 3px; }
+  .sort button { background: none; border: 0; color: var(--ink-2); font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+  .sort button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
+  .rows { margin-top: 14px; border-top: 1px solid var(--grid); }
+  .row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 150px 52px 132px; gap: 14px; align-items: center;
+         padding: 12px 6px; border-bottom: 1px solid var(--grid); border-radius: 6px; }
+  .row:hover { background: rgba(255, 255, 255, 0.03); }
+  .row .rank { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+  .row .text { overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .row .text.open { -webkit-line-clamp: unset; display: block; }
+  .row .pct { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+  .row .flags { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  @media (max-width: 680px) {
+    .row { grid-template-columns: 24px minmax(0, 1fr) 52px; }
+    .row .meter { grid-column: 2 / 3; grid-row: 2; }
+    .row .chip { grid-column: 3 / 4; grid-row: 2; justify-self: end; }
+  }
+
+  details { margin-top: 28px; color: var(--ink-2); }
+  details summary { cursor: pointer; color: var(--ink); }
+  details p { margin: 10px 0 0; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Is this comment AI-written?</h1>
+    <p>Our fine-tuned detector for short Chinese–English social-media posts. Paste one text, or many comments one per line.</p>
+  </header>
+
+  <section class="card" aria-label="Input">
+    <div class="modes" role="group" aria-label="Input mode">
+      <button type="button" id="mode-single" aria-pressed="true">One text</button>
+      <button type="button" id="mode-batch" aria-pressed="false">Many comments</button>
+    </div>
+    <textarea id="input" spellcheck="false" placeholder="Paste a post or comment, e.g. 我今天meeting太多了，晚上还要赶deadline"></textarea>
+    <div class="actions">
+      <button type="button" class="btn primary" id="analyze">Analyze</button>
+      <button type="button" class="btn" id="example">Try an example</button>
+      <button type="button" class="btn" id="clear">Clear</button>
+      <span class="hint">Ctrl + Enter</span>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="error" id="error" role="alert" hidden></div>
+  </section>
+
+  <section class="card" id="single" aria-live="polite" hidden>
+    <div class="hero"><span class="figure" id="s-figure"></span><span class="label">AI probability</span></div>
+    <div class="meter big" id="s-meter" role="meter" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <div class="facts"><span class="chip" id="s-chip"></span><span id="s-percentile"></span></div>
+    <div class="notes" id="s-notes"></div>
+    <div class="detail" id="s-detail"></div>
+  </section>
+
+  <section class="card" id="batch" aria-live="polite" hidden>
+    <div class="summary" id="b-summary">
+      <div class="sort" role="group" aria-label="Order">
+        <button type="button" id="sort-ai" aria-pressed="true">Most AI-like first</button>
+        <button type="button" id="sort-input" aria-pressed="false">Input order</button>
+      </div>
+    </div>
+    <div class="rows" id="b-rows" role="list"></div>
+  </section>
+
+  <details>
+    <summary>How to read the numbers</summary>
+    <p><b>AI probability</b> is the detector's score mapped to a probability on our dev posts, about half of which are AI-written. It assumes that half-and-half mix: where AI comments are rarer, a high number is less certain than it looks.</p>
+    <p id="thresholds"><b>Verdicts</b> use the thresholds of our paper, set on human Chinese-only posts: <i>possibly AI</i> flags about 5% of human posts, <i>likely AI</i> about 1%; below them a text is <i>uncertain</i> or <i>likely human</i>.</p>
+    <p><b>Where it works.</b> The detector was trained and tested on short Weibo- and Reddit-style posts and comments, most of the AI ones written by DeepSeek-V4.1-Flash. There it separates human from AI posts almost perfectly (AUROC 0.99). On other platforms, other models and other genres it is weaker, very short texts are hard for any detector, and it reads only the first 160 tokens. Use it as a screening signal, never as proof that a person used AI.</p>
+  </details>
+  <footer>CSCI-UA 0469 · Group 32 · runs locally; texts you paste are not stored. Examples are real texts drawn at random from our dev data: human posts, comments, notes and reviews from Weibo, Reddit, Xiaohongshu, Douban and a student forum, and AI texts by 20 models (DeepSeek, Qwen, InternLM, Gemma, GPT, Claude, Gemini, GLM), with and without English.</footer>
+</main>
+
+<script>
+"use strict";
+const VERDICTS = {
+  ai: { icon: "▲", label: "Likely AI", count: "likely AI" },
+  maybe: { icon: "!", label: "Possibly AI", count: "possibly AI" },
+  unsure: { icon: "?", label: "Uncertain", count: "uncertain" },
+  human: { icon: "✓", label: "Likely human", count: "likely human" },
+  empty: { icon: "–", label: "No text left", count: "empty" },
+};
+
+const $ = (id) => document.getElementById(id);
+let batchMode = false;
+let lastBatch = [];
+let order = "ai";
+let truth = new Map();  // example text -> its true provenance and condition
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function pct(p) {
+  if (p < 0.01) return "<1%";
+  if (p > 0.99) return ">99%";
+  return Math.round(p * 100) + "%";
+}
+function chip(verdict) {
+  const v = VERDICTS[verdict];
+  const c = el("span", "chip v-" + verdict);
+  c.append(el("span", "icon", v.icon), el("span", "", v.label));
+  return c;
+}
+function meter(item, cls) {
+  const m = el("div", "meter " + (cls || "") + " v-" + item.verdict);
+  const fill = el("span");
+  const p = item.verdict === "empty" ? 0 : item.ai_probability;
+  fill.style.width = Math.max(p * 100, 1.5) + "%";
+  m.append(fill);
+  m.setAttribute("role", "meter");
+  m.setAttribute("aria-valuemin", "0");
+  m.setAttribute("aria-valuemax", "100");
+  m.setAttribute("aria-valuenow", String(Math.round(p * 100)));
+  m.setAttribute("aria-label", "AI probability");
+  return m;
+}
+function notes(item) {
+  const out = [];
+  if (item.code_switched) out.push(["Chinese–English mixed", ""]);
+  if (item.short) out.push(["Very short: less reliable", "warn"]);
+  if (item.truncated) out.push(["Long: only the first 160 tokens are read", "warn"]);
+  return out;
+}
+function truthOf(item) {
+  const t = truth.get(item.text.trim());
+  if (!t || item.verdict === "empty") return null;
+  const flagged = item.verdict === "ai" || item.verdict === "maybe";
+  return { ...t, right: flagged === (t.provenance === "ai") };
+}
+function truthTag(item) {
+  const t = truthOf(item);
+  if (!t) return null;
+  const who = t.provenance === "ai"
+    ? "AI · " + t.model + (t.unseen ? " (never seen in training)" : "") + " · " + t.kind
+    : "human · " + t.kind;
+  const what = t.condition === "cs" ? "code-switched" : "Chinese only";
+  const tag = el("span", "tag " + (t.right ? "right" : "wrong"), (t.right ? "✓ " : "✗ ") + "Truth: " + who + " · " + what);
+  tag.title = t.right ? "The detector got this example right" : "The detector got this example wrong";
+  return tag;
+}
+async function loadExample() {
+  $("error").hidden = true;
+  try {
+    const res = await fetch("/api/examples?n=" + (batchMode ? 8 : 1));
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    truth = new Map(data.examples.map((e) => [e.text.trim(), e]));
+    $("input").value = data.examples.map((e) => e.text).join("\n");
+    updateCount();
+  } catch (err) {
+    showError("Could not load examples: " + err.message);
+  }
+}
+function percentileText(item) {
+  const p = item.human_percentile;
+  if (p >= 0.9995) return "Higher than every human post in our dev set";
+  if (p < 0.0005) return "Lower than every human post in our dev set";
+  return "Higher than " + (p * 100).toFixed(1) + "% of the human posts in our dev set";
+}
+
+function setMode(batch) {
+  batchMode = batch;
+  $("mode-single").setAttribute("aria-pressed", String(!batch));
+  $("mode-batch").setAttribute("aria-pressed", String(batch));
+  $("input").placeholder = batch
+    ? "One comment per line, e.g.\n我今天meeting太多了，晚上还要赶deadline\n感谢分享！这些tips真的很实用"
+    : "Paste a post or comment, e.g. 我今天meeting太多了，晚上还要赶deadline";
+  updateCount();
+}
+function updateCount() {
+  const text = $("input").value;
+  $("count").textContent = batchMode
+    ? text.split("\n").filter((s) => s.trim()).length + " comments"
+    : text.trim().length + " characters";
+}
+
+async function analyze() {
+  const text = $("input").value;
+  $("error").hidden = true;
+  if (!text.trim()) {
+    showError("Paste some text first.");
+    return;
+  }
+  const button = $("analyze");
+  button.disabled = true;
+  button.textContent = "Analyzing…";
+  try {
+    const res = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, batch: batchMode }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    if (data.batch) renderBatch(data.results);
+    else renderSingle(data.results[0]);
+  } catch (err) {
+    showError("Could not analyze: " + err.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Analyze";
+  }
+}
+function showError(message) {
+  $("error").textContent = message;
+  $("error").hidden = false;
+}
+
+function renderSingle(item) {
+  $("batch").hidden = true;
+  $("single").hidden = false;
+  const empty = item.verdict === "empty";
+  $("s-figure").textContent = empty ? "–" : pct(item.ai_probability);
+  const old = $("s-meter");
+  const m = meter(item, "big");
+  m.id = "s-meter";
+  old.replaceWith(m);
+  $("s-chip").replaceWith(Object.assign(chip(item.verdict), { id: "s-chip" }));
+  $("s-percentile").textContent = empty ? "Links, mentions and emoji are removed before scoring; nothing was left." : percentileText(item);
+  const box = $("s-notes");
+  box.replaceChildren();
+  if (!empty) {
+    const t = truthTag(item);
+    if (t) box.append(t);
+    for (const [label, cls] of notes(item)) box.append(el("span", "tag " + cls, label));
+    box.append(el("span", "tag", item.chars + " characters"));
+  }
+  $("s-detail").textContent = empty ? "" : "Detector score " + item.score.toFixed(3) + " (0–1, not a probability by itself).";
+}
+
+function renderBatch(items) {
+  $("single").hidden = true;
+  $("batch").hidden = false;
+  lastBatch = items;
+  drawBatch();
+}
+function drawBatch() {
+  const items = lastBatch.slice();
+  if (order === "ai") items.sort((a, b) => (b.ai_probability ?? -1) - (a.ai_probability ?? -1) || a.index - b.index);
+  const counts = { ai: 0, maybe: 0, unsure: 0, human: 0, empty: 0 };
+  for (const it of items) counts[it.verdict] += 1;
+  const summary = $("b-summary");
+  for (const node of Array.from(summary.children)) if (!node.classList.contains("sort")) node.remove();
+  const parts = [el("span", "total", items.length + (items.length === 1 ? " comment" : " comments"))];
+  for (const key of ["ai", "maybe", "unsure", "human", "empty"]) {
+    if (!counts[key]) continue;
+    const c = chip(key);
+    c.lastChild.textContent = counts[key] + " " + VERDICTS[key].count;
+    parts.push(c);
+  }
+  const judged = items.map(truthOf).filter(Boolean);
+  if (judged.length) {
+    const right = judged.filter((t) => t.right).length;
+    parts.push(el("span", "total", "· detector right on " + right + " of " + judged.length + " examples (✓ right, ✗ wrong)"));
+  }
+  summary.prepend(...parts);
+
+  const rows = $("b-rows");
+  rows.replaceChildren();
+  items.forEach((it, i) => {
+    const row = el("div", "row");
+    row.setAttribute("role", "listitem");
+    const textBox = el("div");
+    const text = el("div", "text", it.text);
+    text.title = "Click to expand";
+    text.addEventListener("click", () => text.classList.toggle("open"));
+    textBox.append(text);
+    const flags = notes(it).map(([label]) => label);
+    if (flags.length) textBox.append(el("div", "flags", flags.join(" · ")));
+    const t = truthTag(it);
+    if (t) {
+      const line = el("div", "truth");
+      line.append(t);
+      textBox.append(line);
+    }
+    const figure = el("div", "pct", it.verdict === "empty" ? "–" : pct(it.ai_probability));
+    if (it.verdict !== "empty") {
+      row.title = "Score " + it.score.toFixed(3) + " · " + percentileText(it) + " · " + it.chars + " characters";
+    }
+    row.append(el("div", "rank", String(order === "ai" ? i + 1 : it.index + 1)), textBox, meter(it), figure, chip(it.verdict));
+    rows.append(row);
+  });
+}
+function setOrder(value) {
+  order = value;
+  $("sort-ai").setAttribute("aria-pressed", String(value === "ai"));
+  $("sort-input").setAttribute("aria-pressed", String(value === "input"));
+  if (lastBatch.length) drawBatch();
+}
+
+async function loadInfo() {
+  try {
+    const info = await (await fetch("/api/info")).json();
+    const t = info.thresholds;
+    $("thresholds").innerHTML = "";
+    $("thresholds").append(
+      el("b", "", "Verdicts"),
+      document.createTextNode(" use the thresholds of our paper, set on human Chinese-only posts: "),
+      el("i", "", "possibly AI"),
+      document.createTextNode(" from " + pct(t.possibly_ai.probability) + " up flags about 5% of human posts, "),
+      el("i", "", "likely AI"),
+      document.createTextNode(" from " + pct(t.likely_ai.probability) + " up about 1%. Below the first line a text is "),
+      el("i", "", "uncertain"),
+      document.createTextNode(" from " + pct(t.uncertain.probability) + " up and "),
+      el("i", "", "likely human"),
+      document.createTextNode(" under it."),
+    );
+  } catch (err) { /* the static sentence stays */ }
+}
+
+$("mode-single").addEventListener("click", () => setMode(false));
+$("mode-batch").addEventListener("click", () => setMode(true));
+$("analyze").addEventListener("click", analyze);
+$("clear").addEventListener("click", () => { $("input").value = ""; truth = new Map(); updateCount(); $("input").focus(); });
+$("example").addEventListener("click", loadExample);
+$("sort-ai").addEventListener("click", () => setOrder("ai"));
+$("sort-input").addEventListener("click", () => setOrder("input"));
+$("input").addEventListener("input", updateCount);
+$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) analyze(); });
+setMode(false);
+loadInfo();
+</script>
+</body>
+</html>

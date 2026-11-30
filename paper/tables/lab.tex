@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Block A AUROC} & \multicolumn{4}{c}{Human texts flagged (\%)} & Unseen & \multicolumn{2}{c}{AI comments flagged (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(lr){9-10}
+Variant & cs & mono & cs posts & comm. & RedNote & Douban cs & families & Q4 min & rewrites \\
+\midrule
+1. Released AIGC short, not fine-tuned & 0.847 & 0.873 & 3.3 & 1.7 & 10.8 & 4.3 & 0.846 & 47.8 & 40.7 \\
+2. Fine-tuned on Block A train (3 seeds) & 0.978 & 0.972 & 4.2 & 4.7 & -- & -- & -- & 77.1 & -- \\
+3. + extra pool, augm., comments, run 1, human cs & 0.989 & 0.984 & 5.0 & 4.9 & 2.5 & 7.1 & 0.754 & 88.8 & 84.6 \\
+4. + RedNote (matched human) & 0.992 & 0.977 & 6.3 & 3.6 & 7.6 & 7.2 & 0.924 & 86.8 & 85.5 \\
+5. + RedNote (all human) & 0.993 & 0.979 & 5.0 & 2.7 & 3.5 & 5.7 & 0.933 & 83.5 & 82.5 \\
+6. + RedNote, lower 6 layers frozen & 0.992 & 0.977 & 3.3 & 3.3 & 6.3 & 4.8 & 0.919 & 83.9 & 80.3 \\
+7. + RedNote and reviews & 0.991 & 0.969 & 3.0 & 2.1 & 5.1 & 1.6 & 0.926 & 83.7 & 83.3 \\
+\midrule
+8. Frozen: ensemble of 3 and 7 & 0.994 & 0.980 & 5.0 & 5.0 & 3.8 & 4.2 & 0.908 & 89.2 & 88.2 \\
+\midrule
+\textit{Frozen, test halves} & 0.987 & 0.991 & 5.3 & 3.7 & 3.7 & 4.9 & 0.903 & 90.9 & 87.0 \\
+\bottomrule
+\end{tabular}

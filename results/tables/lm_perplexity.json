@@ -1,0 +1,53 @@
+{
+  "pool_texts": 346593,
+  "pool_tokens": 8169224,
+  "dev_texts": 600,
+  "add_k": {
+    "1.0": 58223.19,
+    "0.1": 32371.22,
+    "0.01": 19239.72,
+    "0.003": 16143.51,
+    "0.001": 14961.6,
+    "0.0003": 15327.55,
+    "0.0001": 17415.25
+  },
+  "kn": {
+    "ney": 712.71,
+    "0.5": 915.9,
+    "0.6": 828.56,
+    "0.7": 767.74,
+    "0.75": 745.11,
+    "0.8": 727.28,
+    "0.85": 714.53,
+    "0.9": 708.1,
+    "0.95": 712.17
+  },
+  "best_add_k": {
+    "setting": "0.001",
+    "dev_perplexity": 14961.6,
+    "smoothing": "add_k",
+    "k": 0.001,
+    "min_count": 2,
+    "discount": null,
+    "discounts_used": null,
+    "vocabulary": 125823,
+    "train_tokens": 8515817,
+    "trigram_types": 6111265
+  },
+  "best_kn": {
+    "setting": "0.9",
+    "dev_perplexity": 708.1,
+    "smoothing": "kn",
+    "k": 1.0,
+    "min_count": 2,
+    "discount": 0.9,
+    "discounts_used": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "vocabulary": 125823,
+    "train_tokens": 8515817,
+    "trigram_types": 6111265
+  }
+}

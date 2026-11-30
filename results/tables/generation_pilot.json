@@ -1,0 +1,200 @@
+{
+  "note": "40 Block A train groups (30 code-switched, 10 monolingual); describer Qwen3.5-4B; written by scripts/generate_local.py pilot-summary from data/raw/generation/logs/*_pilot.jsonl",
+  "runs": {
+    "1a: draft prompts; Gemma with --reasoning-budget 0": {
+      "describe/gemma-4-e4b": {
+        "groups": 40,
+        "requests": 104,
+        "accepted": 10,
+        "failed_groups": 30,
+        "first_try_accept_rate": 0.15,
+        "rejections": {
+          "latin_in_description": 90,
+          "not_one_sentence": 4
+        }
+      },
+      "describe/qwen3.5-4b": {
+        "groups": 40,
+        "requests": 46,
+        "accepted": 39,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.925,
+        "rejections": {
+          "latin_in_description": 7
+        }
+      },
+      "write/gemma-4-e4b": {
+        "groups": 39,
+        "requests": 100,
+        "accepted": 12,
+        "failed_groups": 27,
+        "first_try_accept_rate": 0.1795,
+        "rejections": {
+          "mostly_english": 31,
+          "length": 18,
+          "list": 17,
+          "not_mono": 17,
+          "collapse": 4,
+          "wrong_script": 1
+        }
+      },
+      "write/qwen3.5-4b": {
+        "groups": 39,
+        "requests": 50,
+        "accepted": 38,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.7949,
+        "rejections": {
+          "collapse": 8,
+          "length": 4
+        }
+      }
+    },
+    "1b: draft prompts; thinking off per request": {
+      "describe/gemma-4-e4b": {
+        "groups": 40,
+        "requests": 40,
+        "accepted": 40,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "describe/qwen3.5-4b": {
+        "groups": 40,
+        "requests": 46,
+        "accepted": 39,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.925,
+        "rejections": {
+          "latin_in_description": 7
+        }
+      },
+      "write/gemma-4-e4b": {
+        "groups": 39,
+        "requests": 54,
+        "accepted": 34,
+        "failed_groups": 5,
+        "first_try_accept_rate": 0.7692,
+        "rejections": {
+          "length": 12,
+          "collapse": 8
+        }
+      },
+      "write/qwen3.5-4b": {
+        "groups": 39,
+        "requests": 50,
+        "accepted": 38,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.7949,
+        "rejections": {
+          "collapse": 8,
+          "length": 4
+        }
+      }
+    },
+    "2: length and English-word caps in the prompt": {
+      "describe/gemma-4-e4b": {
+        "groups": 40,
+        "requests": 42,
+        "accepted": 39,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.975,
+        "rejections": {
+          "latin_in_description": 3
+        }
+      },
+      "describe/qwen3.5-4b": {
+        "groups": 40,
+        "requests": 49,
+        "accepted": 38,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.875,
+        "rejections": {
+          "latin_in_description": 11
+        }
+      },
+      "write/gemma-4-e4b": {
+        "groups": 38,
+        "requests": 71,
+        "accepted": 25,
+        "failed_groups": 13,
+        "first_try_accept_rate": 0.5263,
+        "rejections": {
+          "length": 40,
+          "collapse": 4,
+          "too_much_english": 2
+        }
+      },
+      "write/qwen3.5-4b": {
+        "groups": 38,
+        "requests": 55,
+        "accepted": 34,
+        "failed_groups": 4,
+        "first_try_accept_rate": 0.6842,
+        "rejections": {
+          "collapse": 16,
+          "length": 3,
+          "mostly_english": 1,
+          "too_much_english": 1
+        }
+      }
+    },
+    "3: frozen prompts v1; Qwen": {
+      "write/qwen3.5-4b": {
+        "groups": 38,
+        "requests": 57,
+        "accepted": 37,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.6842,
+        "rejections": {
+          "collapse": 10,
+          "length": 7,
+          "too_much_english": 1,
+          "refusal_or_empty": 1,
+          "not_mono": 1
+        }
+      }
+    },
+    "4: Hunyuan-4B-Instruct, judged before the cleaner stripped its <answer> tags (see 5)": {
+      "write/hunyuan-4b": {
+        "groups": 38,
+        "requests": 105,
+        "accepted": 5,
+        "failed_groups": 33,
+        "first_try_accept_rate": 0.1053,
+        "rejections": {
+          "collapse": 65,
+          "not_mono": 30,
+          "length": 5
+        }
+      }
+    },
+    "5: Hunyuan-4B-Instruct judged again from the cache; InternLM3-8B-Instruct": {
+      "write/hunyuan-4b": {
+        "groups": 38,
+        "requests": 92,
+        "accepted": 15,
+        "failed_groups": 23,
+        "first_try_accept_rate": 0.2105,
+        "rejections": {
+          "collapse": 65,
+          "length": 10,
+          "too_much_english": 1,
+          "inline_hashtag": 1
+        }
+      },
+      "write/internlm3-8b": {
+        "groups": 38,
+        "requests": 77,
+        "accepted": 24,
+        "failed_groups": 14,
+        "first_try_accept_rate": 0.3947,
+        "rejections": {
+          "collapse": 40,
+          "length": 9,
+          "too_much_english": 4
+        }
+      }
+    }
+  }
+}

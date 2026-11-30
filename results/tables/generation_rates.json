@@ -1,0 +1,203 @@
+{
+  "table": {
+    "describe/A/deepseek-flash": {
+      "groups": 3000,
+      "requests": 3020,
+      "accepted_groups": 2997,
+      "failed_groups": 3,
+      "refusal_rate": 0.0003,
+      "rejections": {
+        "english_in_description": 20,
+        "not_one_sentence": 2,
+        "refusal_or_empty": 1
+      }
+    },
+    "describe/A/qwen3.5-4b": {
+      "groups": 3000,
+      "requests": 3098,
+      "accepted_groups": 2976,
+      "failed_groups": 24,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "english_in_description": 118,
+        "echo": 2,
+        "not_one_sentence": 2
+      }
+    },
+    "describe/B/deepseek-flash": {
+      "groups": 1305,
+      "requests": 1321,
+      "accepted_groups": 1301,
+      "failed_groups": 4,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "english_in_description": 20
+      }
+    },
+    "describe/B/qwen3.5-4b": {
+      "groups": 1305,
+      "requests": 1332,
+      "accepted_groups": 1299,
+      "failed_groups": 6,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "english_in_description": 32,
+        "not_one_sentence": 1
+      }
+    },
+    "held_out/A/gemma-4-e4b": {
+      "groups": 296,
+      "requests": 605,
+      "accepted_groups": 192,
+      "failed_groups": 104,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "length": 348,
+        "too_much_english": 32,
+        "collapse": 25,
+        "mostly_english": 5,
+        "wrong_script": 2,
+        "traditional": 1
+      },
+      "collapse_rate": 0.0413
+    },
+    "rewrite/B/deepseek-flash": {
+      "groups": 1232,
+      "requests": 1237,
+      "accepted_groups": 1231,
+      "failed_groups": 1,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "length": 6
+      },
+      "not_mono_rate": 0.0
+    },
+    "rewrite/B/internlm3-8b": {
+      "groups": 245,
+      "requests": 262,
+      "accepted_groups": 242,
+      "failed_groups": 3,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "not_mono": 19,
+        "length": 1
+      },
+      "not_mono_rate": 0.0725
+    },
+    "rewrite/B/qwen3.5-4b": {
+      "groups": 584,
+      "requests": 642,
+      "accepted_groups": 565,
+      "failed_groups": 19,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "not_mono": 68,
+        "length": 9
+      },
+      "not_mono_rate": 0.1059
+    },
+    "write/A/deepseek-flash": {
+      "groups": 2997,
+      "requests": 3480,
+      "accepted_groups": 2895,
+      "failed_groups": 102,
+      "refusal_rate": 0.0009,
+      "rejections": {
+        "collapse": 280,
+        "length": 229,
+        "promo": 31,
+        "too_much_english": 29,
+        "not_mono": 9,
+        "copy": 3,
+        "refusal_or_empty": 3,
+        "mostly_english": 1
+      },
+      "collapse_rate": 0.1538,
+      "not_mono_rate": 0.0054
+    },
+    "write/A/internlm3-8b": {
+      "groups": 1488,
+      "requests": 2967,
+      "accepted_groups": 982,
+      "failed_groups": 506,
+      "refusal_rate": 0.0003,
+      "rejections": {
+        "collapse": 1254,
+        "length": 636,
+        "too_much_english": 66,
+        "promo": 11,
+        "not_mono": 6,
+        "traditional": 5,
+        "mostly_english": 3,
+        "wrong_script": 3,
+        "refusal_or_empty": 1
+      },
+      "collapse_rate": 0.7029,
+      "not_mono_rate": 0.0051
+    },
+    "write/A/qwen3.5-4b": {
+      "groups": 1488,
+      "requests": 1998,
+      "accepted_groups": 1376,
+      "failed_groups": 112,
+      "refusal_rate": 0.007,
+      "rejections": {
+        "collapse": 427,
+        "length": 118,
+        "too_much_english": 35,
+        "mostly_english": 15,
+        "refusal_or_empty": 14,
+        "promo": 10,
+        "not_mono": 2,
+        "traditional": 1
+      },
+      "collapse_rate": 0.3529,
+      "not_mono_rate": 0.0025
+    },
+    "write/B/deepseek-flash": {
+      "groups": 1301,
+      "requests": 1584,
+      "accepted_groups": 1232,
+      "failed_groups": 69,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "collapse": 302,
+        "copy": 25,
+        "few_chinese": 21,
+        "too_much_english": 3,
+        "length": 1
+      },
+      "collapse_rate": 0.1907
+    },
+    "write/B/internlm3-8b": {
+      "groups": 647,
+      "requests": 1639,
+      "accepted_groups": 245,
+      "failed_groups": 402,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "collapse": 1373,
+        "too_much_english": 11,
+        "length": 9,
+        "few_chinese": 1
+      },
+      "collapse_rate": 0.8377
+    },
+    "write/B/qwen3.5-4b": {
+      "groups": 652,
+      "requests": 966,
+      "accepted_groups": 584,
+      "failed_groups": 68,
+      "refusal_rate": 0.0,
+      "rejections": {
+        "collapse": 220,
+        "mostly_english": 137,
+        "length": 16,
+        "too_much_english": 6,
+        "few_chinese": 3
+      },
+      "collapse_rate": 0.2277
+    }
+  },
+  "generator_list_tex": "(DeepSeek-V4.1-Flash as the main generators, Gemma 4 E4B held out; 4-bit GGUF files in llama.cpp)"
+}

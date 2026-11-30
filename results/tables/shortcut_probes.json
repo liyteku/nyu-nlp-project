@@ -1,0 +1,264 @@
+{
+  "generators": [
+    "deepseek-flash"
+  ],
+  "n": {
+    "train": 1769,
+    "dev_cs": 582,
+    "dev_mono": 591
+  },
+  "share_changed_by_typography": {
+    "ai/cs": 0.8288,
+    "ai/mono": 0.9553,
+    "human/cs": 0.6467,
+    "human/mono": 0.6
+  },
+  "dev": {
+    "raw": {
+      "format_features_alone": [
+        [
+          "fmt_fullwidth_share",
+          0.8035
+        ],
+        [
+          "fmt_[",
+          0.2417
+        ],
+        [
+          "fmt_]",
+          0.2417
+        ],
+        [
+          "fmt_repeats",
+          0.3211
+        ],
+        [
+          "fmt_\uff0c",
+          0.6423
+        ],
+        [
+          "fmt_spaces",
+          0.3637
+        ],
+        [
+          "fmt_ends_with_punct",
+          0.5794
+        ],
+        [
+          "fmt_\u3002",
+          0.5793
+        ]
+      ],
+      "length_features_alone": {
+        "cs": {
+          "all": {
+            "chars": 0.3838,
+            "tokens": 0.3932,
+            "chars_per_token": 0.5037
+          },
+          "deepseek-flash": {
+            "chars": 0.3838,
+            "tokens": 0.3932,
+            "chars_per_token": 0.5037
+          }
+        },
+        "mono": {
+          "all": {
+            "chars": 0.3469,
+            "tokens": 0.3571,
+            "chars_per_token": 0.4267
+          },
+          "deepseek-flash": {
+            "chars": 0.3469,
+            "tokens": 0.3571,
+            "chars_per_token": 0.4267
+          }
+        }
+      },
+      "probe_length": {
+        "l2": 0.1,
+        "dev_auroc_cs": 0.6144,
+        "dev_auroc_mono": 0.6499
+      },
+      "probe_format": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.9279,
+        "dev_auroc_mono": 0.887
+      },
+      "probe_english_share": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.5793,
+        "dev_auroc_mono": 0.6083
+      },
+      "G1": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.9892,
+        "dev_auroc_mono": 0.9839
+      }
+    },
+    "no_typography": {
+      "format_features_alone": [
+        [
+          "fmt_fullwidth_share",
+          0.6853
+        ],
+        [
+          "fmt_\uff0c",
+          0.6651
+        ],
+        [
+          "fmt_ends_with_punct",
+          0.6445
+        ],
+        [
+          "fmt_\u3002",
+          0.5945
+        ],
+        [
+          "fmt_spaces",
+          0.4439
+        ],
+        [
+          "fmt_.",
+          0.4517
+        ],
+        [
+          "fmt_repeats",
+          0.4556
+        ],
+        [
+          "fmt_\uff01",
+          0.4629
+        ]
+      ],
+      "length_features_alone": {
+        "cs": {
+          "all": {
+            "chars": 0.4976,
+            "tokens": 0.5077,
+            "chars_per_token": 0.4864
+          },
+          "deepseek-flash": {
+            "chars": 0.4976,
+            "tokens": 0.5077,
+            "chars_per_token": 0.4864
+          }
+        },
+        "mono": {
+          "all": {
+            "chars": 0.4449,
+            "tokens": 0.4526,
+            "chars_per_token": 0.4485
+          },
+          "deepseek-flash": {
+            "chars": 0.4449,
+            "tokens": 0.4526,
+            "chars_per_token": 0.4485
+          }
+        }
+      },
+      "probe_length": {
+        "l2": 0.0001,
+        "dev_auroc_cs": 0.5323,
+        "dev_auroc_mono": 0.5084
+      },
+      "probe_format": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.8653,
+        "dev_auroc_mono": 0.8014
+      },
+      "probe_english_share": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.5402,
+        "dev_auroc_mono": 0.5
+      },
+      "G1": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.9743,
+        "dev_auroc_mono": 0.955
+      }
+    },
+    "normalized": {
+      "format_features_alone": [
+        [
+          "fmt_fullwidth_share",
+          0.665
+        ],
+        [
+          "fmt_\uff0c",
+          0.6607
+        ],
+        [
+          "fmt_spaces",
+          0.3867
+        ],
+        [
+          "fmt_\uff01",
+          0.4454
+        ],
+        [
+          "fmt_\u2026",
+          0.4518
+        ],
+        [
+          "fmt_.",
+          0.475
+        ],
+        [
+          "fmt_\uff08",
+          0.4767
+        ],
+        [
+          "fmt_\uff09",
+          0.4767
+        ]
+      ],
+      "length_features_alone": {
+        "cs": {
+          "all": {
+            "chars": 0.4936,
+            "tokens": 0.503,
+            "chars_per_token": 0.493
+          },
+          "deepseek-flash": {
+            "chars": 0.4936,
+            "tokens": 0.503,
+            "chars_per_token": 0.493
+          }
+        },
+        "mono": {
+          "all": {
+            "chars": 0.4431,
+            "tokens": 0.445,
+            "chars_per_token": 0.4912
+          },
+          "deepseek-flash": {
+            "chars": 0.4431,
+            "tokens": 0.445,
+            "chars_per_token": 0.4912
+          }
+        }
+      },
+      "probe_length": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.537,
+        "dev_auroc_mono": 0.5121
+      },
+      "probe_format": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.7931,
+        "dev_auroc_mono": 0.6714
+      },
+      "probe_english_share": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.5402,
+        "dev_auroc_mono": 0.5
+      },
+      "G1": {
+        "l2": 1e-05,
+        "dev_auroc_cs": 0.9708,
+        "dev_auroc_mono": 0.9414
+      }
+    }
+  }
+}

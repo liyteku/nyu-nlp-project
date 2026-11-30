@@ -1,0 +1,64 @@
+{
+  "level_rule": "v4",
+  "weibo_senti_100k": {
+    "posts": 119988,
+    "candidates_raw": {
+      "B": 11311,
+      "C": 2783
+    },
+    "candidates_normalized": {
+      "B": 5204,
+      "C": 1297
+    },
+    "filter_reasons": {
+      "length": 45377,
+      "empty": 16303,
+      "few_chinese": 8626,
+      "share": 5234,
+      "garbled": 3935,
+      "title": 3345,
+      "promo": 1422,
+      "inline_hashtag": 1008,
+      "mostly_english": 711,
+      "traditional": 197
+    },
+    "eligible_for_block_a": 48789,
+    "eligible_by_level": {
+      "0": 46931,
+      "1": 1338,
+      "2": 520
+    },
+    "eligible_without_latin": 41746
+  },
+  "reddit_china_irl": {
+    "posts": 263860,
+    "candidates_raw": {
+      "B": 32845,
+      "C": 10257
+    },
+    "candidates_normalized": {
+      "B": 31843,
+      "C": 9196
+    },
+    "filter_reasons": {
+      "length": 98669,
+      "traditional": 17247,
+      "few_chinese": 16089,
+      "mostly_english": 4295,
+      "empty": 2047,
+      "bot": 1946,
+      "garbled": 475,
+      "title": 386,
+      "promo": 179,
+      "share": 15,
+      "inline_hashtag": 9
+    },
+    "eligible_for_block_a": 148142,
+    "eligible_by_level": {
+      "0": 135397,
+      "1": 8695,
+      "2": 4050
+    },
+    "eligible_without_latin": 114331
+  }
+}

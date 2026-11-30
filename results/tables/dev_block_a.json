@@ -1,0 +1,5269 @@
+{
+  "aigc_short_zh": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.8469,
+      "ci": [
+        0.8168,
+        0.8735
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.5106,
+        "precision": 0.9057,
+        "f1": 0.6531,
+        "fpr": 0.05,
+        "accuracy": 0.7371,
+        "tp": 144,
+        "fp": 15,
+        "fn": 138,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.8469,
+          "ci": [
+            0.8167,
+            0.8754
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.8915,
+          "ci": [
+            0.8627,
+            0.9227
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.8012,
+          "ci": [
+            0.7498,
+            0.8502
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.7382,
+          "ci": [
+            0.6683,
+            0.797
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.8488,
+          "ci": [
+            0.7964,
+            0.9035
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.9391,
+          "ci": [
+            0.907,
+            0.9725
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.8391,
+        "ci": [
+          0.8003,
+          0.8761
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.8407,
+          "ci": [
+            0.8099,
+            0.8722
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.8615,
+          "ci": [
+            0.8099,
+            0.9106
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.872,
+      "ci": [
+        0.846,
+        0.8989
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.5052,
+        "precision": 0.9074,
+        "f1": 0.649,
+        "fpr": 0.05,
+        "accuracy": 0.731,
+        "tp": 147,
+        "fp": 15,
+        "fn": 144,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.872,
+          "ci": [
+            0.8459,
+            0.898
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.907,
+          "ci": [
+            0.8746,
+            0.9349
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.8437,
+          "ci": [
+            0.8088,
+            0.8901
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.7849,
+          "ci": [
+            0.7373,
+            0.8373
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.8129,
+          "ci": [
+            0.759,
+            0.8579
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.9607,
+          "ci": [
+            0.933,
+            0.9824
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.8776,
+        "ci": [
+          0.8474,
+          0.9066
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": -0.0251,
+        "ci": [
+          -0.065,
+          0.0105
+        ]
+      },
+      "all/length_matched": {
+        "difference": -0.0385,
+        "ci": [
+          -0.0837,
+          0.0056
+        ]
+      },
+      "deepseek-flash": {
+        "difference": -0.0251,
+        "ci": [
+          -0.0648,
+          0.009
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": -0.0385,
+        "ci": [
+          -0.0837,
+          0.0056
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.3759,
+      "precision": 0.9138,
+      "f1": 0.5327,
+      "fpr": 0.0333,
+      "accuracy": 0.6804,
+      "tp": 106,
+      "fp": 10,
+      "fn": 176,
+      "tn": 290
+    }
+  },
+  "binoculars_ernie45": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.6537,
+      "ci": [
+        0.6158,
+        0.6888
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.1879,
+        "precision": 0.7794,
+        "f1": 0.3029,
+        "fpr": 0.05,
+        "accuracy": 0.5808,
+        "tp": 53,
+        "fp": 15,
+        "fn": 229,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.6537,
+          "ci": [
+            0.6199,
+            0.6918
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.65,
+          "ci": [
+            0.5924,
+            0.7028
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.658,
+          "ci": [
+            0.6073,
+            0.7009
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6134,
+          "ci": [
+            0.5445,
+            0.689
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.646,
+          "ci": [
+            0.5853,
+            0.7063
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.7411,
+          "ci": [
+            0.682,
+            0.805
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6498,
+        "ci": [
+          0.6029,
+          0.6918
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.6466,
+          "ci": [
+            0.5969,
+            0.69
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.6732,
+          "ci": [
+            0.6116,
+            0.7484
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.6548,
+      "ci": [
+        0.6154,
+        0.6933
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0653,
+        "precision": 0.5588,
+        "f1": 0.1169,
+        "fpr": 0.05,
+        "accuracy": 0.5144,
+        "tp": 19,
+        "fp": 15,
+        "fn": 272,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.6548,
+          "ci": [
+            0.6244,
+            0.6958
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.657,
+          "ci": [
+            0.598,
+            0.7105
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6517,
+          "ci": [
+            0.5999,
+            0.7124
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5459,
+          "ci": [
+            0.492,
+            0.6172
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.636,
+          "ci": [
+            0.5713,
+            0.709
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.7886,
+          "ci": [
+            0.7319,
+            0.8471
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6482,
+        "ci": [
+          0.6051,
+          0.7009
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": -0.0011,
+        "ci": [
+          -0.0502,
+          0.0496
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0017,
+        "ci": [
+          -0.0693,
+          0.0713
+        ]
+      },
+      "deepseek-flash": {
+        "difference": -0.0011,
+        "ci": [
+          -0.0487,
+          0.0501
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0017,
+        "ci": [
+          -0.0693,
+          0.0713
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0603,
+      "precision": 0.7727,
+      "f1": 0.1118,
+      "fpr": 0.0167,
+      "accuracy": 0.5361,
+      "tp": 17,
+      "fp": 5,
+      "fn": 265,
+      "tn": 295
+    }
+  },
+  "binoculars_qwen25": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.6239,
+      "ci": [
+        0.5894,
+        0.6606
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.1738,
+        "precision": 0.7656,
+        "f1": 0.2832,
+        "fpr": 0.05,
+        "accuracy": 0.5739,
+        "tp": 49,
+        "fp": 15,
+        "fn": 233,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.6239,
+          "ci": [
+            0.5888,
+            0.6578
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.6307,
+          "ci": [
+            0.5801,
+            0.6782
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6175,
+          "ci": [
+            0.5636,
+            0.6728
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6138,
+          "ci": [
+            0.5485,
+            0.6843
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.6031,
+          "ci": [
+            0.524,
+            0.6698
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.738,
+          "ci": [
+            0.6742,
+            0.8
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6194,
+        "ci": [
+          0.5776,
+          0.6584
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.6077,
+          "ci": [
+            0.5625,
+            0.6506
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.6551,
+          "ci": [
+            0.5927,
+            0.7257
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5928,
+      "ci": [
+        0.552,
+        0.6323
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0859,
+        "precision": 0.625,
+        "f1": 0.1511,
+        "fpr": 0.05,
+        "accuracy": 0.5245,
+        "tp": 25,
+        "fp": 15,
+        "fn": 266,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5928,
+          "ci": [
+            0.5549,
+            0.6324
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5652,
+          "ci": [
+            0.4996,
+            0.6261
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6242,
+          "ci": [
+            0.5778,
+            0.6819
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5038,
+          "ci": [
+            0.4382,
+            0.5707
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5506,
+          "ci": [
+            0.4827,
+            0.6248
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.7355,
+          "ci": [
+            0.6757,
+            0.7992
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6099,
+        "ci": [
+          0.5692,
+          0.6639
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0311,
+        "ci": [
+          -0.0199,
+          0.0884
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0095,
+        "ci": [
+          -0.0496,
+          0.0726
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0311,
+        "ci": [
+          -0.0205,
+          0.0892
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0095,
+        "ci": [
+          -0.0496,
+          0.0726
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0284,
+      "precision": 0.8,
+      "f1": 0.0548,
+      "fpr": 0.0067,
+      "accuracy": 0.5258,
+      "tp": 8,
+      "fp": 2,
+      "fn": 274,
+      "tn": 298
+    }
+  },
+  "desklib_en": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5897,
+      "ci": [
+        0.5459,
+        0.6341
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0851,
+        "precision": 0.6154,
+        "f1": 0.1495,
+        "fpr": 0.05,
+        "accuracy": 0.5309,
+        "tp": 24,
+        "fp": 15,
+        "fn": 258,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5897,
+          "ci": [
+            0.5457,
+            0.6398
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5598,
+          "ci": [
+            0.4962,
+            0.6307
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6221,
+          "ci": [
+            0.56,
+            0.6779
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5713,
+          "ci": [
+            0.5012,
+            0.6409
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.5769,
+          "ci": [
+            0.4807,
+            0.6658
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.6198,
+          "ci": [
+            0.5289,
+            0.6915
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6016,
+        "ci": [
+          0.5492,
+          0.6525
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5859,
+          "ci": [
+            0.5361,
+            0.6314
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.6018,
+          "ci": [
+            0.5242,
+            0.6822
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.6152,
+      "ci": [
+        0.5771,
+        0.6558
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0515,
+        "precision": 0.5,
+        "f1": 0.0935,
+        "fpr": 0.05,
+        "accuracy": 0.5076,
+        "tp": 15,
+        "fp": 15,
+        "fn": 276,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.6152,
+          "ci": [
+            0.5777,
+            0.6521
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.6028,
+          "ci": [
+            0.5459,
+            0.6526
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6264,
+          "ci": [
+            0.5717,
+            0.6888
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6261,
+          "ci": [
+            0.5543,
+            0.7134
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5808,
+          "ci": [
+            0.5203,
+            0.6426
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.639,
+          "ci": [
+            0.5799,
+            0.6988
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6321,
+        "ci": [
+          0.5841,
+          0.6735
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": -0.0254,
+        "ci": [
+          -0.0822,
+          0.0364
+        ]
+      },
+      "all/length_matched": {
+        "difference": -0.0305,
+        "ci": [
+          -0.0971,
+          0.039
+        ]
+      },
+      "deepseek-flash": {
+        "difference": -0.0254,
+        "ci": [
+          -0.0866,
+          0.0366
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": -0.0305,
+        "ci": [
+          -0.0971,
+          0.039
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0496,
+      "precision": 0.56,
+      "f1": 0.0912,
+      "fpr": 0.0367,
+      "accuracy": 0.5206,
+      "tp": 14,
+      "fp": 11,
+      "fn": 268,
+      "tn": 289
+    }
+  },
+  "entropy_ernie45": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5428,
+      "ci": [
+        0.5145,
+        0.5726
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0355,
+        "precision": 0.4,
+        "f1": 0.0651,
+        "fpr": 0.05,
+        "accuracy": 0.5069,
+        "tp": 10,
+        "fp": 15,
+        "fn": 272,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5428,
+          "ci": [
+            0.5127,
+            0.5709
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5221,
+          "ci": [
+            0.4876,
+            0.5602
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5644,
+          "ci": [
+            0.5285,
+            0.6092
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6477,
+          "ci": [
+            0.5863,
+            0.7137
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.5047,
+          "ci": [
+            0.445,
+            0.5676
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.5031,
+          "ci": [
+            0.4314,
+            0.5777
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5483,
+        "ci": [
+          0.5164,
+          0.5797
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5439,
+          "ci": [
+            0.518,
+            0.574
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.5317,
+          "ci": [
+            0.4854,
+            0.593
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5093,
+      "ci": [
+        0.4777,
+        0.5415
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0412,
+        "precision": 0.4444,
+        "f1": 0.0755,
+        "fpr": 0.05,
+        "accuracy": 0.5025,
+        "tp": 12,
+        "fp": 15,
+        "fn": 279,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5093,
+          "ci": [
+            0.4818,
+            0.5421
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.4866,
+          "ci": [
+            0.4497,
+            0.5336
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5301,
+          "ci": [
+            0.491,
+            0.5722
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5481,
+          "ci": [
+            0.4781,
+            0.6361
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.4621,
+          "ci": [
+            0.3924,
+            0.5166
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.5038,
+          "ci": [
+            0.4272,
+            0.5691
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5477,
+        "ci": [
+          0.5147,
+          0.5877
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0335,
+        "ci": [
+          -0.008,
+          0.0755
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0006,
+        "ci": [
+          -0.0485,
+          0.0496
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0335,
+        "ci": [
+          -0.0103,
+          0.0769
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0006,
+        "ci": [
+          -0.0485,
+          0.0496
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0071,
+      "precision": 0.5,
+      "f1": 0.014,
+      "fpr": 0.0067,
+      "accuracy": 0.5155,
+      "tp": 2,
+      "fp": 2,
+      "fn": 280,
+      "tn": 298
+    }
+  },
+  "entropy_qwen25": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5235,
+      "ci": [
+        0.4864,
+        0.5565
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0213,
+        "precision": 0.2857,
+        "f1": 0.0396,
+        "fpr": 0.05,
+        "accuracy": 0.5,
+        "tp": 6,
+        "fp": 15,
+        "fn": 276,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5235,
+          "ci": [
+            0.4836,
+            0.5541
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5441,
+          "ci": [
+            0.5086,
+            0.5862
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5009,
+          "ci": [
+            0.4407,
+            0.5532
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6066,
+          "ci": [
+            0.5282,
+            0.672
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.5276,
+          "ci": [
+            0.4561,
+            0.5875
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.4254,
+          "ci": [
+            0.3489,
+            0.4979
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5387,
+        "ci": [
+          0.4954,
+          0.5837
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5426,
+          "ci": [
+            0.4953,
+            0.5905
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.4828,
+          "ci": [
+            0.4227,
+            0.5419
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5432,
+      "ci": [
+        0.505,
+        0.5779
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0275,
+        "precision": 0.3478,
+        "f1": 0.051,
+        "fpr": 0.05,
+        "accuracy": 0.4958,
+        "tp": 8,
+        "fp": 15,
+        "fn": 283,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5432,
+          "ci": [
+            0.5088,
+            0.5749
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5479,
+          "ci": [
+            0.4972,
+            0.6016
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5396,
+          "ci": [
+            0.4947,
+            0.589
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5694,
+          "ci": [
+            0.5037,
+            0.6383
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5181,
+          "ci": [
+            0.4542,
+            0.5913
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.5206,
+          "ci": [
+            0.4497,
+            0.5848
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5854,
+        "ci": [
+          0.5456,
+          0.6211
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": -0.0197,
+        "ci": [
+          -0.0685,
+          0.0302
+        ]
+      },
+      "all/length_matched": {
+        "difference": -0.0466,
+        "ci": [
+          -0.1061,
+          0.0059
+        ]
+      },
+      "deepseek-flash": {
+        "difference": -0.0197,
+        "ci": [
+          -0.0702,
+          0.0293
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": -0.0466,
+        "ci": [
+          -0.1061,
+          0.0059
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0106,
+      "precision": 0.4286,
+      "f1": 0.0208,
+      "fpr": 0.0133,
+      "accuracy": 0.5137,
+      "tp": 3,
+      "fp": 4,
+      "fn": 279,
+      "tn": 296
+    }
+  },
+  "fast_detectgpt_ernie45": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.6538,
+      "ci": [
+        0.6144,
+        0.6903
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.156,
+        "precision": 0.7458,
+        "f1": 0.2581,
+        "fpr": 0.05,
+        "accuracy": 0.5653,
+        "tp": 44,
+        "fp": 15,
+        "fn": 238,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.6538,
+          "ci": [
+            0.6204,
+            0.6926
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.6588,
+          "ci": [
+            0.5957,
+            0.7117
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6494,
+          "ci": [
+            0.5921,
+            0.6965
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6057,
+          "ci": [
+            0.538,
+            0.6764
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.6347,
+          "ci": [
+            0.5615,
+            0.6931
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.7185,
+          "ci": [
+            0.6574,
+            0.7747
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6538,
+        "ci": [
+          0.6066,
+          0.6966
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.6517,
+          "ci": [
+            0.5982,
+            0.696
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.6624,
+          "ci": [
+            0.5891,
+            0.7403
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.6446,
+      "ci": [
+        0.6036,
+        0.683
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0515,
+        "precision": 0.5,
+        "f1": 0.0935,
+        "fpr": 0.05,
+        "accuracy": 0.5076,
+        "tp": 15,
+        "fp": 15,
+        "fn": 276,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.6446,
+          "ci": [
+            0.6109,
+            0.683
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.6461,
+          "ci": [
+            0.5862,
+            0.6996
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6443,
+          "ci": [
+            0.5933,
+            0.7102
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5516,
+          "ci": [
+            0.4934,
+            0.6256
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.6138,
+          "ci": [
+            0.5401,
+            0.6901
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.7478,
+          "ci": [
+            0.6837,
+            0.8054
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.645,
+        "ci": [
+          0.6011,
+          0.6978
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0093,
+        "ci": [
+          -0.0424,
+          0.0613
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0089,
+        "ci": [
+          -0.0587,
+          0.079
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0093,
+        "ci": [
+          -0.0408,
+          0.0611
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0089,
+        "ci": [
+          -0.0587,
+          0.079
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.039,
+      "precision": 0.6875,
+      "f1": 0.0738,
+      "fpr": 0.0167,
+      "accuracy": 0.5258,
+      "tp": 11,
+      "fp": 5,
+      "fn": 271,
+      "tn": 295
+    }
+  },
+  "fast_detectgpt_qwen25": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.645,
+      "ci": [
+        0.6063,
+        0.6837
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.156,
+        "precision": 0.7458,
+        "f1": 0.2581,
+        "fpr": 0.05,
+        "accuracy": 0.5653,
+        "tp": 44,
+        "fp": 15,
+        "fn": 238,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.645,
+          "ci": [
+            0.6074,
+            0.6818
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.6524,
+          "ci": [
+            0.5927,
+            0.7049
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.641,
+          "ci": [
+            0.5833,
+            0.6936
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5963,
+          "ci": [
+            0.5302,
+            0.665
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.6235,
+          "ci": [
+            0.5406,
+            0.6894
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.7426,
+          "ci": [
+            0.6831,
+            0.7983
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6495,
+        "ci": [
+          0.6024,
+          0.6892
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.6401,
+          "ci": [
+            0.5909,
+            0.6837
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.6537,
+          "ci": [
+            0.5897,
+            0.7177
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5992,
+      "ci": [
+        0.5577,
+        0.6399
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0893,
+        "precision": 0.6341,
+        "f1": 0.1566,
+        "fpr": 0.05,
+        "accuracy": 0.5262,
+        "tp": 26,
+        "fp": 15,
+        "fn": 265,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5992,
+          "ci": [
+            0.5577,
+            0.6382
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5781,
+          "ci": [
+            0.5233,
+            0.6367
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6245,
+          "ci": [
+            0.5762,
+            0.6886
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.4961,
+          "ci": [
+            0.4305,
+            0.5611
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5382,
+          "ci": [
+            0.4701,
+            0.6153
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.7321,
+          "ci": [
+            0.6699,
+            0.7939
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6132,
+        "ci": [
+          0.5728,
+          0.6697
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0458,
+        "ci": [
+          -0.0095,
+          0.1055
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0363,
+        "ci": [
+          -0.0249,
+          0.1074
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0458,
+        "ci": [
+          -0.0101,
+          0.1076
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0363,
+        "ci": [
+          -0.0249,
+          0.1074
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.039,
+      "precision": 0.9167,
+      "f1": 0.0748,
+      "fpr": 0.0033,
+      "accuracy": 0.5326,
+      "tp": 11,
+      "fp": 1,
+      "fn": 271,
+      "tn": 299
+    }
+  },
+  "hc3_roberta_zh": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.4369,
+      "ci": [
+        0.4067,
+        0.468
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0106,
+        "precision": 0.1667,
+        "f1": 0.02,
+        "fpr": 0.05,
+        "accuracy": 0.4948,
+        "tp": 3,
+        "fp": 15,
+        "fn": 279,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.4369,
+          "ci": [
+            0.4028,
+            0.467
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.4498,
+          "ci": [
+            0.4103,
+            0.4892
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.4226,
+          "ci": [
+            0.3828,
+            0.4685
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.3741,
+          "ci": [
+            0.3002,
+            0.4447
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.4357,
+          "ci": [
+            0.3737,
+            0.5119
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.5181,
+          "ci": [
+            0.4462,
+            0.5872
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.4337,
+        "ci": [
+          0.3949,
+          0.4699
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.459,
+          "ci": [
+            0.4256,
+            0.4924
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.3917,
+          "ci": [
+            0.3368,
+            0.4415
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5001,
+      "ci": [
+        0.4713,
+        0.527
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0344,
+        "precision": 0.4,
+        "f1": 0.0633,
+        "fpr": 0.05,
+        "accuracy": 0.4992,
+        "tp": 10,
+        "fp": 15,
+        "fn": 281,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5001,
+          "ci": [
+            0.4684,
+            0.5281
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.541,
+          "ci": [
+            0.505,
+            0.5855
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.458,
+          "ci": [
+            0.4202,
+            0.5014
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.4604,
+          "ci": [
+            0.3988,
+            0.5109
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5481,
+          "ci": [
+            0.4839,
+            0.617
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.5678,
+          "ci": [
+            0.5121,
+            0.6296
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.4909,
+        "ci": [
+          0.4603,
+          0.5242
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": -0.0632,
+        "ci": [
+          -0.1036,
+          -0.0223
+        ]
+      },
+      "all/length_matched": {
+        "difference": -0.0572,
+        "ci": [
+          -0.1083,
+          -0.0112
+        ]
+      },
+      "deepseek-flash": {
+        "difference": -0.0632,
+        "ci": [
+          -0.1032,
+          -0.0225
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": -0.0572,
+        "ci": [
+          -0.1083,
+          -0.0112
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0106,
+      "precision": 0.1875,
+      "f1": 0.0201,
+      "fpr": 0.0433,
+      "accuracy": 0.4983,
+      "tp": 3,
+      "fp": 13,
+      "fn": 279,
+      "tn": 287
+    }
+  },
+  "lab_ensemble_balanced_reviews": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.9936,
+      "ci": [
+        0.989,
+        0.9975
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.9716,
+        "precision": 0.9481,
+        "f1": 0.9597,
+        "fpr": 0.05,
+        "accuracy": 0.9605,
+        "tp": 274,
+        "fp": 15,
+        "fn": 8,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9936,
+          "ci": [
+            0.989,
+            0.9974
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9926,
+          "ci": [
+            0.9845,
+            0.998
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9947,
+          "ci": [
+            0.988,
+            0.9988
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.9884,
+          "ci": [
+            0.9766,
+            0.9976
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.9932,
+          "ci": [
+            0.9869,
+            0.9997
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.9958,
+          "ci": [
+            0.9871,
+            1.0
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9905,
+        "ci": [
+          0.9827,
+          0.996
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.9921,
+          "ci": [
+            0.9845,
+            0.9971
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.9969,
+          "ci": [
+            0.9919,
+            1.0
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.9801,
+      "ci": [
+        0.9696,
+        0.9891
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.945,
+        "precision": 0.9483,
+        "f1": 0.9466,
+        "fpr": 0.05,
+        "accuracy": 0.9475,
+        "tp": 275,
+        "fp": 15,
+        "fn": 16,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9801,
+          "ci": [
+            0.9725,
+            0.9889
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9713,
+          "ci": [
+            0.9543,
+            0.9875
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9889,
+          "ci": [
+            0.9781,
+            0.9978
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.9461,
+          "ci": [
+            0.9197,
+            0.9722
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.9702,
+          "ci": [
+            0.9391,
+            0.9902
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.9989,
+          "ci": [
+            0.997,
+            1.0
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9809,
+        "ci": [
+          0.9701,
+          0.9897
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0135,
+        "ci": [
+          0.0031,
+          0.0248
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0095,
+        "ci": [
+          -0.0035,
+          0.023
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0135,
+        "ci": [
+          0.0035,
+          0.025
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0095,
+        "ci": [
+          -0.0035,
+          0.023
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.9716,
+      "precision": 0.9481,
+      "f1": 0.9597,
+      "fpr": 0.05,
+      "accuracy": 0.9605,
+      "tp": 274,
+      "fp": 15,
+      "fn": 8,
+      "tn": 285
+    }
+  },
+  "log_likelihood_ernie45": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5956,
+      "ci": [
+        0.57,
+        0.6215
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.1028,
+        "precision": 0.6591,
+        "f1": 0.1779,
+        "fpr": 0.05,
+        "accuracy": 0.5395,
+        "tp": 29,
+        "fp": 15,
+        "fn": 253,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5956,
+          "ci": [
+            0.572,
+            0.6256
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5794,
+          "ci": [
+            0.5408,
+            0.6135
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6159,
+          "ci": [
+            0.5783,
+            0.6618
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6824,
+          "ci": [
+            0.6287,
+            0.7402
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.5922,
+          "ci": [
+            0.5198,
+            0.6555
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.6335,
+          "ci": [
+            0.572,
+            0.7025
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.598,
+        "ci": [
+          0.5663,
+          0.6311
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5914,
+          "ci": [
+            0.5598,
+            0.6225
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.6017,
+          "ci": [
+            0.555,
+            0.6571
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5679,
+      "ci": [
+        0.5392,
+        0.5993
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0722,
+        "precision": 0.5833,
+        "f1": 0.1284,
+        "fpr": 0.05,
+        "accuracy": 0.5178,
+        "tp": 21,
+        "fp": 15,
+        "fn": 270,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5679,
+          "ci": [
+            0.5407,
+            0.6004
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5539,
+          "ci": [
+            0.511,
+            0.5964
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5843,
+          "ci": [
+            0.5428,
+            0.6256
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5699,
+          "ci": [
+            0.5058,
+            0.635
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5494,
+          "ci": [
+            0.4923,
+            0.6114
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.6307,
+          "ci": [
+            0.5541,
+            0.6954
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5971,
+        "ci": [
+          0.5687,
+          0.6343
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0277,
+        "ci": [
+          -0.0128,
+          0.0664
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0009,
+        "ci": [
+          -0.0469,
+          0.0506
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0277,
+        "ci": [
+          -0.0115,
+          0.0666
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0009,
+        "ci": [
+          -0.0469,
+          0.0506
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0177,
+      "precision": 0.7143,
+      "f1": 0.0346,
+      "fpr": 0.0067,
+      "accuracy": 0.5206,
+      "tp": 5,
+      "fp": 2,
+      "fn": 277,
+      "tn": 298
+    }
+  },
+  "log_likelihood_qwen25": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5874,
+      "ci": [
+        0.5589,
+        0.6148
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.1135,
+        "precision": 0.6809,
+        "f1": 0.1945,
+        "fpr": 0.05,
+        "accuracy": 0.5447,
+        "tp": 32,
+        "fp": 15,
+        "fn": 250,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5874,
+          "ci": [
+            0.556,
+            0.6138
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5943,
+          "ci": [
+            0.5615,
+            0.6265
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5829,
+          "ci": [
+            0.5392,
+            0.6286
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6559,
+          "ci": [
+            0.5914,
+            0.7168
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.6101,
+          "ci": [
+            0.5404,
+            0.6637
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.5845,
+          "ci": [
+            0.5132,
+            0.6441
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6011,
+        "ci": [
+          0.5644,
+          0.6356
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5931,
+          "ci": [
+            0.5591,
+            0.624
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.5741,
+          "ci": [
+            0.5292,
+            0.6327
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.564,
+      "ci": [
+        0.5294,
+        0.5975
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0756,
+        "precision": 0.5946,
+        "f1": 0.1341,
+        "fpr": 0.05,
+        "accuracy": 0.5195,
+        "tp": 22,
+        "fp": 15,
+        "fn": 269,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.564,
+          "ci": [
+            0.5329,
+            0.6005
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5494,
+          "ci": [
+            0.5036,
+            0.601
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.577,
+          "ci": [
+            0.5331,
+            0.6248
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5264,
+          "ci": [
+            0.454,
+            0.5904
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5316,
+          "ci": [
+            0.4764,
+            0.5969
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.6326,
+          "ci": [
+            0.5593,
+            0.6868
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.602,
+        "ci": [
+          0.5649,
+          0.6428
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0234,
+        "ci": [
+          -0.0226,
+          0.069
+        ]
+      },
+      "all/length_matched": {
+        "difference": -0.0009,
+        "ci": [
+          -0.0569,
+          0.051
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0234,
+        "ci": [
+          -0.0217,
+          0.0697
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": -0.0009,
+        "ci": [
+          -0.0569,
+          0.051
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0106,
+      "precision": 0.6,
+      "f1": 0.0209,
+      "fpr": 0.0067,
+      "accuracy": 0.5172,
+      "tp": 3,
+      "fp": 2,
+      "fn": 279,
+      "tn": 298
+    }
+  },
+  "log_rank_ernie45": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5962,
+      "ci": [
+        0.57,
+        0.6224
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0922,
+        "precision": 0.6341,
+        "f1": 0.161,
+        "fpr": 0.05,
+        "accuracy": 0.5344,
+        "tp": 26,
+        "fp": 15,
+        "fn": 256,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5962,
+          "ci": [
+            0.5729,
+            0.6241
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5814,
+          "ci": [
+            0.5429,
+            0.6147
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6158,
+          "ci": [
+            0.577,
+            0.6609
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6871,
+          "ci": [
+            0.6292,
+            0.7494
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.5915,
+          "ci": [
+            0.521,
+            0.6578
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.6396,
+          "ci": [
+            0.5748,
+            0.7106
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5981,
+        "ci": [
+          0.5628,
+          0.6332
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.594,
+          "ci": [
+            0.5663,
+            0.6236
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.5977,
+          "ci": [
+            0.5495,
+            0.6571
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5592,
+      "ci": [
+        0.5306,
+        0.5898
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0584,
+        "precision": 0.5312,
+        "f1": 0.1053,
+        "fpr": 0.05,
+        "accuracy": 0.511,
+        "tp": 17,
+        "fp": 15,
+        "fn": 274,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5592,
+          "ci": [
+            0.5312,
+            0.5932
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5543,
+          "ci": [
+            0.5143,
+            0.5953
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5655,
+          "ci": [
+            0.5239,
+            0.6006
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5565,
+          "ci": [
+            0.4911,
+            0.6262
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5504,
+          "ci": [
+            0.4888,
+            0.6074
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.6181,
+          "ci": [
+            0.5452,
+            0.6853
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5885,
+        "ci": [
+          0.5588,
+          0.6266
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.037,
+        "ci": [
+          -0.0026,
+          0.0761
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0095,
+        "ci": [
+          -0.0366,
+          0.0594
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.037,
+        "ci": [
+          -0.0018,
+          0.0738
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0095,
+        "ci": [
+          -0.0366,
+          0.0594
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0142,
+      "precision": 0.8,
+      "f1": 0.0279,
+      "fpr": 0.0033,
+      "accuracy": 0.5206,
+      "tp": 4,
+      "fp": 1,
+      "fn": 278,
+      "tn": 299
+    }
+  },
+  "log_rank_qwen25": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5903,
+      "ci": [
+        0.5622,
+        0.6177
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0993,
+        "precision": 0.6512,
+        "f1": 0.1723,
+        "fpr": 0.05,
+        "accuracy": 0.5378,
+        "tp": 28,
+        "fp": 15,
+        "fn": 254,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5903,
+          "ci": [
+            0.5618,
+            0.6179
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5928,
+          "ci": [
+            0.5577,
+            0.6249
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5882,
+          "ci": [
+            0.5431,
+            0.6377
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6549,
+          "ci": [
+            0.5873,
+            0.7133
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.6154,
+          "ci": [
+            0.5533,
+            0.6652
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.5847,
+          "ci": [
+            0.5228,
+            0.6508
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.6056,
+        "ci": [
+          0.5672,
+          0.6406
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5966,
+          "ci": [
+            0.5646,
+            0.6283
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.5771,
+          "ci": [
+            0.5298,
+            0.6379
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5569,
+      "ci": [
+        0.5231,
+        0.589
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.055,
+        "precision": 0.5161,
+        "f1": 0.0994,
+        "fpr": 0.05,
+        "accuracy": 0.5093,
+        "tp": 16,
+        "fp": 15,
+        "fn": 275,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5569,
+          "ci": [
+            0.524,
+            0.5907
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.546,
+          "ci": [
+            0.5008,
+            0.5965
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5658,
+          "ci": [
+            0.5204,
+            0.6146
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5254,
+          "ci": [
+            0.4601,
+            0.5898
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5238,
+          "ci": [
+            0.4721,
+            0.5778
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.6222,
+          "ci": [
+            0.551,
+            0.6762
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5922,
+        "ci": [
+          0.5593,
+          0.6342
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0334,
+        "ci": [
+          -0.0096,
+          0.0789
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0134,
+        "ci": [
+          -0.0408,
+          0.0638
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0334,
+        "ci": [
+          -0.0079,
+          0.0785
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0134,
+        "ci": [
+          -0.0408,
+          0.0638
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0071,
+      "precision": 1.0,
+      "f1": 0.0141,
+      "fpr": 0.0,
+      "accuracy": 0.5189,
+      "tp": 2,
+      "fp": 0,
+      "fn": 280,
+      "tn": 300
+    }
+  },
+  "lrr_ernie45": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5902,
+      "ci": [
+        0.5574,
+        0.6247
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0461,
+        "precision": 0.4643,
+        "f1": 0.0839,
+        "fpr": 0.05,
+        "accuracy": 0.512,
+        "tp": 13,
+        "fp": 15,
+        "fn": 269,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5902,
+          "ci": [
+            0.5582,
+            0.6248
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.576,
+          "ci": [
+            0.5308,
+            0.6172
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.6051,
+          "ci": [
+            0.5519,
+            0.6566
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.6498,
+          "ci": [
+            0.5685,
+            0.7208
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.5695,
+          "ci": [
+            0.4859,
+            0.6364
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.6239,
+          "ci": [
+            0.5535,
+            0.6974
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5825,
+        "ci": [
+          0.5484,
+          0.6282
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5936,
+          "ci": [
+            0.5562,
+            0.6341
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.5767,
+          "ci": [
+            0.5264,
+            0.6356
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5237,
+      "ci": [
+        0.4938,
+        0.5547
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0722,
+        "precision": 0.5833,
+        "f1": 0.1284,
+        "fpr": 0.05,
+        "accuracy": 0.5178,
+        "tp": 21,
+        "fp": 15,
+        "fn": 270,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5237,
+          "ci": [
+            0.4899,
+            0.5547
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5472,
+          "ci": [
+            0.5109,
+            0.587
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5041,
+          "ci": [
+            0.4643,
+            0.5513
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5027,
+          "ci": [
+            0.4319,
+            0.5998
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5269,
+          "ci": [
+            0.4744,
+            0.5892
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.5641,
+          "ci": [
+            0.506,
+            0.6325
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5505,
+        "ci": [
+          0.5181,
+          0.5965
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0665,
+        "ci": [
+          0.0217,
+          0.1095
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.032,
+        "ci": [
+          -0.0203,
+          0.0899
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0665,
+        "ci": [
+          0.0212,
+          0.1082
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.032,
+        "ci": [
+          -0.0203,
+          0.0899
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0177,
+      "precision": 0.5556,
+      "f1": 0.0344,
+      "fpr": 0.0133,
+      "accuracy": 0.5172,
+      "tp": 5,
+      "fp": 4,
+      "fn": 277,
+      "tn": 296
+    }
+  },
+  "lrr_qwen25": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.5857,
+      "ci": [
+        0.5504,
+        0.6198
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.078,
+        "precision": 0.5946,
+        "f1": 0.1379,
+        "fpr": 0.05,
+        "accuracy": 0.5275,
+        "tp": 22,
+        "fp": 15,
+        "fn": 260,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5857,
+          "ci": [
+            0.5526,
+            0.6199
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5773,
+          "ci": [
+            0.5301,
+            0.6219
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.593,
+          "ci": [
+            0.5345,
+            0.648
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.629,
+          "ci": [
+            0.5602,
+            0.6941
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.5984,
+          "ci": [
+            0.5421,
+            0.6635
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.5711,
+          "ci": [
+            0.4925,
+            0.6433
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5983,
+        "ci": [
+          0.5542,
+          0.6365
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.5921,
+          "ci": [
+            0.5566,
+            0.6366
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.5676,
+          "ci": [
+            0.5117,
+            0.6335
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5245,
+      "ci": [
+        0.4883,
+        0.5584
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0584,
+        "precision": 0.5312,
+        "f1": 0.1053,
+        "fpr": 0.05,
+        "accuracy": 0.511,
+        "tp": 17,
+        "fp": 15,
+        "fn": 274,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5245,
+          "ci": [
+            0.4864,
+            0.5562
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5337,
+          "ci": [
+            0.4828,
+            0.5842
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.52,
+          "ci": [
+            0.4709,
+            0.5683
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5121,
+          "ci": [
+            0.4423,
+            0.589
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.4895,
+          "ci": [
+            0.4295,
+            0.5505
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.5737,
+          "ci": [
+            0.517,
+            0.629
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5442,
+        "ci": [
+          0.5068,
+          0.5885
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0612,
+        "ci": [
+          0.0138,
+          0.1113
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0542,
+        "ci": [
+          -0.005,
+          0.1107
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0612,
+        "ci": [
+          0.0102,
+          0.1124
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0542,
+        "ci": [
+          -0.005,
+          0.1107
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0284,
+      "precision": 0.6154,
+      "f1": 0.0542,
+      "fpr": 0.0167,
+      "accuracy": 0.5206,
+      "tp": 8,
+      "fp": 5,
+      "fn": 274,
+      "tn": 295
+    }
+  },
+  "maxent_G1-nopunct": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.9546,
+      "ci": [
+        0.9396,
+        0.9674
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.7979,
+        "precision": 0.9375,
+        "f1": 0.8621,
+        "fpr": 0.05,
+        "accuracy": 0.8763,
+        "tp": 225,
+        "fp": 15,
+        "fn": 57,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9546,
+          "ci": [
+            0.9415,
+            0.9679
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9535,
+          "ci": [
+            0.936,
+            0.9686
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.958,
+          "ci": [
+            0.9392,
+            0.9754
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.919,
+          "ci": [
+            0.8826,
+            0.9519
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.9512,
+          "ci": [
+            0.9243,
+            0.979
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.9845,
+          "ci": [
+            0.973,
+            0.9933
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9489,
+        "ci": [
+          0.9292,
+          0.968
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.9563,
+          "ci": [
+            0.9399,
+            0.9714
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.9547,
+          "ci": [
+            0.9305,
+            0.9758
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.9266,
+      "ci": [
+        0.9058,
+        0.946
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.6976,
+        "precision": 0.9312,
+        "f1": 0.7976,
+        "fpr": 0.05,
+        "accuracy": 0.8257,
+        "tp": 203,
+        "fp": 15,
+        "fn": 88,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9266,
+          "ci": [
+            0.9066,
+            0.9454
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9193,
+          "ci": [
+            0.8881,
+            0.9454
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9405,
+          "ci": [
+            0.9119,
+            0.9677
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.8569,
+          "ci": [
+            0.8052,
+            0.9059
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.9126,
+          "ci": [
+            0.8666,
+            0.9503
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.9735,
+          "ci": [
+            0.9576,
+            0.9865
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9213,
+        "ci": [
+          0.8916,
+          0.9453
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0281,
+        "ci": [
+          0.0039,
+          0.0506
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0277,
+        "ci": [
+          -0.0046,
+          0.0582
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0281,
+        "ci": [
+          0.0026,
+          0.0502
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0277,
+        "ci": [
+          -0.0046,
+          0.0582
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.9113,
+      "precision": 0.8454,
+      "f1": 0.8771,
+      "fpr": 0.1567,
+      "accuracy": 0.8763,
+      "tp": 257,
+      "fp": 47,
+      "fn": 25,
+      "tn": 253
+    }
+  },
+  "maxent_G1": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.9708,
+      "ci": [
+        0.9599,
+        0.9799
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.8617,
+        "precision": 0.9419,
+        "f1": 0.9,
+        "fpr": 0.05,
+        "accuracy": 0.9072,
+        "tp": 243,
+        "fp": 15,
+        "fn": 39,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9708,
+          "ci": [
+            0.9603,
+            0.9809
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9687,
+          "ci": [
+            0.9533,
+            0.9822
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9722,
+          "ci": [
+            0.9568,
+            0.9852
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.9444,
+          "ci": [
+            0.9163,
+            0.9683
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.9663,
+          "ci": [
+            0.9459,
+            0.9864
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.9942,
+          "ci": [
+            0.989,
+            0.9987
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9685,
+        "ci": [
+          0.9548,
+          0.981
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.9699,
+          "ci": [
+            0.957,
+            0.9826
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.9789,
+          "ci": [
+            0.9643,
+            0.993
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.9414,
+      "ci": [
+        0.9237,
+        0.9575
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.7388,
+        "precision": 0.9348,
+        "f1": 0.8253,
+        "fpr": 0.05,
+        "accuracy": 0.846,
+        "tp": 215,
+        "fp": 15,
+        "fn": 76,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9414,
+          "ci": [
+            0.9233,
+            0.9561
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9376,
+          "ci": [
+            0.9117,
+            0.9593
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9486,
+          "ci": [
+            0.9261,
+            0.966
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.8878,
+          "ci": [
+            0.8349,
+            0.9389
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.9198,
+          "ci": [
+            0.8822,
+            0.951
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.9876,
+          "ci": [
+            0.9771,
+            0.9947
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9392,
+        "ci": [
+          0.9144,
+          0.958
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0295,
+        "ci": [
+          0.0104,
+          0.0501
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0294,
+        "ci": [
+          0.0057,
+          0.0556
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0295,
+        "ci": [
+          0.0104,
+          0.0483
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0294,
+        "ci": [
+          0.0057,
+          0.0556
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.9007,
+      "precision": 0.9007,
+      "f1": 0.9007,
+      "fpr": 0.0933,
+      "accuracy": 0.9038,
+      "tp": 254,
+      "fp": 28,
+      "fn": 28,
+      "tn": 272
+    }
+  },
+  "maxent_G1_G2": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.9704,
+      "ci": [
+        0.9588,
+        0.9799
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.8475,
+        "precision": 0.9409,
+        "f1": 0.8918,
+        "fpr": 0.05,
+        "accuracy": 0.9003,
+        "tp": 239,
+        "fp": 15,
+        "fn": 43,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9704,
+          "ci": [
+            0.961,
+            0.9807
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9669,
+          "ci": [
+            0.9525,
+            0.9791
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9728,
+          "ci": [
+            0.9589,
+            0.9866
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.9484,
+          "ci": [
+            0.9228,
+            0.9697
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.9649,
+          "ci": [
+            0.9429,
+            0.9866
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.9917,
+          "ci": [
+            0.9854,
+            0.9978
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9702,
+        "ci": [
+          0.9566,
+          0.9822
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.9704,
+          "ci": [
+            0.9582,
+            0.9825
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.9768,
+          "ci": [
+            0.9617,
+            0.9915
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.9424,
+      "ci": [
+        0.924,
+        0.9586
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.7079,
+        "precision": 0.9321,
+        "f1": 0.8047,
+        "fpr": 0.05,
+        "accuracy": 0.8308,
+        "tp": 206,
+        "fp": 15,
+        "fn": 85,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9424,
+          "ci": [
+            0.9238,
+            0.9574
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9423,
+          "ci": [
+            0.9159,
+            0.9658
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9465,
+          "ci": [
+            0.9236,
+            0.966
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.8887,
+          "ci": [
+            0.8419,
+            0.9373
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.9249,
+          "ci": [
+            0.889,
+            0.9555
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.9863,
+          "ci": [
+            0.9758,
+            0.9936
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9372,
+        "ci": [
+          0.9126,
+          0.9573
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.028,
+        "ci": [
+          0.0093,
+          0.0479
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.033,
+        "ci": [
+          0.0081,
+          0.0602
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.028,
+        "ci": [
+          0.0078,
+          0.0469
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.033,
+        "ci": [
+          0.0081,
+          0.0602
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.8759,
+      "precision": 0.9216,
+      "f1": 0.8982,
+      "fpr": 0.07,
+      "accuracy": 0.9038,
+      "tp": 247,
+      "fp": 21,
+      "fn": 35,
+      "tn": 279
+    }
+  },
+  "maxent_G1_G2_G3-nopunct": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.9503,
+      "ci": [
+        0.9351,
+        0.9642
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.8014,
+        "precision": 0.9378,
+        "f1": 0.8642,
+        "fpr": 0.05,
+        "accuracy": 0.878,
+        "tp": 226,
+        "fp": 15,
+        "fn": 56,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9503,
+          "ci": [
+            0.9378,
+            0.9627
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9379,
+          "ci": [
+            0.9125,
+            0.96
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9635,
+          "ci": [
+            0.9474,
+            0.9787
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.9262,
+          "ci": [
+            0.892,
+            0.9538
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.9496,
+          "ci": [
+            0.9255,
+            0.9724
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.9703,
+          "ci": [
+            0.9499,
+            0.9837
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9497,
+        "ci": [
+          0.9305,
+          0.9652
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.953,
+          "ci": [
+            0.9347,
+            0.9683
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.9507,
+          "ci": [
+            0.9278,
+            0.9723
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.9256,
+      "ci": [
+        0.9048,
+        0.9438
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.6117,
+        "precision": 0.9223,
+        "f1": 0.7355,
+        "fpr": 0.05,
+        "accuracy": 0.7834,
+        "tp": 178,
+        "fp": 15,
+        "fn": 113,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9256,
+          "ci": [
+            0.9056,
+            0.9439
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9249,
+          "ci": [
+            0.8945,
+            0.9513
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.939,
+          "ci": [
+            0.9128,
+            0.9641
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.8523,
+          "ci": [
+            0.8008,
+            0.9043
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.9307,
+          "ci": [
+            0.8955,
+            0.9626
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.9731,
+          "ci": [
+            0.9565,
+            0.987
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9107,
+        "ci": [
+          0.8836,
+          0.9337
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0248,
+        "ci": [
+          0.0006,
+          0.0493
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.039,
+        "ci": [
+          0.0078,
+          0.0666
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0248,
+        "ci": [
+          -0.0006,
+          0.0467
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.039,
+        "ci": [
+          0.0078,
+          0.0666
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.9113,
+      "precision": 0.7883,
+      "f1": 0.8454,
+      "fpr": 0.23,
+      "accuracy": 0.8385,
+      "tp": 257,
+      "fp": 69,
+      "fn": 25,
+      "tn": 231
+    }
+  },
+  "maxent_G1_G2_G3": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.9653,
+      "ci": [
+        0.9527,
+        0.9759
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.8369,
+        "precision": 0.9402,
+        "f1": 0.8856,
+        "fpr": 0.05,
+        "accuracy": 0.8952,
+        "tp": 236,
+        "fp": 15,
+        "fn": 46,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9653,
+          "ci": [
+            0.9543,
+            0.9757
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9507,
+          "ci": [
+            0.9302,
+            0.9674
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9777,
+          "ci": [
+            0.9672,
+            0.9879
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.947,
+          "ci": [
+            0.9196,
+            0.9694
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.9669,
+          "ci": [
+            0.9478,
+            0.9857
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.9823,
+          "ci": [
+            0.9677,
+            0.9915
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9678,
+        "ci": [
+          0.9546,
+          0.9793
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.9658,
+          "ci": [
+            0.9524,
+            0.9789
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.9726,
+          "ci": [
+            0.9556,
+            0.9871
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.9376,
+      "ci": [
+        0.9191,
+        0.9547
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.6323,
+        "precision": 0.9246,
+        "f1": 0.751,
+        "fpr": 0.05,
+        "accuracy": 0.7936,
+        "tp": 184,
+        "fp": 15,
+        "fn": 107,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.9376,
+          "ci": [
+            0.9193,
+            0.9554
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.9386,
+          "ci": [
+            0.9129,
+            0.9624
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.9443,
+          "ci": [
+            0.9181,
+            0.9653
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.8958,
+          "ci": [
+            0.8491,
+            0.9442
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.9273,
+          "ci": [
+            0.8923,
+            0.9575
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.9829,
+          "ci": [
+            0.9687,
+            0.9922
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.9301,
+        "ci": [
+          0.9072,
+          0.9499
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.0277,
+        "ci": [
+          0.0073,
+          0.0493
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0377,
+        "ci": [
+          0.0115,
+          0.0633
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.0277,
+        "ci": [
+          0.0081,
+          0.0469
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0377,
+        "ci": [
+          0.0115,
+          0.0633
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.9007,
+      "precision": 0.8552,
+      "f1": 0.8774,
+      "fpr": 0.1433,
+      "accuracy": 0.878,
+      "tp": 254,
+      "fp": 43,
+      "fn": 28,
+      "tn": 257
+    }
+  },
+  "maxent_G3": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.749,
+      "ci": [
+        0.7098,
+        0.7835
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.1099,
+        "precision": 0.6739,
+        "f1": 0.189,
+        "fpr": 0.05,
+        "accuracy": 0.543,
+        "tp": 31,
+        "fp": 15,
+        "fn": 251,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.749,
+          "ci": [
+            0.7108,
+            0.7835
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.7297,
+          "ci": [
+            0.6767,
+            0.7907
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.7724,
+          "ci": [
+            0.7267,
+            0.8186
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.756,
+          "ci": [
+            0.6838,
+            0.8306
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.7462,
+          "ci": [
+            0.6866,
+            0.8022
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.7394,
+          "ci": [
+            0.6649,
+            0.7951
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.75,
+        "ci": [
+          0.7021,
+          0.7923
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.7279,
+          "ci": [
+            0.6772,
+            0.7693
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.8056,
+          "ci": [
+            0.7469,
+            0.8495
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.5,
+      "ci": [
+        0.5,
+        0.5
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0,
+        "precision": NaN,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "accuracy": 0.5076,
+        "tp": 0,
+        "fp": 0,
+        "fn": 291,
+        "tn": 300
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.5,
+          "ci": [
+            0.5,
+            0.5
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.5,
+        "ci": [
+          0.5,
+          0.5
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.249,
+        "ci": [
+          0.2091,
+          0.2835
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.25,
+        "ci": [
+          0.204,
+          0.2963
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.249,
+        "ci": [
+          0.2095,
+          0.2825
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.25,
+        "ci": [
+          0.204,
+          0.2963
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.8723,
+      "precision": 0.6015,
+      "f1": 0.712,
+      "fpr": 0.5433,
+      "accuracy": 0.6581,
+      "tp": 246,
+      "fp": 163,
+      "fn": 36,
+      "tn": 137
+    }
+  },
+  "perplexity_trigram": {
+    "coverage": {
+      "cs": 1.0,
+      "mono": 1.0
+    },
+    "cs": {
+      "auroc": 0.4291,
+      "ci": [
+        0.3885,
+        0.4707
+      ],
+      "n": 582,
+      "at_own_threshold": {
+        "recall": 0.0284,
+        "precision": 0.3478,
+        "f1": 0.0525,
+        "fpr": 0.05,
+        "accuracy": 0.5034,
+        "tp": 8,
+        "fp": 15,
+        "fn": 274,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.4291,
+          "ci": [
+            0.3876,
+            0.469
+          ],
+          "n": 582
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.4033,
+          "ci": [
+            0.3463,
+            0.4593
+          ],
+          "n": 291
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.4526,
+          "ci": [
+            0.3898,
+            0.5172
+          ],
+          "n": 291
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.3994,
+          "ci": [
+            0.3248,
+            0.476
+          ],
+          "n": 189
+        },
+        "31-60": {
+          "auroc": 0.4169,
+          "ci": [
+            0.3626,
+            0.474
+          ],
+          "n": 198
+        },
+        "61-200": {
+          "auroc": 0.4915,
+          "ci": [
+            0.4234,
+            0.5553
+          ],
+          "n": 192
+        }
+      },
+      "length_matched": {
+        "auroc": 0.4244,
+        "ci": [
+          0.3729,
+          0.4807
+        ],
+        "n": 384,
+        "groups_kept": 0.6809
+      },
+      "by_cs_level": {
+        "level1": {
+          "auroc": 0.3968,
+          "ci": [
+            0.3491,
+            0.447
+          ],
+          "n": 398
+        },
+        "level2": {
+          "auroc": 0.5008,
+          "ci": [
+            0.4224,
+            0.575
+          ],
+          "n": 184
+        }
+      }
+    },
+    "mono": {
+      "auroc": 0.3103,
+      "ci": [
+        0.2736,
+        0.3479
+      ],
+      "n": 591,
+      "at_own_threshold": {
+        "recall": 0.0103,
+        "precision": 0.1667,
+        "f1": 0.0194,
+        "fpr": 0.05,
+        "accuracy": 0.4873,
+        "tp": 3,
+        "fp": 15,
+        "fn": 288,
+        "tn": 285
+      },
+      "by_generator": {
+        "deepseek-flash": {
+          "auroc": 0.3103,
+          "ci": [
+            0.2754,
+            0.3495
+          ],
+          "n": 591
+        }
+      },
+      "by_source": {
+        "reddit_china_irl": {
+          "auroc": 0.2612,
+          "ci": [
+            0.2129,
+            0.3143
+          ],
+          "n": 298
+        },
+        "weibo_senti_100k": {
+          "auroc": 0.358,
+          "ci": [
+            0.301,
+            0.4226
+          ],
+          "n": 293
+        }
+      },
+      "by_length": {
+        "15-30": {
+          "auroc": 0.3729,
+          "ci": [
+            0.3011,
+            0.4348
+          ],
+          "n": 169
+        },
+        "31-60": {
+          "auroc": 0.2905,
+          "ci": [
+            0.23,
+            0.3437
+          ],
+          "n": 194
+        },
+        "61-200": {
+          "auroc": 0.278,
+          "ci": [
+            0.2239,
+            0.3382
+          ],
+          "n": 224
+        }
+      },
+      "length_matched": {
+        "auroc": 0.3427,
+        "ci": [
+          0.2997,
+          0.3816
+        ],
+        "n": 394,
+        "groups_kept": 0.677
+      }
+    },
+    "cs_minus_mono": {
+      "all": {
+        "difference": 0.1188,
+        "ci": [
+          0.0628,
+          0.1753
+        ]
+      },
+      "all/length_matched": {
+        "difference": 0.0817,
+        "ci": [
+          0.0088,
+          0.1535
+        ]
+      },
+      "deepseek-flash": {
+        "difference": 0.1188,
+        "ci": [
+          0.0623,
+          0.174
+        ]
+      },
+      "deepseek-flash/length_matched": {
+        "difference": 0.0817,
+        "ci": [
+          0.0088,
+          0.1535
+        ]
+      }
+    },
+    "transfer_mono_threshold_to_cs": {
+      "recall": 0.0248,
+      "precision": 0.3889,
+      "f1": 0.0467,
+      "fpr": 0.0367,
+      "accuracy": 0.5086,
+      "tp": 7,
+      "fp": 11,
+      "fn": 275,
+      "tn": 289
+    }
+  }
+}

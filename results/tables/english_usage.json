@@ -1,0 +1,185 @@
+{
+ "human": {
+  "posts": 1200,
+  "english_words_per_post": 1.742,
+  "distinct_words": 973,
+  "top20_share": 0.2176,
+  "top20": [
+   [
+    "sub",
+    114
+   ],
+   [
+    "app",
+    30
+   ],
+   [
+    "ing",
+    26
+   ],
+   [
+    "the",
+    24
+   ],
+   [
+    "in",
+    24
+   ],
+   [
+    "high",
+    22
+   ],
+   [
+    "hold",
+    21
+   ],
+   [
+    "happy",
+    20
+   ],
+   [
+    "you",
+    19
+   ],
+   [
+    "ok",
+    18
+   ],
+   [
+    "by",
+    17
+   ],
+   [
+    "of",
+    17
+   ],
+   [
+    "is",
+    14
+   ],
+   [
+    "me",
+    14
+   ],
+   [
+    "new",
+    13
+   ],
+   [
+    "and",
+    13
+   ],
+   [
+    "my",
+    13
+   ],
+   [
+    "so",
+    12
+   ],
+   [
+    "no",
+    12
+   ],
+   [
+    "run",
+    12
+   ]
+  ]
+ },
+ "deepseek-flash": {
+  "posts": 1151,
+  "english_words_per_post": 1.864,
+  "distinct_words": 1163,
+  "top20_share": 0.1198,
+  "top20": [
+   [
+    "chill",
+    29
+   ],
+   [
+    "vibe",
+    21
+   ],
+   [
+    "app",
+    17
+   ],
+   [
+    "so",
+    15
+   ],
+   [
+    "ok",
+    13
+   ],
+   [
+    "double",
+    13
+   ],
+   [
+    "fake",
+    12
+   ],
+   [
+    "standard",
+    12
+   ],
+   [
+    "out",
+    12
+   ],
+   [
+    "my",
+    11
+   ],
+   [
+    "keep",
+    11
+   ],
+   [
+    "off",
+    11
+   ],
+   [
+    "sorry",
+    11
+   ],
+   [
+    "trip",
+    10
+   ],
+   [
+    "free",
+    10
+   ],
+   [
+    "on",
+    10
+   ],
+   [
+    "really",
+    10
+   ],
+   [
+    "narrative",
+    10
+   ],
+   [
+    "sub",
+    10
+   ],
+   [
+    "you",
+    9
+   ]
+  ],
+  "top50_jaccard_with_human": 0.1765,
+  "english_minus_human": 0.122,
+  "english_equal_to_human": 0.6455,
+  "length_ratio": {
+   "cs": 0.979,
+   "mono": 0.862
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+  "hc3_roberta_zh": {
+    "dev": {
+      "model": "Hello-SimpleAI/chatgpt-detector-roberta-chinese",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": 0.029506,
+        "mean_ai": 0.003247,
+        "direction_ok": false
+      }
+    },
+    "test": {
+      "model": "Hello-SimpleAI/chatgpt-detector-roberta-chinese",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6463
+    }
+  },
+  "aigc_short_zh": {
+    "dev": {
+      "model": "yuchuantian/AIGC_detector_zhv3short",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": 0.136475,
+        "mean_ai": 0.385572,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "model": "yuchuantian/AIGC_detector_zhv3short",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6463
+    }
+  },
+  "desklib_en": {
+    "dev": {
+      "model": "desklib/ai-text-detector-v1.01",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": 0.833847,
+        "mean_ai": 0.882884,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "model": "desklib/ai-text-detector-v1.01",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6463
+    }
+  },
+  "log_likelihood_ernie45": {
+    "dev": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": -6.753541,
+        "mean_ai": -6.28299,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6458
+    }
+  },
+  "log_rank_ernie45": {
+    "dev": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": -4.556545,
+        "mean_ai": -4.133447,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6458
+    }
+  },
+  "entropy_ernie45": {
+    "dev": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": -5.920743,
+        "mean_ai": -5.605938,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6458
+    }
+  },
+  "lrr_ernie45": {
+    "dev": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": 1.508753,
+        "mean_ai": 1.538732,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6458
+    }
+  },
+  "fast_detectgpt_ernie45": {
+    "dev": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": -1.112876,
+        "mean_ai": -0.928107,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6458
+    }
+  },
+  "binoculars_ernie45": {
+    "dev": {
+      "observer": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "performer": "baidu/ERNIE-4.5-0.3B-PT",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2452,
+      "direction_check_dev": {
+        "mean_human": -1.109546,
+        "mean_ai": -1.086894,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "observer": "baidu/ERNIE-4.5-0.3B-Base-PT",
+      "performer": "baidu/ERNIE-4.5-0.3B-PT",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6458
+    }
+  },
+  "log_likelihood_qwen25": {
+    "dev": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2429,
+      "direction_check_dev": {
+        "mean_human": -5.831154,
+        "mean_ai": -5.434013,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6388
+    }
+  },
+  "log_rank_qwen25": {
+    "dev": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2429,
+      "direction_check_dev": {
+        "mean_human": -3.640284,
+        "mean_ai": -3.339529,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6388
+    }
+  },
+  "entropy_qwen25": {
+    "dev": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2429,
+      "direction_check_dev": {
+        "mean_human": -4.770457,
+        "mean_ai": -4.596212,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6388
+    }
+  },
+  "lrr_qwen25": {
+    "dev": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2429,
+      "direction_check_dev": {
+        "mean_human": 1.635538,
+        "mean_ai": 1.650677,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6388
+    }
+  },
+  "fast_detectgpt_qwen25": {
+    "dev": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2429,
+      "direction_check_dev": {
+        "mean_human": -1.275961,
+        "mean_ai": -1.09734,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "scoring_model": "Qwen/Qwen2.5-1.5B",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6388
+    }
+  },
+  "binoculars_qwen25": {
+    "dev": {
+      "observer": "Qwen/Qwen2.5-1.5B",
+      "performer": "Qwen/Qwen2.5-1.5B-Instruct",
+      "date": "2026-11-29",
+      "texts": 2452,
+      "scored": 2429,
+      "direction_check_dev": {
+        "mean_human": -1.204017,
+        "mean_ai": -1.163982,
+        "direction_ok": true
+      }
+    },
+    "test": {
+      "observer": "Qwen/Qwen2.5-1.5B",
+      "performer": "Qwen/Qwen2.5-1.5B-Instruct",
+      "date": "2026-11-29",
+      "texts": 6463,
+      "scored": 6388
+    }
+  }
+}

@@ -1,7 +1,7 @@
 """Download every raw data source into data/raw/.
 
-Each source has its own script in scripts/fetch/ (see docs/data_sources.md);
-this one runs them in turn. Files already on disk are skipped, so it is safe
+Each source of Blocks A and B has its own script in scripts/fetch/ (see docs/data_sources.md);
+this one runs them in turn. The extra corpora of the detector lab: scripts/fetch/extra.py. Files already on disk are skipped, so it is safe
 to re-run.
 
 Usage (from the repository root):
@@ -23,15 +23,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "fetch"))
 
-import beep  # noqa: E402
 import calvillo  # noqa: E402
-import kote  # noqa: E402
-import nsmc  # noqa: E402
 import reddit  # noqa: E402
 import weibo  # noqa: E402
 from _common import RAW_DIR  # noqa: E402
 
-FETCHERS = {"weibo": weibo, "reddit": reddit, "calvillo": calvillo, "beep": beep, "nsmc": nsmc, "kote": kote}
+FETCHERS = {"weibo": weibo, "reddit": reddit, "calvillo": calvillo}
 
 
 def main() -> int:

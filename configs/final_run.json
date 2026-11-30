@@ -1,0 +1,49 @@
+{
+  "note": "The one run on the test split of each run of the project (docs/research_plan.md, sections 9 and 21). scripts/final_run.py runs these steps in order, once per run, after the freeze. Run 1 (26 Nov, local models) is in data/archive/run1_local/ and results/final_run_manifest_run1.json; run 2 (DeepSeek-V4.1-Flash) redoes every AI text. Run 2 also runs the detector lab's frozen detector (ensemble_balanced_reviews, chosen on 29 Nov by the rule in docs/detector_iterations.md) on the test halves, before evaluate.py, so that its scores enter the Q1-Q3 tables beside every other detector. paper_numbers.py is not a step of run 2's final run: it still expects run 1's generators and is rewritten for run 2 afterwards, from the test tables this run writes (their hashes are in the manifest).",
+  "run": 2,
+  "steps": [
+    [
+      "scripts/our_detector.py",
+      "--final"
+    ],
+    [
+      "scripts/score_detectors.py",
+      "--split",
+      "test",
+      "--final"
+    ],
+    [
+      "scripts/detector_lab.py",
+      "--final",
+      "--variant",
+      "ensemble_balanced_reviews"
+    ],
+    [
+      "scripts/evaluate.py",
+      "--split",
+      "test",
+      "--final"
+    ]
+  ],
+  "tables": [
+    "results/tables/test_block_a.json",
+    "results/tables/test_block_b.json",
+    "results/tables/test_length_match.json",
+    "results/tables/test_summary.md",
+    "results/tables/test_lab.json"
+  ],
+  "frozen": [
+    "csdetect/**/*.py",
+    "scripts/*.py",
+    "configs/generation.json",
+    "configs/attack.json",
+    "configs/final_run.json",
+    "data/processed/*.jsonl",
+    "data/processed/attack/*.jsonl",
+    "data/processed/extra/*.jsonl",
+    "models/trigram_kn.pkl",
+    "models/lab/bert_aigc_all_balanced/*",
+    "models/lab/bert_aigc_all_balanced_rednote_reviews/*",
+    "results/tables/lab/ensemble_balanced_reviews.json"
+  ]
+}

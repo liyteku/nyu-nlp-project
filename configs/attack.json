@@ -1,0 +1,25 @@
+{
+  "_comment": "Q4 generators (docs/research_plan.md, section 19; scripts/attack.py). DeepSeek-V4.1-Flash through DeepSeek's API, chosen by Lewis on 28 Nov because the small local models often ignored the code-switching instruction in the pilot; it is the strongest generator here and the closest to what comment bots use. Unlike the local models, it sees the context posts on DeepSeek's servers (public Weibo and Reddit posts; decided by Lewis). The local models of configs/generation.json write the same comments for comparison. The API key is read from .env (DEEPSEEK_API_KEY, git-ignored) and is never written to the cache or the logs. DeepSeek runs with the API's default sampling and with thinking disabled, as thinking is off for the local models.",
+  "generators": ["deepseek-flash", "qwen3.5-4b", "internlm3-8b", "gemma-4-e4b"],
+  "api": {
+    "kind": "api",
+    "name": "DeepSeek API",
+    "base_url": "https://api.deepseek.com",
+    "token_env": "DEEPSEEK_API_KEY",
+    "workers": 8
+  },
+  "models": {
+    "deepseek-flash": {
+      "short": "deepseek",
+      "display": "DeepSeek-V4.1-Flash",
+      "api_model": "deepseek-flash",
+      "family": "DeepSeek",
+      "repo": "api.deepseek.com",
+      "file": "deepseek-flash (DeepSeek-V4.1-Flash)",
+      "quantization": null,
+      "api": true,
+      "sampling": {},
+      "extra_body": {"thinking": {"type": "disabled"}}
+    }
+  }
+}

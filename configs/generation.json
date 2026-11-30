@@ -1,0 +1,130 @@
+{
+  "_comment": "Generation setup (csdetect/generation/generate.py, scripts/generate_local.py). Run 2 (29 Nov, Lewis's decision): DeepSeek-V4.1-Flash through DeepSeek's API describes every human post and writes every AI text, with the API's default sampling and thinking disabled; it is what most comment bots run on, and the small local models of run 1 often ignored the code-switching instruction. Run 1 (26 Nov) used local models in llama.cpp's llama-server: describer and main generator Qwen3.5-4B, second main generator InternLM3-8B, held out Gemma 4 E4B; its files are in data/archive/run1_local/. Gemma's held-out texts of run 1 stay as the held-out generator of run 2, with the descriptions they were written from (held_out_describer). For local models, sampling follows each model card and thinking is off per request. Do not change a model entry after its batch run.",
+  "api": {
+    "kind": "api",
+    "name": "DeepSeek API",
+    "base_url": "https://api.deepseek.com",
+    "token_env": "DEEPSEEK_API_KEY",
+    "workers": 16
+  },
+  "server": {
+    "kind": "llama-server",
+    "name": "llama.cpp llama-server",
+    "version": "b12780 (Windows x64, CUDA 13.5 build)",
+    "binary": "models/llama.cpp/b12780-cuda/llama-server.exe",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "base_url": "http://127.0.0.1:8080/v1",
+    "context": 8192,
+    "parallel": 4,
+    "gpu_layers": 99,
+    "token_env": null
+  },
+  "describer": "deepseek-flash",
+  "generators": [
+    "deepseek-flash"
+  ],
+  "held_out": "gemma-4-e4b",
+  "held_out_describer": "qwen3.5-4b",
+  "run1": {
+    "describer": "qwen3.5-4b",
+    "generators": ["qwen3.5-4b", "internlm3-8b"],
+    "held_out": "gemma-4-e4b"
+  },
+  "models": {
+    "deepseek-flash": {
+      "short": "deepseek",
+      "display": "DeepSeek-V4.1-Flash",
+      "api_model": "deepseek-flash",
+      "family": "DeepSeek",
+      "repo": "api.deepseek.com",
+      "file": "deepseek-flash (DeepSeek-V4.1-Flash)",
+      "quantization": null,
+      "api": true,
+      "sampling": {},
+      "extra_body": {"thinking": {"type": "disabled"}}
+    },
+    "qwen3.5-4b": {
+      "short": "qwen35",
+      "display": "Qwen3.5-4B",
+      "api_model": "qwen3.5-4b",
+      "family": "Qwen (Alibaba)",
+      "repo": "lmstudio-community/Qwen3.5-4B-GGUF",
+      "file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "gguf": "~/.lmstudio/models/lmstudio-community/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20
+      },
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "server_args": []
+    },
+    "gemma-4-e4b": {
+      "short": "gemma4",
+      "display": "Gemma 4 E4B",
+      "api_model": "gemma-4-e4b",
+      "family": "Gemma (Google)",
+      "repo": "lmstudio-community/gemma-4-E4B-it-GGUF",
+      "file": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "gguf": "~/.lmstudio/models/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 64
+      },
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "server_args": []
+    },
+    "hunyuan-4b": {
+      "short": "hunyuan4b",
+      "display": "Hunyuan-4B-Instruct",
+      "api_model": "hunyuan-4b",
+      "family": "Hunyuan (Tencent)",
+      "repo": "bartowski/tencent_Hunyuan-4B-Instruct-GGUF",
+      "file": "tencent_Hunyuan-4B-Instruct-Q4_K_M.gguf",
+      "gguf": "~/.lmstudio/models/bartowski/tencent_Hunyuan-4B-Instruct-GGUF/tencent_Hunyuan-4B-Instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05
+      },
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "server_args": [],
+      "_comment": "Tried in the pilot on 26 Nov and not used: it rarely code-switched (5 of 38 groups accepted)."
+    },
+    "internlm3-8b": {
+      "short": "internlm3",
+      "display": "InternLM3-8B-Instruct",
+      "api_model": "internlm3-8b",
+      "family": "InternLM (Shanghai AI Laboratory)",
+      "repo": "lmstudio-community/internlm3-8b-instruct-GGUF",
+      "file": "internlm3-8b-instruct-Q4_K_M.gguf",
+      "gguf": "~/.lmstudio/models/lmstudio-community/internlm3-8b-instruct-GGUF/internlm3-8b-instruct-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "sampling": {
+        "temperature": 0.8,
+        "top_p": 0.8
+      },
+      "extra_body": {},
+      "server_args": [],
+      "context": 4096
+    }
+  }
+}

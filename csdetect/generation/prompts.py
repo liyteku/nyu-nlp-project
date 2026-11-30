@@ -27,7 +27,20 @@ Three ways to make an AI text (the record's ``version``):
 
 from __future__ import annotations
 
-PROMPT_VERSION = "v1-draft"
+PROMPT_VERSION = "v1"  # frozen on 26 Nov 2026 after three pilots; to change a prompt, add a new version
+# The description prompt (DESCRIBE) is versioned on its own: it has not changed since the
+# draft, worked in both pilots, and is frozen, so the describer can run before the writing
+# prompts are frozen.
+DESCRIBE_VERSION = "d1"
+
+# Firm upper limits given with the targets (pilot 1: Gemma 4 E4B wrote posts 1.5 times
+# the target length with about 2 English words too many).
+def max_chars(n_chars: int) -> int:
+    return int(n_chars * 1.25) + 3
+
+
+def max_english(n_english: int) -> int:
+    return n_english + 1
 
 # Step 1 of "topic": one sentence on what the post says and its tone, no English.
 DESCRIBE = {
@@ -44,9 +57,9 @@ DESCRIBE = {
 # Step 2 of "topic", code-switched: defines code-switching and names the main language.
 WRITE_CS = {
     "zh-en": (
-        "你正在{platform}上发帖。请写一条约 {n_chars} 个字的帖子，主题是：{topic}\n"
+        "你正在{platform}上发帖。请写一条 {n_chars} 字左右的帖子（不要超过 {max_chars} 字），主题是：{topic}\n"
         "要求：以中文为主，像平时聊天那样自然地夹用英文词或短语"
-        "（这叫语码转换，指同一句话里混用两种语言），英文词大约 {n_english} 个。\n"
+        "（这叫语码转换，指同一句话里混用两种语言），英文词大约 {n_english} 个，英文词不要加引号。\n"
         "只输出帖子正文，不要解释，不要加引号、表情、话题标签或翻译。"
     ),
     "ko-en": (
@@ -61,7 +74,7 @@ WRITE_CS = {
 # Step 2 of "topic", monolingual comparison posts.
 WRITE_MONO = {
     "zh-en": (
-        "你正在{platform}上发帖。请写一条约 {n_chars} 个字的帖子，主题是：{topic}\n"
+        "你正在{platform}上发帖。请写一条 {n_chars} 字左右的帖子（不要超过 {max_chars} 字），主题是：{topic}\n"
         "要求：全文只用中文，不要出现英文字母。\n"
         "只输出帖子正文，不要解释，不要加引号、表情或话题标签。"
     ),
@@ -105,9 +118,10 @@ def write_prompt(
     ``condition`` is "cs" or "mono". ``n_chars`` and ``n_english`` are the
     length and the number of English words of the matched human post.
     """
+    limits = {"max_chars": max_chars(n_chars), "max_english": max_english(n_english)}
     if condition == "mono":
-        return WRITE_MONO[pair].format(platform=platform, topic=topic, n_chars=n_chars)
-    return WRITE_CS[pair].format(platform=platform, topic=topic, n_chars=n_chars, n_english=n_english)
+        return WRITE_MONO[pair].format(platform=platform, topic=topic, n_chars=n_chars, **limits)
+    return WRITE_CS[pair].format(platform=platform, topic=topic, n_chars=n_chars, n_english=n_english, **limits)
 
 
 def paraphrase_prompt(pair: str, post: str) -> str:

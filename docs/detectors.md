@@ -1,72 +1,59 @@
-# Off-the-shelf detectors
+# Detectors
 
-The existing detectors we evaluate ([research_plan.md](research_plan.md), section 7). We run them as they are: none is trained or tuned on our data. Code stubs are in `csdetect/offtheshelf/`. Everything here was checked on 18 November 2026; prices and model versions change, so check again before running.
+The existing detectors we evaluate ([research_plan.md](research_plan.md), section 7), and where our own detectors are described. We run the existing ones as they are: none is trained or tuned on our data. Their code is in `csdetect/offtheshelf/`; `scripts/score_detectors.py` runs them. The notes below were checked on 18–26 November 2026.
 
 ## Conventions
 
-- Every score is turned so that **higher means more AI-like**. Some raw scores go the other way (Binoculars is lower for AI text). Confirm each direction on the dev split.
+- Every score is turned so that **higher means more AI-like**. Some raw scores go the other way (Binoculars is lower for AI text). `scripts/score_detectors.py --split dev` records, for every score, the mean over human and over AI dev texts in `results/scores/meta.json` (`direction_check_dev`, with how many texts got a score) and warns when the human mean is higher. A detector that is simply wrong on our data also shows up there, so a warning is a result to look at, not a reason to flip the sign.
+- Checked on 26 November, on 100 human and 100 AI texts of the Block A train split: `chatgpt-detector-roberta-chinese` labels its outputs Human (0) and ChatGPT (1); `AIGC_detector_zhv3short` has no labels in its config, and output 1 is the AI class (its mean was higher on the AI texts).
 - A detector that returns nothing for a text gives `null`, and we report coverage (the share of texts scored).
 - Thresholds are set on our dev split. Published thresholds do not carry over.
-- Scores are saved by record id in `results/scores/<detector>.jsonl`. Raw API replies and per-word model outputs go to `cache/`, which is not in git.
-- Commercial tools get dev and test texts only.
-
-## Do on day one
-
-1. Request access to the XDAC model on Hugging Face (`keepsteady/XDAC_obs`).
-2. Apply for Pangram research credits ([announcement of 6 November 2026](https://www.pangram.com/blog/a-call-for-new-pangram-evaluations)).
-3. Create a Sapling API key.
+- Scores are saved by record id in `results/scores/<detector>.jsonl`. Per-word model outputs go to `cache/`, which is not in git.
 
 ## The detectors we run
 
-| Kind | Detector | Why | Compute or cost |
-|---|---|---|---|
-| Zero-shot | Log-likelihood, log-rank, entropy, LRR; scoring model `Qwen/Qwen2.5-1.5B` | The cheapest standard baselines; the best zero-shot family on very short Korean comments | One forward pass per text; minutes on a free Colab GPU |
-| Zero-shot | Fast-DetectGPT, same scoring model | The standard strong baseline in every benchmark | Same |
-| Zero-shot | Binoculars, with `Qwen/Qwen2.5-1.5B` and `Qwen/Qwen2.5-1.5B-Instruct` | The most cited low-false-positive method; tests whether its strength on English carries over | Two models of 1.5 billion parameters; about 6 GB of GPU memory |
-| Open classifier | `Hello-SimpleAI/chatgpt-detector-roberta-chinese` | The best ready-made detector on Chinese social-media posts in MultiSocial (AUROC 0.81) | BERT-size; free |
-| Open classifier | `yuchuantian/AIGC_detector_zhv3short` | Released in 2025 for short Chinese texts and newer generators | Free. The model card is empty: check which output means "AI" on 20 known human and 20 known AI texts |
-| Open classifier | `desklib/ai-text-detector-v1.01` | English-trained: our "wrong language" baseline, expected to flag many human posts | Fits a Colab GPU; free |
-| Open classifier, Korean | XDAC-D (`keepsteady/XDAC_obs`, code at <https://github.com/airobotlab/XDAC>) | The only public model we found that was trained on short Korean comments | Free; access must be requested; no license stated |
-| Commercial | [Sapling](https://sapling.ai/docs/api/detector/) | Cheapest; supports Chinese and Korean; scores short texts (with a low-confidence flag under 500 characters) | 0.005 US dollars per 1,000 characters, 250,000 characters free per month; about 3–8 dollars in total |
-| Commercial | [Pangram](https://www.pangram.com/pricing), on a sample of at most 500 posts | Best results in an independent test on short English texts; welcomes outside evaluations | 0.05 dollars per text of up to 100 words, so at most 25 dollars; or free with research credits |
+| Kind | Detector | Why |
+|---|---|---|
+| Zero-shot | Log-likelihood, log-rank, entropy, LRR | The cheapest standard baselines |
+| Zero-shot | Fast-DetectGPT (analytic) | The standard strong baseline in every benchmark |
+| Zero-shot | Binoculars | The most cited low-false-positive method; tests whether its strength on English carries over |
+| Open classifier | `Hello-SimpleAI/chatgpt-detector-roberta-chinese` (HC3) | The best ready-made detector on Chinese social-media posts in MultiSocial |
+| Open classifier | `yuchuantian/AIGC_detector_zhv3short` (AIGC short) | Released in 2025 for short Chinese texts and newer generators. The model card is empty and the config has no labels; output 1 is the AI class (checked, see above) |
+| Open classifier | `desklib/ai-text-detector-v1.01` | English-trained: our "wrong language" baseline |
 
-Reference code for the zero-shot scores: <https://github.com/baoguangsheng/fast-detect-gpt> (MIT) and <https://github.com/ahans30/Binoculars> (BSD-3-Clause). Both accept any Hugging Face model as the scoring model.
+Every zero-shot score is computed with two scoring families (decided 26 November, [HANDOVER.md](../HANDOVER.md), section 3, item 2): `Qwen/Qwen2.5-1.5B` with `-Instruct` as the Binoculars performer, and `baidu/ERNIE-4.5-0.3B-Base-PT` with `ERNIE-4.5-0.3B-PT`. ERNIE belongs to no generator's family; Qwen does to one of Q4's local generators.
 
-Total spend, with generation: at most about 43 US dollars.
+**Language-aware variant (Q4, exploratory).** `csdetect/offtheshelf/token_stats.py` recomputes each zero-shot score from the same forward passes, leaving out the tokens that contain a Latin letter (and, in a second variant, also the token after each run of them). A text without Latin letters gets the same score as before, so thresholds set on Chinese-only posts carry over unchanged. With every token kept, the scores equal those of `zero_shot.py`; `scripts/attack.py tokens` checks this on every text it scores.
+
+Reference code for the zero-shot scores: <https://github.com/baoguangsheng/fast-detect-gpt> (MIT) and <https://github.com/ahans30/Binoculars> (BSD-3-Clause).
+
+## Our detectors
+
+- **The maxent detector** (Q3, built with course methods): a word trigram LM with Kneser–Ney smoothing (`csdetect/lm/trigram.py`) and a logistic-regression classifier fitted by our own L-BFGS (`csdetect/detector/`), with n-gram, surprisal and code-switching features; `scripts/our_detector.py` trains it, runs the ablation, the baselines and the probes.
+- **The fine-tuned detector** (Q3): AIGC short's encoder fine-tuned on Block A's training split and the extra data of the detector lab; `scripts/detector_lab.py` trains its variants, runs the battery of dev checks and applies the freeze rule. Every variant, result and lesson is in [detector_iterations.md](detector_iterations.md); the frozen detector is `ensemble_balanced_reviews`.
 
 ## Things to know before running
 
-**Zero-shot scoring model.** The published default for Binoculars is a pair of 7-billion-parameter models, which does not fit a free Colab GPU (about 28 GB by our estimate). We use `Qwen/Qwen2.5-1.5B` (Apache-2.0; Chinese, Korean and English) because it fits and covers our languages, but **nobody has published results for it as a scoring model**. The choice of scoring model can change everything: in one study on Kazakh (a preprint), Binoculars reached an AUROC of 0.931 with one pair of models and 0.509 with another. So:
+**Zero-shot scoring model.** The published default for Binoculars is a pair of 7-billion-parameter models, which does not fit a 6 GB GPU. `Qwen/Qwen2.5-1.5B` fits and covers our languages, but nobody had published results for it as a scoring model, and the choice of scoring model can change everything (in one preprint on Kazakh, Binoculars reached 0.931 with one pair of models and 0.509 with another). Hence the two scoring families, reported separately. The two 1.5B Qwen models do not fit the GPU together, so Binoculars keeps the observer's distributions for a chunk of texts in CPU memory while the performer runs (`csdetect/offtheshelf/zero_shot.py`). The Fast-DetectGPT loading code turns on half precision only for the model names it knows; for our models the data type is set by hand.
 
-- try a second scoring model on the dev split before fixing the choice (for Korean, `ai-forever/mGPT` lists Korean but not Chinese);
-- report the scoring model with every zero-shot result.
+## What published results led us to expect
 
-The Fast-DetectGPT loading code turns on half precision only for the model names it knows; for our model, set the data type by hand.
-
-**Pangram** asks for at least 50 words and does not say how it counts words in Chinese. Send 20 posts first. If short posts get no score, report coverage only and stop spending.
-
-**Sapling** bills some of its other products at 2.5 times the rate for Chinese, Japanese and Korean text; its detector page does not say whether this applies. That is the reason for the 3–8 dollar range. New subscriptions have a one-time minimum of 5 dollars.
-
-**Model updates.** Sapling changed its default detection model in September and November 2026. Pin the model version, run everything within one week, keep the raw replies, and give the dates in the paper.
-
-## What published results lead us to expect
+Written before any of our results.
 
 | Setting | Zero-shot or ready-made | Trained on the same kind of data |
 |---|---|---|
 | Social-media posts in 22 languages, AUROC (MultiSocial) | LRR 0.7464, Fast-DetectGPT 0.7418, Binoculars 0.7248 | mDeBERTa-v3-base 0.9544, Llama-3-8b 0.9769 |
 | Korean news comments of about 11 words, F1 (XDAC) | Log-likelihood 77.1, Fast-DetectGPT 71.8, Binoculars 62.3 | XDAC 98.5 |
-| Human Kazakh text cut to 50 words, share flagged as AI (a preprint) | English-trained Desklib: 82.0% | Fine-tuned mDeBERTa: 24.4% |
 
-So we expect AUROC around 0.6 to 0.8 from the zero-shot and ready-made detectors, and many false alarms from the English-trained one. On the Chinese part of MultiSocial our two readings of the same table disagree (Binoculars 0.64 or 0.74, Fast-DetectGPT 0.70 or 0.74): check the paper before quoting those.
-
-## Tools we leave out
+## Tools we left out
 
 | Tool | Reason |
 |---|---|
-| Originality.ai | Its terms forbid publishing benchmark results without written consent; API only on a plan of 179 dollars a month |
-| Copyleaks, Winston AI, ZeroGPT | Minimum lengths (255 characters; 300 characters; 150–200 words recommended) shut out most posts; Winston AI has no Korean |
-| GPTZero | Supports Chinese and Korean since October 2025, but the API price is shown only after sign-up, and the website terms forbid automated use. Add it only if the entry price fits |
+| Commercial detectors with a public API (Pangram, GPTZero, Copyleaks, Originality.ai, Sapling, Winston AI, ZeroGPT) | Made for documents: they require at least 50 words (Pangram) or 150–350 characters, while our posts and comments have a median of about 44 characters; some terms forbid automated use or publishing benchmark results. Decided on 30 November 2026 not to test them (the paper's limitations say so) |
+| Chinese cloud moderation services with AI-generation checks (Tencent Cloud, Alibaba Cloud) | They accept short comments, but need an enterprise account; left to future work |
+| Turnitin | No public API |
 | DetectGPT, NPR | About 50 rewrites of every text; too slow |
 | DNA-GPT | Tested only on texts of 1,000–2,000 characters |
 | RADAR, SuperAnnotate and other English-only classifiers | Add little beyond Desklib |
 | A detector fine-tuned by MULTITuDE or MultiSocial | No public weights; their data is request-only |
+| XDAC (Korean) | For Block C, Korean–English, which was not built |

@@ -1,0 +1,156 @@
+{
+  "auroc_cs": 0.8469,
+  "auroc_mono": 0.873,
+  "fpr_cs_at_mono": 0.0333,
+  "fpr_mono_at_mono": 0.05,
+  "recall_cs_at_mono": 0.3759,
+  "recall_mono_at_mono": 0.5017,
+  "unseen": {
+    "internlm3-8b": 0.8303,
+    "qwen3.5-4b": 0.906
+  },
+  "q4_fold0": {
+    "all": {
+      "plain": 0.6519,
+      "cs": 0.4779,
+      "syn": 0.6502,
+      "swap": 0.4874,
+      "gap_prompt": 0.174,
+      "gap_edit": 0.1628
+    },
+    "deepseek": {
+      "plain": 0.5,
+      "cs": 0.4345,
+      "syn": 0.4627,
+      "swap": 0.3209,
+      "gap_prompt": 0.0655,
+      "gap_edit": 0.1418
+    }
+  },
+  "block_b_auroc": 0.6348,
+  "block_b_shift_human": -0.0173,
+  "block_b_shift_ai": -0.0728,
+  "ascend_fpr": 0.0011,
+  "ascend_n": 4640,
+  "comments_fpr": 0.0173,
+  "comments_auroc_plain": 0.9361,
+  "comments_auroc_cs": 0.8876,
+  "gemma_comments_auroc_plain": 0.9543,
+  "gemma_comments_auroc_cs": 0.8911,
+  "humanize": {
+    "all": {
+      "pairs": 539,
+      "plain": 0.6605,
+      "humanized": 0.3673,
+      "gap": 0.2932
+    },
+    "deepseek": {
+      "pairs": 133,
+      "plain": 0.5038,
+      "humanized": 0.2782,
+      "gap": 0.2256
+    },
+    "auroc_vs_human_comments": 0.8545
+  },
+  "humanize_gemma": {
+    "all": {
+      "pairs": 533,
+      "plain": 0.6604,
+      "humanized": 0.4071,
+      "gap": 0.2533
+    },
+    "deepseek": {
+      "pairs": 132,
+      "plain": 0.5,
+      "humanized": 0.3939,
+      "gap": 0.1061
+    },
+    "auroc_vs_human_comments": 0.8906
+  },
+  "rednote_fpr": 0.108,
+  "rednote_fpr_cs": 0.0839,
+  "rednote_recall": 0.6801,
+  "rednote_auroc": 0.8832,
+  "rednote_auroc_cs": 0.8813,
+  "rednote_auroc_seen_families": 0.9084,
+  "rednote_auroc_held_out_families": 0.8455,
+  "rednote_recall_own_threshold": 0.5214,
+  "rednote_by_model": {
+    "claude-3-7-sonnet": {
+      "auroc": 0.8416,
+      "recall": 0.5702
+    },
+    "claude-sonnet-4": {
+      "auroc": 0.8314,
+      "recall": 0.5496
+    },
+    "deepseek-r1-250120": {
+      "auroc": 0.9151,
+      "recall": 0.7537
+    },
+    "deepseek-r1-250528": {
+      "auroc": 0.8573,
+      "recall": 0.6429
+    },
+    "deepseek-v3": {
+      "auroc": 0.8714,
+      "recall": 0.6183
+    },
+    "gemini-1.5": {
+      "auroc": 0.8806,
+      "recall": 0.6415
+    },
+    "gemini-2.0": {
+      "auroc": 0.8337,
+      "recall": 0.5697
+    },
+    "gemini-2.5": {
+      "auroc": 0.8302,
+      "recall": 0.5829
+    },
+    "glm-3": {
+      "auroc": 0.8419,
+      "recall": 0.5802
+    },
+    "glm-4": {
+      "auroc": 0.9359,
+      "recall": 0.7973
+    },
+    "gpt-4.1": {
+      "auroc": 0.9009,
+      "recall": 0.724
+    },
+    "gpt-4o": {
+      "auroc": 0.9303,
+      "recall": 0.7927
+    },
+    "gpt-o3": {
+      "auroc": 0.951,
+      "recall": 0.8436
+    },
+    "gpt-o4": {
+      "auroc": 0.8637,
+      "recall": 0.6154
+    },
+    "qwen2": {
+      "auroc": 0.9482,
+      "recall": 0.8243
+    },
+    "qwen2.5": {
+      "auroc": 0.9425,
+      "recall": 0.8523
+    },
+    "qwen3": {
+      "auroc": 0.9383,
+      "recall": 0.8593
+    }
+  },
+  "dmsc_fpr_cs": 0.0433,
+  "dmsc_fpr_mono": 0.0752,
+  "fit": {
+    "train": 3541,
+    "epochs": 0,
+    "lr": 2e-05
+  },
+  "seconds": 4.4
+}

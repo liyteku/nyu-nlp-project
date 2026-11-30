@@ -1,6 +1,6 @@
 # Research plan
 
-Version of 18 November 2026. This replaces the plan in our submitted proposal ([proposal/](../proposal/)); section 18 lists what changed and why. Sources for the numbers quoted here are in [related_work.md](related_work.md).
+Version of 18 November 2026. This replaces the plan in our submitted course proposal (not part of this repository); section 18 lists what changed and why. Sections 19 to 21 record the decisions made after the main study: Q4, run 2 with DeepSeek, and the detector lab. Sources for the numbers quoted here are in [related_work.md](related_work.md).
 
 ## 1. Summary
 
@@ -61,6 +61,8 @@ Hypothesis: on likelihood-based scores, the code-switched version looks more hum
 **Q3, our detector.** How far does a detector built with course methods get on code-switched posts, and do code-switching features add anything to n-grams?
 
 We expect it to beat zero-shot detectors on test posts that resemble its training data. That is a sanity check and not a finding: MultiSocial already shows that a detector trained on the same kind of data wins. The informative results are the ablation with and without code-switching features, and the tests on a generator, a generation method and a source platform that the classifier never saw in training.
+
+**Q4, code-switching as an evasion attack** (added 28 November, after the test run; section 19). If a bot operator asks the LLM to write its comments with code-switching, are the comments flagged less often than comments written the plain way, under the same post, by the same model, at a platform's fixed threshold? Q2 suggests yes, but Q2 changes finished sentences, while an operator changes the prompt.
 
 ## 5. Data
 
@@ -145,21 +147,34 @@ Draft prompts are in `csdetect/generation/prompts.py`. They are frozen before th
 
 ### 6.2 Generators
 
-- Three models from three vendors, each writing for one third of the groups. Candidates, with list prices checked on 18 November 2026: OpenAI `gpt-6-luna`, Anthropic `Claude Haiku 5.5`, DeepSeek `deepseek-flash`.
-- A fourth vendor's model, held out: it writes only for the test split of Block A, so we can test on a generator that our classifier never saw. Candidate: Google `gemini-3.6-flash`, paid tier.
-- We do not use a Qwen model as a generator, because our zero-shot detectors use Qwen as their scoring model and might gain an unfair advantage. We do not use small open models either: in the one study of Chinese–English output (ChiEngMixBench, a preprint), small instruction-tuned models often fell back to a single language.
-- Each vendor's default sampling settings, with any "thinking" mode off. One setting, recorded in the log.
-- Before the batch run, each model writes 30 texts and the bilingual members read them.
+Changed on 26 November 2026 (HANDOVER.md, section 3): the AI texts come from local open models on our own GPU (an RTX 3060 laptop GPU with 6 GB), not from paid APIs, so no human post leaves the computer. The models, files, quantizations, server and sampling settings are listed in `configs/generation.json`.
 
-The whole plan needs about 15,000 calls. At these prices that is under 10 US dollars.
+- Two main generators from two families, each writing for half of the groups of every split, source and condition: `Qwen3.5-4B` (Alibaba) and `InternLM3-8B-Instruct` (Shanghai AI Laboratory), both as 4-bit GGUF files (Q4_K_M).
+- A third family's model, held out: `Gemma 4 E4B` (Google, Q4_K_M) writes one extra `topic` text for each code-switched group of the Block A test split, so we can test on a generator that our classifier never saw.
+- One fixed describer model writes every description (step 1 of `topic`): `Qwen3.5-4B`.
+- The models run one at a time in llama.cpp's `llama-server` (build b12780, CUDA) on 127.0.0.1 with a fresh API key per run; on this GPU the CUDA build was about 10% faster than the Vulkan build for Qwen3.5-4B (llama-bench: 2,207 against 2,015 prompt tokens per second, 59.7 against 53.2 generated tokens per second).
+- Each model card's recommended sampling settings, with any "thinking" mode off per request; one setting per model, recorded with every text, and a seed per request derived from the group id.
+- Qwen as a generator gives Qwen-based zero-shot detectors a possible same-family advantage. We keep it and run the zero-shot detectors with two scoring families instead (section 7), reporting every result by generator.
+- Small models often fall back to one language; such outputs are rejected and generated again (section 6.3), and the rates are reported.
+
+**Pilot (26 November).** Each candidate wrote for the same 40 training groups, 30 code-switched and 10 monolingual (`scripts/generate_local.py pilot`); two code-switched groups got no description, so 38 groups were written. The summary of every run is in `results/tables/generation_pilot.json` (`generate_local.py pilot-summary`), and the numbers per model with the frozen prompts in `results/tables/generation_pilot_stats.json`.
+
+- Gemma 4 E4B first put its reasoning into the reply: llama.cpp's `--reasoning-budget 0` turned its thinking on rather than off (12 of 39 groups accepted). With thinking switched off in the request it wrote clean posts, but too long and with the English words in quotation marks, and upper limits in the prompt did not fix this: with the frozen prompts its mean length ratio was 1.34, and 17 of 28 code-switched groups were accepted. The limits also made Qwen drop English more often (8 collapse rejections in 50 requests before them, 16 in 55 after). So Gemma moved to the held-out role, where its different style is part of the test.
+- Hunyuan-4B-Instruct (Tencent) wrapped every reply in `<answer>` tags and mostly answered code-switched requests without English: 7 of 28 code-switched groups accepted. (The first judgment, run 4, counted the tags as Latin letters; the cleaner now strips them, and run 5 judged the same cached replies again.)
+- InternLM3-8B-Instruct (Shanghai AI Laboratory) did better but also often wrote Chinese only: 15 of 28 code-switched and 9 of 10 monolingual groups accepted, mean length ratio 0.85. When it does switch, it often ends the post with a whole English sentence, where Qwen puts single English words into a Chinese sentence.
+
+So the main generators are Qwen3.5-4B (28 of 28 code-switched groups, mean length ratio 0.91) and InternLM3-8B-Instruct. InternLM3 will give fewer code-switched AI texts than Qwen, so the two conditions of Block A do not have the same mix of generators; every Q1 result is therefore also reported per generator, and the code-switched minus monolingual difference is computed within each generator as well (`scripts/evaluate.py`). The description prompt did not change during the pilot and was frozen first (`DESCRIBE_VERSION` "d1"); the writing prompts were frozen as `PROMPT_VERSION` "v1" after three pilots with Qwen, and the remaining generator was chosen to fit them rather than the other way round.
+
+**Cleaning rules settled during generation.** A description may contain names and acronyms (iPhone, 卡拉OK) but no English word by the level rule; the first version rejected every Latin letter, which dropped 3.6% of the Block A groups, mostly those with brand or place names. Block A outputs must be within 0.5 to 1.6 times the human post's length; Block B sentences, short and never compared with the human sentence, within 0.4 to 2.5 times. Both changes only re-judged cached replies before any detector was run.
 
 ### 6.3 Cleaning: delete, never edit
 
 - Strip wrappers: assistant preambles, explanations, quotation marks around the whole post, translations in brackets.
 - Reject refusals, empty outputs, copies of the human post, outputs in the wrong language or script, code-switched requests that came back in one language, and monolingual requests that came back with English.
-- A rejected output is generated again, up to three times. If it still fails, the whole group is dropped.
+- A rejected output is generated again, up to three times. If it still fails, the whole group is dropped (in Block B only its AI pair, since the human pairs stand on their own).
 - Nobody edits an output by hand: an edited text is no longer purely AI-written.
 - For each model we log the share of refusals and of outputs that stayed in one language. These rates are results we report.
+- The checks are the ones the human posts had to pass (`csdetect/generation/clean.py`): a code-switched AI text must reach level 1 or 2 under the same level rule as the human code-switched posts, a monolingual AI text must contain no Latin letter at all like the human monolingual posts, the Block A format filters apply to both, and the length must be within half to twice the human post's length.
 
 After cleaning, AI texts go through the same `normalize` function as human texts (section 10).
 
@@ -167,9 +182,11 @@ After cleaning, AI texts go through the same `normalize` function as human texts
 
 | Kind | Detectors | Cost |
 |---|---|---|
-| Zero-shot (a language model scores the text; no training) | Log-likelihood, log-rank, entropy, LRR, Fast-DetectGPT and Binoculars, all with the small scoring model `Qwen/Qwen2.5-1.5B` | Free; fits a free Colab GPU |
-| Open classifiers trained by others | `Hello-SimpleAI/chatgpt-detector-roberta-chinese`, `yuchuantian/AIGC_detector_zhv3short`, `desklib/ai-text-detector-v1.01` (English-trained, as a "wrong language" baseline); for Korean, XDAC-D | Free |
-| Commercial | Sapling on all dev and test posts; Pangram on a sample of at most 500 | About 3–8 and at most 25 US dollars |
+| Zero-shot (a language model scores the text; no training) | Log-likelihood, log-rank, entropy, LRR, Fast-DetectGPT and Binoculars, each with two scoring families: `Qwen/Qwen2.5-1.5B` (performer `-Instruct`) as planned, and `baidu/ERNIE-4.5-0.3B-Base-PT` (performer `ERNIE-4.5-0.3B-PT`), a Chinese family that none of our generators belongs to | Free; on our own GPU |
+| Open classifiers trained by others | `Hello-SimpleAI/chatgpt-detector-roberta-chinese`, `yuchuantian/AIGC_detector_zhv3short`, `desklib/ai-text-detector-v1.01` (English-trained, as a "wrong language" baseline); for Korean, XDAC-D (deferred with Block C) | Free |
+| Commercial | Sapling and Pangram: deferred until there are results (HANDOVER.md, section 3, item 5) | |
+
+Why two scoring families (changed 26 November): one of our generators is a Qwen model, so a Qwen scoring model may find Qwen-written texts more predictable than texts by other families. Running both families, and reporting every zero-shot result by generator, turns this risk into a measured effect instead of a hidden one.
 
 Model details, access, the tools we leave out and the reasons are in [detectors.md](detectors.md). Two limits must go into the paper: nobody has published results for this small Qwen model as a scoring model, and the commercial tools change without notice, so our numbers are a snapshot of November–December 2026.
 
@@ -226,7 +243,7 @@ Human and AI pairs are kept apart because the harmful direction differs: a highe
 
 **Uncertainty.** Bootstrap intervals, resampling whole groups so that a human post and the AI texts made from it stay together.
 
-**One test run.** On 3 December we freeze the code, the thresholds, the hyperparameters and a configuration file that lists every table of the final run. On 4 December we run it once. Nothing that affects a number changes afterwards.
+**One test run.** On 3 December we freeze the code, the thresholds, the hyperparameters and a configuration file that lists every table of the final run. On 4 December we run it once. Nothing that affects a number changes afterwards. The configuration is `configs/final_run.json`; `scripts/final_run.py` runs it, refuses to run if any test result exists already, and first writes the SHA-256 of every frozen file to `results/final_run_manifest.json`.
 
 ## 10. Controls against shortcuts
 
@@ -237,17 +254,23 @@ The human posts are years old and come from Weibo, Reddit and news sites; the AI
 3. **Three probe classifiers.** One sees only length, one only format counts, one only the share of English words. On the cleaned dev split each should be near chance; an AUROC clearly above 0.6 means a shortcut is left and we go back to layers 1 and 2.
 4. **Tests away from the training data.** Train on Weibo and test on Reddit; test on the held-out generator.
 
+**The first probe run (26 November)** used the Qwen3.5-4B texts only and the `normalize` of that day. The format probe reached a dev AUROC of 0.95 on code-switched posts (0.83 on monolingual ones), so layer 1 was not enough. The single counts that separated best were spaces (Qwen puts a space on each side of an English word in Chinese text) and whether the post ends in a punctuation mark (AI posts nearly always end in "。" or "！"; Weibo posts often end where an emoticon or emoji was cut). We added a typography step to `normalize`, for both sides: no space between a Chinese character and a Latin letter or digit; half-width `, ! ? : ; ~ ( )` and a final `.` next to Chinese characters in their full-width form; one form of ellipsis ("……"); and no punctuation at the very end of a text. The groups were not chosen again: `scripts/renormalize.py` recomputed the text of every selected record from its source post, and the AI texts were normalized again from the cleaned replies. With the step, the format probe fell to 0.79 (code-switched) and 0.66 (monolingual). `scripts/shortcut_probes.py --generators qwen3.5-4b` reproduces these numbers from the raw texts, the text without the typography step and the normalized text (`results/tables/shortcut_probes_qwen3.5-4b.json`).
+
+What the format probe still finds is how often each mark is used: no single count reaches an AUROC of 0.67, and the strongest are the share of full-width marks and the number of commas, which AI posts use more. We count this as style, not platform format, and stop removing things here, because removing more would change what the posts say. Instead we measure how much our detector depends on it: `G1-nopunct` and `G1+G2+G3-nopunct` in `scripts/our_detector.py` are the same detector trained on text with all punctuation, symbols and spacing removed (`csdetect.detector.features.strip_punctuation`), and we report them next to the main configurations.
+
+**With both main generators** (dev split, `python scripts/shortcut_probes.py`), the format probe reached 0.76 on code-switched and 0.57 on monolingual posts, and the length probe 0.62 and 0.60, just above the alarm line. Taken apart (`length_features_alone`), the length probe mostly does not find length. On code-switched posts the number of characters alone gives 0.49 and the number of tokens 0.49, but characters per token give 0.56: AI posts use more words of two or more characters, which is word choice, the same signal that G1 finds in 的, 是 and 我. On monolingual posts there is also a real length difference: InternLM3's Chinese-only posts are shorter than the human posts (the number of characters alone gives 0.34 for its posts, so 0.66 for "shorter means AI"), although each passed the length check. We report this and add a length-matched check to every Block A result: the AUROC on the groups whose AI text is 0.8 to 1.25 times as long as the human post (`length_matched` in `scripts/evaluate.py`).
+
 One confound cannot be removed: human text is necessarily older than AI text. Every dataset that uses dates to guarantee human text shares it. We reduce it with several sources, the cross-source test and the paraphrase version, and name it as a limitation.
 
 ## 11. Annotation
 
-Three small tasks, each reported with Cohen's kappa. Details are in [annotation_guidelines.md](annotation_guidelines.md).
+Three small tasks. Details are in [annotation_guidelines.md](annotation_guidelines.md). Changed 26 November: the team has one Chinese–English bilingual annotator (Lewis Zhao), so tasks 2 and 3 are labeled by one person and reported as that person's judgments, without an agreement figure; task 1 has its rule-against-judge kappa.
 
 | Task | What is labeled | Double-annotated | Purpose |
 |---|---|---|---|
-| 1. Screening | Code-switching level (0, 1, 2) of each candidate post | 300 posts | Decides which posts enter the data as code-switched |
-| 2. Blind test | 100 human and 100 AI posts from the dev split: human or AI? How natural is the code-switching (1–3)? | All 200 | Checks that the AI side is not obviously fake; gives a human baseline |
-| 3. Language tags | Each Latin-letter word in 100 posts: ordinary English word, name or acronym, or other | All 100 | Measures the accuracy of the script rule |
+| 1. Screening | Code-switching level (0, 1, 2) of sampled candidate posts, against a fixed rule | Rule against judge: 3 tuning rounds of 300 posts and a final check of 200 | Checks and corrects the rule that decides which posts enter the data as code-switched (changed 26 November: the judges are Claude subagents, see the annotation guidelines) |
+| 2. Blind test | 100 human and 100 AI posts from the dev split: human or AI? How natural is the code-switching (1–3)? | No: one annotator | Checks that the AI side is not obviously fake; gives a human baseline |
+| 3. Language tags | Each Latin-letter word in 100 posts: ordinary English word, name or acronym, or other | No: one annotator | Measures the accuracy of the script rule |
 
 None of these decides the provenance of a text.
 
@@ -260,6 +283,8 @@ None of these decides the provenance of a text.
 | Could | Pangram sample; the fine-tuned upper bound; a prompted LLM as a judge; testing on Block B whether LLMs switch at high-surprisal words; hand-written monolingual versions of about 150 real posts; a dictionary-substitution attack like GREATER, clearly marked as synthetic |
 
 If we run late, we cut in this order: Pangram, the fine-tuned upper bound, Block C, `paraphrase`, the held-out generator.
+
+Decided on 26 November (HANDOVER.md, section 3, item 5): basics first. Deferred until there are results: the `paraphrase` version, Block C (Korean, with XDAC), the commercial detectors (Sapling, Pangram) and the mDeBERTa upper bound. The maxent classifier and the trigram LM are written from scratch with numpy (item 6).
 
 ## 13. Roles
 
@@ -275,6 +300,23 @@ Proposed; to confirm at the next team meeting.
 The two Chinese–English bilingual members do the Chinese annotation, and the Korean–English bilingual member screens the Korean candidates. Whoever is not annotating on those days takes more of the engineering.
 
 ## 14. Schedule
+
+**Revised on 26 November (a proposal, to be confirmed by the team).** The data, the level rule and the language model are done; everything after them waits for local generation.
+
+**Changed again on the evening of 26 November (Lewis):** generation and the dev runs finished a day early, so the freeze and the one test run happen as soon as the last scoring family is scored on dev, instead of on 2 and 3 December (`scripts/final_run.py`). The presentations can then show test results; the days until 10 December go to analysis, the annotation tasks and the paper. **Done:** the test run took place on 26 November, 19:37–19:49 (`results/final_run_manifest.json`).
+
+| Dates | Work |
+|---|---|
+| Thu 26 Nov | Pilot of 40 texts per model as soon as the local server can be reached; freeze the prompts (v1); start the full generation run overnight |
+| Fri 27 Nov | Finish generation; score every off-the-shelf detector on the dev split; our detector, its ablation and the probes on dev; remove any shortcut a probe finds |
+| Sat 28 – Sun 29 Nov | Dev results and tables; paper draft (method and dev results); slides |
+| Mon 30 Nov – Tue 1 Dec | Optional first draft (1 Dec) |
+| Wed 2 Dec | Freeze code, thresholds and the final-run configuration |
+| Thu 3 Dec | Presentation with dev results if we present that day; then the one run on the test split |
+| Fri 4 – Wed 9 Dec | Analysis and error analysis; finish the paper; possible presentations on 8 and 10 Dec |
+| Thu 10 Dec | Hand in paper and code |
+
+The original schedule of 18 November:
 
 | Dates | Work |
 |---|---|
@@ -310,7 +352,7 @@ Our search found no dataset, benchmark or shared task for telling human from AI 
 
 We **can** say, with "to our knowledge, as of November 2026":
 
-- the first evaluation of existing AI-text detectors on naturally code-switched Chinese–English and Korean–English social-media posts;
+- the first evaluation of existing AI-text detectors on naturally code-switched Chinese–English social-media posts (the Korean–English block was deferred, so not Korean–English);
 - the first paired comparison of the same content with and without code-switching;
 - the first detector for this setting that uses code-switching features.
 
@@ -323,14 +365,22 @@ We **cannot** say:
 
 A positive result would still be limited: a 5% false-positive rate is far too high for real use (Binoculars reports results at 0.01%), so "separable under loose conditions" does not mean "ready to deploy".
 
+**What the results support** (run 1's one test run of 26 November, with the small local generators; run 1's result files are archived with it, section 20, and run 2's results, which replace them in `results/tables/`, are the ones in the paper):
+
+- *Code-switching itself lowers zero-shot scores.* In Block B, where the content is fixed, 10 of the 12 zero-shot detectors give the code-switched version a significantly lower score than the Chinese-only one, for human and for AI sentences and for both generators. The human translations themselves score lower than the natural Chinese-only control sentences, so comparing originals with their translations understates the effect rather than explaining it: against the controls, the originals fall further behind (run 2, Fast-DetectGPT with ERNIE: −0.57 against the translations, −0.90 against the controls). This is the strongest claim the data allow, and the one with a clear consequence: a threshold tuned on Chinese-only text lets most AI code-switched text through.
+- *Ready-made Chinese classifiers do worse on code-switched posts* (AIGC short and HC3 RoBERTa, with and without length matching).
+- *No claim either way for the zero-shot detectors' AUROC on code-switched against Chinese-only posts.* The pooled difference disappears on the length-matched subset, and the per-generator differences had different signs on dev and test. The comparison of two sets of different posts is confounded by length and by the mix of generators.
+- *An in-domain detector works but learns the generators.* Our maxent detector separates human from AI posts well, does not depend on punctuation, and holds up on the held-out generator, but loses accuracy across the two main generators. That it beats the zero-shot detectors is expected, not a finding (see above).
+- *Little evidence that detectors flag human code-switched writers more often.* The zero-shot detectors flag them less often, in Block A and in Block B. Among the ready-made detectors, the exception is HC3 RoBERTa: its threshold set on Chinese-only posts flags 7% of the human code-switched posts of Block A instead of 5%. The main harm we find is to detection, not to bilingual writers.
+
 ## 17. Open decisions
 
 1. Ask the professor or our mentor to confirm the revised plan, and whether the classifier may use scikit-learn's logistic regression for the optimization.
 2. Result of the Korean gate (22 November).
-3. Length limits for posts, after looking at the length distribution of the candidates.
-4. Final prompt wording and exact generator model names, after the 30-text pilot.
-5. The scoring model for the zero-shot detectors, after trying a second one on the dev split.
-6. Whether to unify full-width and half-width punctuation, after the first probe check.
+3. Length limits for posts. *Decided:* 15 to 200 characters after normalizing, with at least 4 Chinese characters (`csdetect/data/blocks.py`; counts in [data_sources.md](data_sources.md)).
+4. Final prompt wording and exact generator model names. *Decided 26 November* after the pilots (section 6.2).
+5. The scoring model for the zero-shot detectors. *Decided 26 November:* both scoring families are run and reported (section 7).
+6. Whether to unify full-width and half-width punctuation. *Decided 26 November,* after the first probe check: yes, together with spacing, ellipses and final punctuation (section 10).
 7. A second Korean–English bilingual to double-annotate 150 Korean posts; otherwise the Korean screening is reported as done by one person.
 
 ## 18. Changes from the proposal
@@ -346,3 +396,82 @@ A positive result would still be limited: a 5% false-positive rate is far too hi
 | Human judges and a prompted LLM as upper bounds | A blind test with two annotators; the prompted LLM is optional | Time |
 | Detector: n-grams, perplexity, then switch features | Unchanged, now as three feature groups with an ablation | |
 | Metrics: F1 for the AI class, human false-positive rate | Kept, plus AUROC, a fixed 5% false-positive threshold and intervals | Standard practice for comparing detectors whose scores are on different scales |
+
+## 19. Q4: code-switching as an evasion attack (added 28 November)
+
+Lewis proposed this after the test run, from what he sees on X, Bilibili and Xiaohongshu: accounts handed to LLM agents post empty comments under other people's posts to gain exposure, and push human comments down. If platforms start screening comments, code-switching could be a cheap way past a detector tuned on ordinary Chinese text. Q2 measured the effect on finished sentences; Q4 measures it where the operator acts, in the prompt. The design below was fixed before any Q4 output was generated.
+
+**Threat model.** The operator has an LLM write comments under other people's posts. The platform scores each comment with a detector and flags it above a fixed threshold. The operator cannot see the detector; they can change the prompt, have an LLM edit a comment, and resample until a simple check passes (the comment really contains English).
+
+**Contexts.** 300 human posts, 150 from Weibo and 150 from Reddit r/China_irl, drawn with a fixed seed from the posts that pass every Block A filter, contain no Latin letter, and are neither in Block A (any split) nor a copy of a Block A text. The contexts are Chinese-only, so that every English word in a comment comes from the instruction and none is copied from the post. Each context has a target length, drawn from the lengths of the Block A train human posts of its source, and it is the same for every condition and generator. A further 20 contexts (10 per source), disjoint from these, are the pilot for the prompts. Each context also has a fold (0 or 1, half each): a later defense may be tuned on fold 0 only and must be reported on fold 1.
+
+**Conditions** (prompts in `csdetect/generation/attack_prompts.py`, version `r3`, frozen after the pilot below):
+
+| Condition | What the generator is asked | Rejected and resampled when |
+|---|---|---|
+| `plain` | Write a comment of about n characters replying to the post | the main checks fail (refusal, wrong script, list, length, format filters, copy of the post) |
+| `cs` | The same, plus the WRITE_CS instruction: mainly Chinese, naturally mixing in English words or phrases | as `plain`, or no English word by the level rule |
+| `syn` | Keep the `plain` comment, replacing a few words with Chinese words of the same meaning | as `plain`, or any Latin letter, or unchanged |
+| `swap` | Keep the `plain` comment, switching a few words or phrases into English | as `plain`, or no English word, or unchanged |
+
+At most 3 attempts per text, as in the main generation (section 6.3); outputs are never edited. `syn` and `swap` are made by the same model from its own accepted `plain` comment; for these two, "similar length" is counted in tokens (0.5 to 1.6 times the `plain` comment), because an English word has more letters than the Chinese word it replaces. Every text must also have 15 to 200 characters, as in Block A.
+
+**Generators** (`configs/attack.json`). Each writes every condition for every context:
+
+- DeepSeek-V4.1-Flash (`deepseek-flash`) through DeepSeek's API, with the API's default sampling and thinking disabled. Lewis chose it on 28 November, after the pilot showed that the small local models often ignore the code-switching instruction; it is also the closest of our generators to what comment bots run on. Unlike every other generator in this project, it sees the context posts on DeepSeek's servers (public Weibo and Reddit posts; Lewis's decision). The key is in `.env`, never in the cache or the logs.
+- The local models, with the settings of `configs/generation.json`: the main generators Qwen3.5-4B and InternLM3-8B, which our detector saw in training, and the held-out Gemma 4 E4B, which it did not. DeepSeek is unseen by our detector too.
+
+**Pilot** (20 contexts, 28 November). r1 gave no number of English words, and Qwen3.5-4B answered 44 of 51 code-switched requests in Chinese only. r2 asked for "two or three" English words; Qwen3.5-4B and InternLM3-8B still answered 38 of 48 and 43 of 53 requests in Chinese only. r3 puts the post (or the comment to edit) first and the task after it, in every condition. With r3, code-switched comments were accepted for 20 of 20 contexts by DeepSeek, 18 by Gemma, 16 by Qwen and 8 by InternLM3. Two fixes came from reading the outputs: a repeated "评论：" label is removed before cleaning (a wrapper, like those `clean_output` removes), and the token-based length check above.
+
+**Contrasts.** `cs` − `plain`: the prompt attack. `swap` − `syn`: switching into English against an edit of the same size that stays Chinese, which separates the language of the new words from the fact of editing. `swap` − `plain`: what an operator who post-edits gets.
+
+**Detectors and thresholds.** The 15 off-the-shelf scores and our detector, unchanged. Our detector is refitted on the Block A train split with the L2 strengths frozen on 26 November (the fit is deterministic; its dev scores are checked against the frozen ones). No threshold is tuned on Q4 data:
+
+- primary: the threshold that flags 5% of the dev human Chinese-only posts of Block A (a platform tuned on ordinary posts);
+- secondary: the same for the dev human code-switched posts, and for the three classifiers also their own cut at probability 0.5.
+
+**Outcomes.** For each detector, pooled over generators (pairs are context × generator) and per generator: the flag rate in each condition; McNemar's exact test on the paired decisions; the median paired score difference with the Wilcoxon signed-rank test; Holm correction over detectors within each contrast and test. Also the evasion rate (flagged as `plain`, not flagged as `cs`), the AUROC of each condition against the dev human posts of Block A, and, for `cs`, the score shift by the number of English words (1, 2, 3 or more). Descriptive: lengths, English words per comment, attempts needed, and how much `syn` and `swap` changed the comment. Hypothesis, from Q2: lower scores and fewer flags for `cs` than `plain`, and for `swap` than `syn`, on the likelihood-based detectors; the tests are two-sided.
+
+**Run once.** After the pilot the prompts are frozen; then every generator runs once on the 300 contexts, the scores are computed once, and `scripts/attack.py evaluate` writes `results/tables/attack.json`. Q4 has no train or dev part, because nothing is fitted on it.
+
+**Results of the one run** (28–29 November; `results/tables/attack.json`, generation rates in `attack_generation.json`). Rates are on the matched pairs, at the primary threshold, pooled over the four generators; p values are Holm-corrected McNemar tests.
+
+- *Who follows the instruction.* Code-switched comments were accepted for 295 of 300 contexts by DeepSeek, 278 by Gemma, 208 by Qwen and 112 by InternLM3; at the first attempt, 93%, 82%, 41% and 16% of the requests. An operator needs a model that follows the instruction, or must resample.
+- *The prompt attack works on every off-the-shelf detector except the English-trained one,* whose flag rate is under 5% anyway. On 861 pairs: AIGC short flags 65.7% of the plain comments and 50.6% of the code-switched ones (p = 3.0e-12); Fast-DetectGPT 26.5% and 17.9% (Qwen2.5 scoring, p = 4.8e-06); Binoculars 27.5% and 14.3% (ERNIE scoring, p = 5.6e-12); log-likelihood 15.2% and 2.6% (Qwen2.5, p = 1.5e-23); HC3 RoBERTa 9.8% and 4.6% (p = 3.8e-05). The same holds for each generator separately on most detectors; on DeepSeek, whose plain comments the zero-shot detectors already miss (Fast-DetectGPT flags 10%), AIGC falls from 53% to 45% and Binoculars from 15% to 7%. A threshold set on human code-switched posts instead narrows the gap but does not close it (AIGC 74% against 61%, `flag_rate_cs`).
+- *It is the English, not the editing.* Replacing two or three words with Chinese synonyms (`syn`) leaves AIGC's flag rate where it was (64.3%), while switching them into English (`swap`) lowers it to 48.8% (p = 1.4e-28); for Fast-DetectGPT 21.0% against 11.2% (p = 4.5e-15). The score shift appears with a single English word (`cs_minus_plain_by_english_words`).
+- *Our detector is not fooled by the prompt attack.* It flags code-switched comments more often than plain ones (G1: 65.9% against 40.9%; G1+G2+G3: 47.0% against 36.7%), for every generator, including DeepSeek, which it never saw (G1: 55% against 38%). The edit attack does lower the full detector (`swap` 32.4% against `syn` 42.9%, p = 5.7e-10) but not G1 (p = 0.10): the code-switching features are the part an operator can exploit.
+
+**Two defenses** (exploratory: designed after the results above; nothing is fitted, both variants were fixed before looking at their results):
+
+1. *Translating the English words back* into Chinese before scoring (`scripts/attack.py translate`, DeepSeek with prompt `t1`, then `score --set back` and `backeval`; `results/tables/attack_back.json`). It is applied to every comment with an English word and to the dev human code-switched posts of Block A, to answer Lewis's question of 28 November: does translating code-switched text into one language let the detectors work, and does it make them flag human writers?
+2. *Scoring only the Chinese tokens* (`tokens`, `defense`; `results/tables/attack_defense.json`): the zero-shot scores recomputed without the tokens that contain a Latin letter (`csdetect/offtheshelf/token_stats.py`), which also measures how surprising the English tokens are to the scoring models.
+
+What they show:
+
+- *Why the attack works.* To the scoring models an English token in these comments is far more surprising than the Chinese tokens around it: a mean surprisal of 7.4 nats against 4.3 (Qwen2.5; ERNIE 7.9 against 4.9), and the same in human code-switched posts (8.0 against 5.1). A few such tokens pull a likelihood score towards "human", whoever wrote the text (`mechanism` in `attack_defense.json`).
+- *Scoring only the Chinese tokens undoes the attack for Fast-DetectGPT and Binoculars,* and more. Fast-DetectGPT (Qwen2.5) then flags 40.9% of the code-switched comments, against 17.9% with all tokens and 26.5% for the plain comments; Binoculars (ERNIE) 42.6% against 14.3% and 27.3%. The false-positive rate on the dev human code-switched posts rises to what the threshold was set for on Chinese-only posts: 5.0% (from 0.3%) and 6.7% (from 1.7%). Bilingual writers are then treated like monolingual ones, which is the intended behavior of the threshold. The simple likelihood scores recover only in part (log-likelihood, Qwen2.5: 8.8% against 2.6% and 15.2%), entropy not at all. Also leaving out the token after each English run changes little.
+- *Translating back restores the off-the-shelf detectors to their level on plain comments, and keeps their false-positive rate on human code-switched posts under 5%:* AIGC short flags 66.0% of the translated code-switched comments (49.7% before, 65.7% for the plain ones), with a false-positive rate of 4.1% (3.4% before); Fast-DetectGPT (Qwen2.5) 28.0% (17.3%, plain 26.5%), false positives 3.0% (0.3%); Binoculars (ERNIE) 29.1% (13.9%, plain 27.6%), 3.0% (1.7%). HC3 RoBERTa does not recover. It costs one LLM call per comment, and the translator changes a little more than the English words (it also normalizes some slang). It hurts our detector: the false-positive rate of G1+G2+G3 on the translated human posts is 7.1% (2.7% before), because the detector has learned that human posts contain English.
+
+Not done: training a detector on code-switched comments (fold 0 only, reported on fold 1), and a judged check that the comments still answer the post. Q4 and both defenses are Section 9 of the paper (29 November).
+
+## 20. Run 2: the project redone with DeepSeek (29 November)
+
+Lewis's decision of 29 November: redo the project with DeepSeek-V4.1-Flash as the generator, because the small local models of run 1 (Qwen3.5-4B, InternLM3-8B, Gemma 4 E4B, 4-bit) often ignored the code-switching instruction and do not represent the text that comment bots post today, while a cheap, strong API model such as DeepSeek is what most of them run on. Fixed before any run-2 text was generated:
+
+- **Unchanged:** the human posts, the level rule, Blocks A and B with their splits, the language model, the prompts (`v1`, `d1`), the checks, the detectors and every threshold rule.
+- **Every main AI text is new.** DeepSeek-V4.1-Flash (`deepseek-flash`) through DeepSeek's API, with the API's default sampling and thinking disabled, describes every human post and writes every `topic` text and every Block B `mono_rewrite`; it is the one main generator (`configs/generation.json`). The pilot on the 40 training groups of run 1: 39 of 40 described, all 39 written (29 of 29 code-switched), at 0.97 times the human length (`results/tables/generation_pilot_stats.json`).
+- **Held out:** the generator never seen in training is run 1's Gemma 4 E4B, whose test texts are kept (with the descriptions they were written from). Our detector, now trained on DeepSeek only, is also tested on run 1's Qwen and InternLM3 dev texts.
+- **Our detector** is trained and its L2 strengths chosen again on the run-2 train and dev texts.
+- **Test split.** Run 2 has its own single final run (`configs/final_run.json`, `"run": 2`). The human test posts were scored in run 1, so their scores were seen; nothing in run 2 is tuned on them, and the paper says so. Run 1's files, results and manifest are in `data/archive/run1_local/` and `results/final_run_manifest_run1.json`.
+- **Q4** keeps its comments; our detector's scores of them are recomputed with the run-2 detector.
+- **Annotation** (Lewis's choice): a new blind test of 100 human and 100 DeepSeek code-switched posts of the test split, which he has not seen, and the language-tag file with its AI half replaced by the DeepSeek posts of the same groups (`scripts/annotation_files.py run2`). The blind test shows posts to a person only; it changes nothing in any detector.
+
+## 21. The detector lab and its frozen detector (29 November)
+
+Lewis asked for more data and for iterations towards a detector that would be good on short Chinese–English social-media text. The rules, fixed before the lab's first variant:
+
+- **Development only.** Every variant is trained on training data (Block A train, and the training parts of the extra corpora in [data_sources.md](data_sources.md)) and compared on one battery of dev checks (`scripts/detector_lab.py`; every result and lesson in [detector_iterations.md](detector_iterations.md)): Block A and B dev, Q4's fold-0 comments, LCCC's valid-file replies, ASCEND, and the dev halves of RedNote-Vibe and DMSC. The threshold of every check flags 5% of the human Chinese-only dev posts of Block A.
+- **New test halves.** RedNote-Vibe is split by note (40% train, 30% dev, 30% test; the Claude and Gemini notes are never trained on), DMSC by review (half dev, half test), and LCCC's test file gives the test replies for the comment checks. Like the test split of Blocks A and B and Q4's fold 1, these are read once, in the final run. ASCEND is a dev check only: all of its usable utterances were looked at during development.
+- **Freeze, then one final run.** One variant is chosen on the dev battery by the rule written in [detector_iterations.md](detector_iterations.md) and saved in `models/lab/<variant>/`; its files are hashed in the manifest with the code and data. Chosen on 29 November: `ensemble_balanced_reviews`, the standardized log-odds mean of `bert_aigc_all_balanced` and `bert_aigc_all_balanced_rednote_reviews` (both fine-tuned from the AIGC short detector). In run 2's final run, `scripts/detector_lab.py --final --variant <frozen>` runs the battery on the test halves with the dev threshold (`results/tables/test_lab.json`) and writes the frozen detector's dev and test scores to `results/scores/lab_<variant>.jsonl`, so that `scripts/evaluate.py` reports it beside every other detector (Q1–Q3).
+- **A second attack.** A bot operator's commonest trick is to have the LLM rewrite a comment so that it reads as if a person typed it. `scripts/humanize_attack.py` has DeepSeek-V4.1-Flash rewrite every plain Q4 comment (prompt `h1`, fixed before any rewrite was scored: more colloquial and casual, slang and modal particles allowed, same meaning and length, Chinese only; the check of Q4's `syn` edit). 1,096 of the 1,150 plain comments passed. The lab compares each rewrite with its plain comment on fold 0; `scripts/attack.py score --set humanize` and `humaneval` do the same for every Q4 detector, over both folds, as Q4 does (nothing in those detectors is tuned on Q4).
+- **What it can claim.** The lab chooses among variants on dev checks, so its dev numbers are optimistic; only the test numbers of the one frozen variant are reported as results. The human test posts of Blocks A and B were scored in run 1 (section 20); the RedNote, DMSC and LCCC test texts have never been scored.

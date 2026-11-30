@@ -1,0 +1,656 @@
+{
+  "note": "Q4 pilot, 20 contexts (docs/research_plan.md, section 19); written by scripts/attack.py pilot-summary from data/raw/generation/attack/logs/",
+  "runs": {
+    "20261128-230036 qwen3.5-4b": {
+      "what": "r1: no number of English words",
+      "cs/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 51,
+        "accepted": 7,
+        "failed_groups": 13,
+        "first_try_accept_rate": 0.15,
+        "rejections": {
+          "collapse": 44
+        }
+      },
+      "plain/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "swap/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 50,
+        "accepted": 9,
+        "failed_groups": 11,
+        "first_try_accept_rate": 0.25,
+        "rejections": {
+          "collapse": 36,
+          "length": 3,
+          "mostly_english": 2
+        }
+      },
+      "syn/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 25,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.8,
+        "rejections": {
+          "unchanged": 5
+        }
+      }
+    },
+    "20261128-230228 qwen3.5-4b": {
+      "what": "r2: two or three English words",
+      "cs/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 48,
+        "accepted": 10,
+        "failed_groups": 10,
+        "first_try_accept_rate": 0.15,
+        "rejections": {
+          "collapse": 38
+        }
+      },
+      "plain/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "swap/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 38,
+        "accepted": 13,
+        "failed_groups": 7,
+        "first_try_accept_rate": 0.5,
+        "rejections": {
+          "collapse": 22,
+          "length": 2,
+          "mostly_english": 1
+        }
+      },
+      "syn/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 24,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.85,
+        "rejections": {
+          "unchanged": 4
+        }
+      }
+    },
+    "20261128-230309 internlm3-8b": {
+      "what": "r2: two or three English words",
+      "cs/internlm3-8b": {
+        "groups": 20,
+        "requests": 53,
+        "accepted": 8,
+        "failed_groups": 12,
+        "first_try_accept_rate": 0.1,
+        "rejections": {
+          "collapse": 43,
+          "length": 2
+        }
+      },
+      "plain/internlm3-8b": {
+        "groups": 20,
+        "requests": 25,
+        "accepted": 19,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.85,
+        "rejections": {
+          "length": 6
+        }
+      },
+      "swap/internlm3-8b": {
+        "groups": 19,
+        "requests": 45,
+        "accepted": 11,
+        "failed_groups": 8,
+        "first_try_accept_rate": 0.2105,
+        "rejections": {
+          "collapse": 14,
+          "length": 10,
+          "mostly_english": 10
+        }
+      },
+      "syn/internlm3-8b": {
+        "groups": 19,
+        "requests": 20,
+        "accepted": 19,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.9474,
+        "rejections": {
+          "unchanged": 1
+        }
+      }
+    },
+    "20261128-230407 gemma-4-e4b": {
+      "what": "r2: two or three English words",
+      "cs/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 28,
+        "accepted": 18,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.7,
+        "rejections": {
+          "length": 9,
+          "collapse": 1
+        }
+      },
+      "plain/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "swap/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 38,
+        "accepted": 15,
+        "failed_groups": 5,
+        "first_try_accept_rate": 0.45,
+        "rejections": {
+          "length": 9,
+          "mostly_english": 9,
+          "collapse": 5
+        }
+      },
+      "syn/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      }
+    },
+    "20261128-230614 qwen3.5-4b": {
+      "what": "r3: post first, task after",
+      "cs/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 37,
+        "accepted": 16,
+        "failed_groups": 4,
+        "first_try_accept_rate": 0.5,
+        "rejections": {
+          "collapse": 20,
+          "length": 1
+        }
+      },
+      "plain/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      },
+      "swap/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 34,
+        "accepted": 15,
+        "failed_groups": 5,
+        "first_try_accept_rate": 0.6,
+        "rejections": {
+          "mostly_english": 9,
+          "collapse": 8,
+          "length": 2
+        }
+      },
+      "syn/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      }
+    },
+    "20261128-230656 internlm3-8b": {
+      "what": "r3: post first, task after",
+      "cs/internlm3-8b": {
+        "groups": 20,
+        "requests": 49,
+        "accepted": 8,
+        "failed_groups": 12,
+        "first_try_accept_rate": 0.2,
+        "rejections": {
+          "collapse": 40,
+          "length": 1
+        }
+      },
+      "plain/internlm3-8b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      },
+      "swap/internlm3-8b": {
+        "groups": 20,
+        "requests": 55,
+        "accepted": 4,
+        "failed_groups": 16,
+        "first_try_accept_rate": 0.1,
+        "rejections": {
+          "collapse": 41,
+          "mostly_english": 5,
+          "length": 5
+        }
+      },
+      "syn/internlm3-8b": {
+        "groups": 20,
+        "requests": 26,
+        "accepted": 19,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.75,
+        "rejections": {
+          "unchanged": 7
+        }
+      }
+    },
+    "20261128-230754 gemma-4-e4b": {
+      "what": "r3: post first, task after",
+      "cs/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 26,
+        "accepted": 18,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.8,
+        "rejections": {
+          "length": 8
+        }
+      },
+      "plain/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "swap/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 26,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.8,
+        "rejections": {
+          "length": 6
+        }
+      },
+      "syn/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      }
+    },
+    "20261128-230934 qwen3.5-4b": {
+      "what": "r3, repeated label removed",
+      "cs/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 37,
+        "accepted": 16,
+        "failed_groups": 4,
+        "first_try_accept_rate": 0.5,
+        "rejections": {
+          "collapse": 20,
+          "length": 1
+        }
+      },
+      "plain/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      },
+      "swap/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 34,
+        "accepted": 15,
+        "failed_groups": 5,
+        "first_try_accept_rate": 0.6,
+        "rejections": {
+          "mostly_english": 9,
+          "collapse": 8,
+          "length": 2
+        }
+      },
+      "syn/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 25,
+        "accepted": 19,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.85,
+        "rejections": {
+          "unchanged": 5,
+          "length": 1
+        }
+      }
+    },
+    "20261128-230946 internlm3-8b": {
+      "what": "r3, repeated label removed",
+      "cs/internlm3-8b": {
+        "groups": 20,
+        "requests": 49,
+        "accepted": 8,
+        "failed_groups": 12,
+        "first_try_accept_rate": 0.2,
+        "rejections": {
+          "collapse": 40,
+          "length": 1
+        }
+      },
+      "plain/internlm3-8b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      },
+      "swap/internlm3-8b": {
+        "groups": 20,
+        "requests": 55,
+        "accepted": 4,
+        "failed_groups": 16,
+        "first_try_accept_rate": 0.1,
+        "rejections": {
+          "collapse": 41,
+          "mostly_english": 5,
+          "length": 5
+        }
+      },
+      "syn/internlm3-8b": {
+        "groups": 20,
+        "requests": 29,
+        "accepted": 18,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.65,
+        "rejections": {
+          "unchanged": 11
+        }
+      }
+    },
+    "20261128-230957 gemma-4-e4b": {
+      "what": "r3, repeated label removed",
+      "cs/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 26,
+        "accepted": 18,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.8,
+        "rejections": {
+          "length": 8
+        }
+      },
+      "plain/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "swap/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 26,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.8,
+        "rejections": {
+          "length": 6
+        }
+      },
+      "syn/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      }
+    },
+    "20261128-231335 deepseek-flash": {
+      "what": "r3, repeated label removed (DeepSeek)",
+      "cs/deepseek-flash": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "plain/deepseek-flash": {
+        "groups": 20,
+        "requests": 23,
+        "accepted": 19,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.9,
+        "rejections": {
+          "length": 4
+        }
+      },
+      "swap/deepseek-flash": {
+        "groups": 19,
+        "requests": 26,
+        "accepted": 17,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.7895,
+        "rejections": {
+          "length": 8,
+          "collapse": 1
+        }
+      },
+      "syn/deepseek-flash": {
+        "groups": 19,
+        "requests": 19,
+        "accepted": 19,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      }
+    },
+    "20261128-231446 deepseek-flash": {
+      "what": "r3 frozen: edits measured in tokens",
+      "cs/deepseek-flash": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "plain/deepseek-flash": {
+        "groups": 20,
+        "requests": 23,
+        "accepted": 19,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.9,
+        "rejections": {
+          "length": 4
+        }
+      },
+      "swap/deepseek-flash": {
+        "groups": 19,
+        "requests": 20,
+        "accepted": 19,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.9474,
+        "rejections": {
+          "collapse": 1
+        }
+      },
+      "syn/deepseek-flash": {
+        "groups": 19,
+        "requests": 19,
+        "accepted": 19,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      }
+    },
+    "20261128-231452 qwen3.5-4b": {
+      "what": "r3 frozen: edits measured in tokens",
+      "cs/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 37,
+        "accepted": 16,
+        "failed_groups": 4,
+        "first_try_accept_rate": 0.5,
+        "rejections": {
+          "collapse": 20,
+          "length": 1
+        }
+      },
+      "plain/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      },
+      "swap/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 33,
+        "accepted": 15,
+        "failed_groups": 5,
+        "first_try_accept_rate": 0.6,
+        "rejections": {
+          "mostly_english": 9,
+          "collapse": 8,
+          "length": 1
+        }
+      },
+      "syn/qwen3.5-4b": {
+        "groups": 20,
+        "requests": 25,
+        "accepted": 19,
+        "failed_groups": 1,
+        "first_try_accept_rate": 0.85,
+        "rejections": {
+          "unchanged": 5,
+          "length": 1
+        }
+      }
+    },
+    "20261128-231502 internlm3-8b": {
+      "what": "r3 frozen: edits measured in tokens",
+      "cs/internlm3-8b": {
+        "groups": 20,
+        "requests": 49,
+        "accepted": 8,
+        "failed_groups": 12,
+        "first_try_accept_rate": 0.2,
+        "rejections": {
+          "collapse": 40,
+          "length": 1
+        }
+      },
+      "plain/internlm3-8b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      },
+      "swap/internlm3-8b": {
+        "groups": 20,
+        "requests": 52,
+        "accepted": 8,
+        "failed_groups": 12,
+        "first_try_accept_rate": 0.1,
+        "rejections": {
+          "collapse": 40,
+          "mostly_english": 4
+        }
+      },
+      "syn/internlm3-8b": {
+        "groups": 20,
+        "requests": 29,
+        "accepted": 18,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.65,
+        "rejections": {
+          "unchanged": 11
+        }
+      }
+    },
+    "20261128-231513 gemma-4-e4b": {
+      "what": "r3 frozen: edits measured in tokens",
+      "cs/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 26,
+        "accepted": 18,
+        "failed_groups": 2,
+        "first_try_accept_rate": 0.8,
+        "rejections": {
+          "length": 8
+        }
+      },
+      "plain/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 20,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 1.0,
+        "rejections": {}
+      },
+      "swap/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      },
+      "syn/gemma-4-e4b": {
+        "groups": 20,
+        "requests": 21,
+        "accepted": 20,
+        "failed_groups": 0,
+        "first_try_accept_rate": 0.95,
+        "rejections": {
+          "length": 1
+        }
+      }
+    }
+  }
+}

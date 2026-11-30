@@ -1,0 +1,12 @@
+{
+  "deepseek-flash/cs": {
+    "texts": 282,
+    "mean_length_ratio": 0.9863,
+    "share_matched": 0.6809
+  },
+  "deepseek-flash/mono": {
+    "texts": 291,
+    "mean_length_ratio": 0.8531,
+    "share_matched": 0.677
+  }
+}
