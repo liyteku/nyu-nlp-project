@@ -7,3 +7,8 @@ pytest>=7.0        # tests
 #   scikit-learn                 TF-IDF features, logistic regression
 #   torch, transformers          zero-shot scoring and open classifiers (on Colab)
 #   requests                     commercial detector APIs
+
+# Levi: sparse features and explicit maxent objective with generic L-BFGS
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
