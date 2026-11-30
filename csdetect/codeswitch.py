@@ -48,7 +48,7 @@ def char_script(ch: str) -> str:
     if (
         ("a" <= ch <= "z")
         or ("A" <= ch <= "Z")
-        or 0x00C0 <= code <= 0x024F     # accented Latin letters
+        or (0x00C0 <= code <= 0x024F and ch.isalpha())  # exclude × and ÷
         or 0xFF21 <= code <= 0xFF3A     # full-width A-Z
         or 0xFF41 <= code <= 0xFF5A     # full-width a-z
     ):

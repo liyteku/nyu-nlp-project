@@ -54,3 +54,9 @@ def test_switch_rate():
 def test_has_switch():
     assert not has_switch(["zh", "zh", "other"])
     assert has_switch(["ko", "mixed"])
+
+
+def test_math_symbols_inside_latin_unicode_range_are_not_letters():
+    assert script_tag("×÷") == "other"
+    assert script_tag("café") == "en"
+    assert script_tag("中文÷") == "zh"

@@ -33,13 +33,13 @@ Test split of the final run (29 November 2026; `results/tables/test_summary.md`,
 
 | Path | What it holds |
 |---|---|
-| `csdetect/` | The library: record format and checks (`io.py`, `schema.py`), language tags and switch points (`codeswitch.py`), loaders, normalization, filters, the code-switching level rule and tokenizer (`data/`), generation client, prompts and output checks (`generation/`), our trigram LM (`lm/`), our maxent detector (`detector/`), the off-the-shelf detectors (`offtheshelf/`), metrics and paired tests (`evaluation/`) |
-| `scripts/` | Every step of the pipeline, listed below in the order they ran |
+| `csdetect/` | The library: record format and checks (`io.py`, `schema.py`), language tags and switch points (`codeswitch.py`), loaders, normalization, filters, the code-switching level rule and tokenizer (`data/`), generation client, prompts and output checks (`generation/`), our trigram LM (`lm/`), our maxent detector (`detector/`), the off-the-shelf detectors (`offtheshelf/`), metrics and paired tests (`evaluation/`), and Levi Zhu's independent maxent implementation, kept as a cross-check (`levi/`; needs scikit-learn, see `requirements-tested.txt`) |
+| `scripts/` | Every step of the pipeline, listed below in the order they ran; also Levi's raw-data audit (`audit_raw_data.py`) and the runner of his maxent (`run_levi_experiments.py`) |
 | `configs/` | Generators and sampling (`generation.json`), Q4's generators (`attack.json`), the steps and frozen files of the final run (`final_run.json`) |
 | `results/` | Detector scores by record id (`scores/`), every result table (`tables/`), the detector lab's variants (`tables/lab/`), and the final runs' manifests |
 | `paper/` | The paper: `main.tex`; `numbers.tex`, `tables/` and `figures/` are written by `scripts/paper_numbers.py` from `results/` |
 | `demo/` | A local web page for trying the frozen detector on any text ([demo/app.py](demo/app.py)) |
-| `docs/` | The research plan with every design decision ([research_plan.md](docs/research_plan.md)), data sources and licenses ([data_sources.md](docs/data_sources.md)), the record format ([data_format.md](docs/data_format.md)), annotation guidelines ([annotation_guidelines.md](docs/annotation_guidelines.md)), the detectors ([detectors.md](docs/detectors.md)) and the detector lab's log ([detector_iterations.md](docs/detector_iterations.md)) |
+| `docs/` | The research plan with every design decision ([research_plan.md](docs/research_plan.md)), data sources and licenses ([data_sources.md](docs/data_sources.md)), the record format ([data_format.md](docs/data_format.md)), annotation guidelines ([annotation_guidelines.md](docs/annotation_guidelines.md)), the detectors ([detectors.md](docs/detectors.md)), the detector lab's log ([detector_iterations.md](docs/detector_iterations.md)), and Levi's implementation notes and raw-data audit ([levi_implementation.md](docs/levi_implementation.md), [raw_data_audit_2026-11-29.md](docs/raw_data_audit_2026-11-29.md)) |
 | `tests/` | pytest tests (`python -m pytest`) |
 | `data/` | Not in git, except toy records in `samples/` ([data/README.md](data/README.md)) |
 | `HANDOVER.md` | The build plan of 26 November, which code comments cite by step |

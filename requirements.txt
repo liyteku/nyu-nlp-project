@@ -8,6 +8,8 @@ opencc-python-reimplemented>=0.1.7  # Traditional-script filter
 truststore>=0.10                    # certificate checks with the system trust store (scripts/download_models.py)
 openpyxl>=3.1                       # Excel workbooks for the annotation tasks (csdetect/io.py)
 pytest>=7.0                         # tests
+# Optional: Levi Zhu's independent maxent (csdetect/levi/) also needs scikit-learn and joblib,
+# pinned in requirements-tested.txt.
 
 # Off-the-shelf detectors, on a CUDA GPU. Install torch from the PyTorch index for your CUDA version, e.g.
 #   pip install torch --index-url https://download.pytorch.org/whl/cu130
