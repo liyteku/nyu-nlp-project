@@ -4,7 +4,9 @@ Final project for NYU CSCI-UA 0469 Natural Language Processing (Fall 2026), Grou
 
 People who speak two languages often mix them in one message. This is called code-switching: 我今天 meeting 太多了, or 오늘 deadline이라서 너무 바빠. Social-media platforms need AI-text detectors to tell posts written by people from posts written by machines, but to our knowledge nobody has tested these detectors on code-switched posts. We test them on casual Chinese–English and Korean–English posts, measure whether code-switching itself changes their scores, and build our own detector for such text.
 
-**Status (18 November 2026).** This plan replaces the one in our proposal, following the feedback we received. The code is a framework: the shared helpers are written and tested, everything else is a documented stub. The full plan is in [docs/research_plan.md](docs/research_plan.md).
+**Status (29 November 2026).** The revised plan replaces our proposal. Shared helpers and Levi’s feature extraction, maxent classifier, and train/dev experiment runner are implemented. Other components still contain stubs; no real-data experiment results have been produced. See [Levi’s implementation and handoff](docs/levi_implementation.md). The full plan is in [docs/research_plan.md](docs/research_plan.md).
+
+**Raw-data audit (29 November).** The shared archive has been audited locally; see [counts, caveats and screening handoff](docs/raw_data_audit_2026-11-29.md). Candidate counts are not validated code-switching counts. No dataset split or real classifier result has been produced.
 
 ## The task and its answer key
 
@@ -45,7 +47,7 @@ Raw and processed data are not in this repository (see [data/README.md](data/REA
 | `csdetect/data/` | Tokenizer and candidate filter (written); loaders, cleaning, block building (stubs) | Lewis |
 | `csdetect/generation/` | Prompt templates (draft); generation and output cleaning (stubs) | James |
 | `csdetect/lm/` | Our trigram language model (stub); surprisal at switch points (written) | Lewis |
-| `csdetect/detector/` | Our detector: features and maxent classifier (stubs) | Levi |
+| `csdetect/detector/` | Features, maxent classifier, four ablations and three probes (implemented) | Levi |
 | `csdetect/offtheshelf/` | The existing detectors we evaluate (stubs) | Gunn |
 | `csdetect/evaluation/` | Splits, metrics, statistics, agreement (stubs); simple baselines (written) | Gunn |
 | `scripts/check_samples.py` | Validate a data file and show where each text switches | shared |
