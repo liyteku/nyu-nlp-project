@@ -1,0 +1,461 @@
+{
+ "texts": {
+  "weibo": {
+   "train/human": 14723,
+   "train/ai": 8088,
+   "dev/human": 1500,
+   "dev/ai": 2658,
+   "test/human": 1500,
+   "test/ai": 2562
+  },
+  "reddit": {
+   "train/human": 900,
+   "train/ai": 3249,
+   "dev/human": 300,
+   "dev/ai": 1100,
+   "test/human": 300,
+   "test/ai": 1050
+  },
+  "xhs": {
+   "train/human": 9593,
+   "train/ai": 12209,
+   "dev/human": 3207,
+   "dev/ai": 3175,
+   "test/human": 3201,
+   "test/ai": 2620
+  },
+  "lccc": {
+   "train/human": 3600,
+   "train/ai": 5898,
+   "dev/human": 1200,
+   "dev/ai": 869,
+   "test/human": 1200,
+   "test/ai": 1382
+  },
+  "douban": {
+   "train/human": 0,
+   "train/ai": 0,
+   "dev/human": 0,
+   "dev/ai": 0,
+   "test/human": 3000,
+   "test/ai": 4152
+  },
+  "forum": {
+   "train/human": 0,
+   "train/ai": 0,
+   "dev/human": 0,
+   "dev/ai": 0,
+   "test/human": 3915,
+   "test/ai": 2462
+  },
+  "attack": {
+   "train/human": 0,
+   "train/ai": 0,
+   "dev/human": 0,
+   "dev/ai": 0,
+   "test/human": 0,
+   "test/ai": 6218
+  },
+  "cred": {
+   "train/human": 0,
+   "train/ai": 0,
+   "dev/human": 0,
+   "dev/ai": 0,
+   "test/human": 2000,
+   "test/ai": 4500
+  }
+ },
+ "median_chars": {
+  "weibo": 61.0,
+  "reddit": 45.0,
+  "xhs": 70.0,
+  "lccc": 19.0,
+  "douban": 64.0,
+  "forum": 18.0,
+  "attack": 43.0,
+  "cred": 438.0
+ },
+ "pools": {
+  "attack/test/ai_attack_main/ai": 4028,
+  "attack/test/attack_humanize/ai": 1096,
+  "attack/test/attack_humanize_gemma4/ai": 1094,
+  "cred/test/cred/ai": 4500,
+  "cred/test/cred/human": 2000,
+  "douban/test/openrouter/ai": 1174,
+  "douban/test/reviews/ai": 2978,
+  "douban/test/reviews/human": 3000,
+  "forum/test/block_b/ai": 2462,
+  "forum/test/block_b/human": 3915,
+  "lccc/dev/lccc_checks/human": 764,
+  "lccc/dev/lccc_pool/ai": 318,
+  "lccc/dev/lccc_pool/human": 436,
+  "lccc/dev/openrouter/ai": 551,
+  "lccc/test/lccc_pool/ai": 834,
+  "lccc/test/lccc_pool/human": 1200,
+  "lccc/test/openrouter/ai": 548,
+  "lccc/train/lccc_checks/human": 2236,
+  "lccc/train/lccc_pool/ai": 947,
+  "lccc/train/lccc_pool/human": 1364,
+  "lccc/train/openrouter/ai": 4951,
+  "reddit/dev/block_a/ai": 554,
+  "reddit/dev/block_a/human": 300,
+  "reddit/dev/openrouter/ai": 546,
+  "reddit/test/block_a/ai": 510,
+  "reddit/test/block_a/human": 300,
+  "reddit/test/openrouter/ai": 540,
+  "reddit/train/block_a/ai": 1595,
+  "reddit/train/block_a/human": 900,
+  "reddit/train/openrouter/ai": 1654,
+  "weibo/dev/block_a/ai": 575,
+  "weibo/dev/block_a/human": 308,
+  "weibo/dev/extra/ai": 1165,
+  "weibo/dev/extra/human": 1192,
+  "weibo/dev/openrouter/ai": 918,
+  "weibo/test/block_a/ai": 359,
+  "weibo/test/block_a/human": 201,
+  "weibo/test/extra/ai": 1269,
+  "weibo/test/extra/human": 1299,
+  "weibo/test/openrouter/ai": 934,
+  "weibo/train/block_a/ai": 1847,
+  "weibo/train/block_a/human": 991,
+  "weibo/train/extra/ai": 3432,
+  "weibo/train/extra/human": 3509,
+  "weibo/train/human_cs/human": 10223,
+  "weibo/train/openrouter/ai": 2809,
+  "xhs/dev/openrouter/ai": 935,
+  "xhs/dev/rednote/ai": 2240,
+  "xhs/dev/rednote/human": 3207,
+  "xhs/test/openrouter/ai": 921,
+  "xhs/test/rednote/ai": 1699,
+  "xhs/test/rednote/human": 3201,
+  "xhs/train/openrouter/ai": 5461,
+  "xhs/train/rednote/ai": 6748,
+  "xhs/train/rednote/human": 9593
+ },
+ "families": {
+  "DeepSeek": {
+   "train": 12813,
+   "dev": 2858,
+   "test": 3300
+  },
+  "Qwen": {
+   "train": 3314,
+   "dev": 989,
+   "test": 919
+  },
+  "GPT": {
+   "train": 2823,
+   "dev": 874,
+   "test": 818
+  },
+  "Gemini": {
+   "train": 2651,
+   "dev": 814,
+   "test": 246
+  },
+  "GLM": {
+   "train": 1818,
+   "dev": 540,
+   "test": 494
+  },
+  "MiniMax": {
+   "train": 1130,
+   "dev": 310,
+   "test": 259
+  },
+  "Hunyuan": {
+   "train": 1116,
+   "dev": 310,
+   "test": 257
+  },
+  "Kimi": {
+   "train": 1088,
+   "dev": 305,
+   "test": 245
+  },
+  "Mistral": {
+   "train": 988,
+   "dev": 277,
+   "test": 233
+  },
+  "Llama": {
+   "train": 958,
+   "dev": 254,
+   "test": 204
+  },
+  "InternLM": {
+   "train": 616,
+   "dev": 213,
+   "test": 153
+  },
+  "Seed": {
+   "train": 0,
+   "dev": 0,
+   "test": 251
+  },
+  "Claude": {
+   "train": 0,
+   "dev": 0,
+   "test": 235
+  },
+  "Gemma": {
+   "train": 129,
+   "dev": 58,
+   "test": 0
+  }
+ },
+ "generation_summary": {
+  "planned": 16802,
+  "accepted": 15978,
+  "spend_usd": 1.5933,
+  "by_model": {
+   "claude-haiku-5.5": {
+    "planned": 360,
+    "accepted": 325,
+    "rate": 0.903
+   },
+   "deepseek-v4.1-flash": {
+    "planned": 1608,
+    "accepted": 1532,
+    "rate": 0.953
+   },
+   "gemini-3.5-flash-lite": {
+    "planned": 1607,
+    "accepted": 1508,
+    "rate": 0.938
+   },
+   "glm-5.3-flash": {
+    "planned": 1607,
+    "accepted": 1589,
+    "rate": 0.989
+   },
+   "gpt-6-luna": {
+    "planned": 1608,
+    "accepted": 1585,
+    "rate": 0.986
+   },
+   "hy4-flash": {
+    "planned": 1610,
+    "accepted": 1588,
+    "rate": 0.986
+   },
+   "kimi-k2.5": {
+    "planned": 1610,
+    "accepted": 1552,
+    "rate": 0.964
+   },
+   "llama-4-scout": {
+    "planned": 1609,
+    "accepted": 1318,
+    "rate": 0.819
+   },
+   "minimax-m3.1-flash": {
+    "planned": 1608,
+    "accepted": 1599,
+    "rate": 0.994
+   },
+   "mistral-small-2603": {
+    "planned": 1607,
+    "accepted": 1458,
+    "rate": 0.907
+   },
+   "qwen3.8-flash": {
+    "planned": 1607,
+    "accepted": 1574,
+    "rate": 0.979
+   },
+   "seed-2.0-mini": {
+    "planned": 361,
+    "accepted": 350,
+    "rate": 0.97
+   }
+  }
+ },
+ "generation_summary_supplement": {
+  "planned": 6715,
+  "accepted": 5964,
+  "spend_usd": 0.205,
+  "by_model": {
+   "deepseek-v4.1-flash": {
+    "planned": 4915,
+    "accepted": 4287,
+    "rate": 0.872
+   },
+   "gemini-3.5-flash-lite": {
+    "planned": 200,
+    "accepted": 170,
+    "rate": 0.85
+   },
+   "glm-5.3-flash": {
+    "planned": 200,
+    "accepted": 200,
+    "rate": 1.0
+   },
+   "gpt-6-luna": {
+    "planned": 200,
+    "accepted": 200,
+    "rate": 1.0
+   },
+   "hy4-flash": {
+    "planned": 200,
+    "accepted": 195,
+    "rate": 0.975
+   },
+   "kimi-k2.5": {
+    "planned": 200,
+    "accepted": 184,
+    "rate": 0.92
+   },
+   "llama-4-scout": {
+    "planned": 200,
+    "accepted": 188,
+    "rate": 0.94
+   },
+   "minimax-m3.1-flash": {
+    "planned": 200,
+    "accepted": 200,
+    "rate": 1.0
+   },
+   "mistral-small-2603": {
+    "planned": 200,
+    "accepted": 140,
+    "rate": 0.7
+   },
+   "qwen3.8-flash": {
+    "planned": 200,
+    "accepted": 200,
+    "rate": 1.0
+   }
+  }
+ },
+ "openrouter": {
+  "requests": 48265,
+  "cost_usd": 3.01
+ },
+ "mixes": {
+  "balanced": {
+   "n": 23226,
+   "ai": 11613,
+   "human": 11613,
+   "cells": {
+    "lccc/mono": 2713,
+    "reddit/cs": 450,
+    "reddit/mono": 450,
+    "weibo/cs": 2000,
+    "weibo/mono": 2000,
+    "xhs/cs": 543,
+    "xhs/mono": 3457
+   },
+   "ai_cells": {
+    "lccc/mono": 2713,
+    "reddit/cs": 450,
+    "reddit/mono": 450,
+    "weibo/cs": 2000,
+    "weibo/mono": 2000,
+    "xhs/cs": 543,
+    "xhs/mono": 3457
+   },
+   "ai_by_family": {
+    "Qwen": 1546,
+    "DeepSeek": 1545,
+    "GPT": 1163,
+    "Gemini": 1162,
+    "GLM": 1139,
+    "Hunyuan": 923,
+    "MiniMax": 922,
+    "Kimi": 916,
+    "Mistral": 896,
+    "Llama": 858,
+    "InternLM": 427,
+    "Gemma": 116
+   },
+   "ai_by_source": {
+    "openrouter": 7953,
+    "rednote": 1847,
+    "block_a": 1230,
+    "extra": 483,
+    "lccc_pool": 100
+   },
+   "deepseek_share_ai": 0.133
+  },
+  "deepseek_only": {
+   "n": 23226,
+   "ai": 11613,
+   "human": 11613,
+   "cells": {
+    "lccc/mono": 2713,
+    "reddit/cs": 450,
+    "reddit/mono": 450,
+    "weibo/cs": 2000,
+    "weibo/mono": 2000,
+    "xhs/cs": 543,
+    "xhs/mono": 3457
+   },
+   "ai_cells": {
+    "lccc/mono": 2713,
+    "reddit/cs": 450,
+    "reddit/mono": 450,
+    "weibo/cs": 2000,
+    "weibo/mono": 2000,
+    "xhs/cs": 543,
+    "xhs/mono": 3457
+   },
+   "ai_by_family": {
+    "DeepSeek": 11613
+   },
+   "ai_by_source": {
+    "openrouter": 4870,
+    "extra": 2936,
+    "block_a": 1553,
+    "rednote": 1309,
+    "lccc_pool": 945
+   },
+   "deepseek_share_ai": 1.0
+  },
+  "balanced_large": {
+   "n": 33952,
+   "ai": 16976,
+   "human": 16976,
+   "cells": {
+    "lccc/mono": 3600,
+    "reddit/cs": 450,
+    "reddit/mono": 450,
+    "weibo/cs": 2226,
+    "weibo/mono": 2250,
+    "xhs/cs": 733,
+    "xhs/mono": 7267
+   },
+   "ai_cells": {
+    "lccc/mono": 3600,
+    "reddit/cs": 450,
+    "reddit/mono": 450,
+    "weibo/cs": 2226,
+    "weibo/mono": 2250,
+    "xhs/cs": 733,
+    "xhs/mono": 7267
+   },
+   "ai_by_family": {
+    "DeepSeek": 2969,
+    "Qwen": 2614,
+    "GPT": 2151,
+    "Gemini": 2089,
+    "GLM": 1723,
+    "MiniMax": 1030,
+    "Hunyuan": 1021,
+    "Kimi": 997,
+    "Llama": 943,
+    "Mistral": 896,
+    "InternLM": 427,
+    "Gemma": 116
+   },
+   "ai_by_source": {
+    "openrouter": 9982,
+    "rednote": 4725,
+    "block_a": 1349,
+    "extra": 782,
+    "lccc_pool": 138
+   },
+   "deepseek_share_ai": 0.175
+  }
+ }
+}

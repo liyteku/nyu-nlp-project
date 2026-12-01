@@ -1,0 +1,47 @@
+{
+ "chosen": "balanced_large_aug",
+ "eligible": [
+  "balanced",
+  "balanced_ls",
+  "balanced_aug",
+  "balanced_large",
+  "balanced_large_aug",
+  "deepseek_only",
+  "ens_ft"
+ ],
+ "date": "2026-11-30 20:13",
+ "mean_family_recall": {
+  "balanced": 0.903,
+  "balanced_ls": 0.8965,
+  "deepseek_only": 0.8482,
+  "balanced_aug": 0.896,
+  "balanced_large": 0.9051,
+  "balanced_large_aug": 0.9071,
+  "ens_ft": 0.9114
+ },
+ "mean_family_auroc": {
+  "balanced": 0.9767,
+  "balanced_ls": 0.9736,
+  "deepseek_only": 0.9667,
+  "balanced_aug": 0.9771,
+  "balanced_large": 0.9717,
+  "balanced_large_aug": 0.9796,
+  "ens_ft": 0.9811
+ },
+ "thresholds": {
+  "balanced": 4.4921880000000005,
+  "balanced_ls": 2.7080080000000004,
+  "deepseek_only": 2.8222660000000004,
+  "balanced_aug": 3.9580080000000004,
+  "balanced_large": 5.3984380000000005,
+  "balanced_large_aug": 4.755859000000001,
+  "ens_ft": 0.22441031553207857
+ },
+ "rule": "docs/v2_plan.md, iteration 2: at the dev threshold (5% of dev human texts, platforms weighted equally) every platform's FPR <= 8% and |FPR cs - FPR mono| <= 3 points; then the highest mean family recall at that threshold; within 1 point, the higher mean family AUROC; within 0.005, the simpler variant",
+ "rule_choice": "balanced",
+ "override": {
+  "date": "2026-11-30 20:23",
+  "by": "the team, before any test score",
+  "reason": "The iteration-2 rule keeps 'balanced' (within 1 point of the best mean family recall and 0.005 of the best mean family AUROC). 'balanced_large_aug' is as good or better on every dev measure (mean family recall 0.907 vs 0.903, AUROC 0.980 vs 0.977, balanced accuracy 0.929 vs 0.921) and far more robust without punctuation (recall 0.891 vs 0.778 at the same threshold), a dimension the rule did not weigh. Every variant is still scored on the test split and reported."
+ }
+}

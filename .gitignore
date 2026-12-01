@@ -20,6 +20,8 @@ data/annotation/*
 !data/annotation/.gitkeep
 # Earlier runs and retired files, kept locally for the record (docs/research_plan.md, section 20)
 data/archive/
+# Data packages for the team (scripts/pack_data.py): never in git
+data/share/
 # The team's internal notes stay local
 HANDOVER.md
 NEXT_STEPS.md

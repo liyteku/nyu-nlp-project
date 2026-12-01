@@ -40,15 +40,23 @@ def synthetic(monkeypatch):
 
 
 def test_cells_balance_labels_and_share_humans(synthetic):
-    mixes = {v: L.training_mix(v) for v in L.VARIANTS}
+    monkeypatch_large = 1500
+    L.LARGE_CAP = monkeypatch_large  # restored below; the synthetic cells hold up to 900 human texts per condition
+    try:
+        mixes = {v: L.training_mix(v) for v in L.VARIANTS}
+    finally:
+        L.LARGE_CAP = 8000
     humans = {v: sorted(r["id"] for r in m if r["provenance"] == "human") for v, m in mixes.items()}
-    assert humans["balanced"] == humans["deepseek_only"] == humans["balanced_ls"]
+    assert humans["balanced"] == humans["deepseek_only"] == humans["balanced_ls"] == humans["balanced_aug"]
+    assert humans["balanced_large"] == humans["balanced_large_aug"]
+    assert len(mixes["balanced_large"]) > len(mixes["balanced"])  # without the deepseek-only limit, more texts
     for v, mix in mixes.items():
         by = Counter((L.platform(r), r["condition"], r["provenance"]) for r in mix)
         for (p, c, prov), n in by.items():
             assert by[(p, c, "ai")] == by[(p, c, "human")]
         per_platform = Counter((L.platform(r), r["provenance"]) for r in mix)
-        assert all(n <= 1000 for n in per_platform.values())
+        cap = monkeypatch_large if L.VARIANTS[v].get("large") else 1000
+        assert all(n <= cap for n in per_platform.values())
         assert not any(L.family(r) == "Claude" for r in mix)  # held out
     assert {L.family(r) for r in mixes["deepseek_only"] if r["provenance"] == "ai"} == {"DeepSeek"}
     cells = Counter((L.platform(r), r["condition"]) for r in mixes["balanced"] if r["provenance"] == "ai")
@@ -154,3 +162,36 @@ def test_final_run_and_report_on_synthetic_data(small_world, monkeypatch, tmp_pa
     assert R.main() == 0
     summary = (L.RESULTS / "summary.md").read_text(encoding="utf-8")
     assert "Q2" in summary and "maxent: n-grams + trigram LM + code-switching" in summary and "Shortcut probes" not in summary
+
+
+def test_labels_hold_no_text_and_no_training_split(small_world):
+    import json
+
+    n = L.export_labels()
+    rows = [json.loads(line) for line in (L.RESULTS / "labels.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert n == len(rows) > 0
+    assert {r["split"] for r in rows} == {"dev", "test"}
+    assert not any("text" in r or "tokens" in r for r in rows)
+    assert {r["provenance"] for r in rows} == {"human", "ai"}
+    assert all(isinstance(r["chars"], int) and r["chars"] > 0 for r in rows)
+
+
+def test_ensemble_standardizes_members_on_dev(small_world, monkeypatch):
+    L.train_maxent()
+    monkeypatch.setattr(L, "ENSEMBLES", {"ens_test": ("maxent", "maxent_G3")})
+    report = L.dev_report("ens_test")
+    assert report["auroc"] > 0.9 and report["mean_family_recall"] is not None
+    assert {"balanced_accuracy", "f1_balanced", "worst_family_recall", "recall_1pct"} <= set(report)
+
+
+def test_choice_prefers_detection_rate_then_auroc_then_simplicity():
+    def r(recall, auroc, ok=True):
+        return {"mean_family_recall": recall, "mean_family_auroc": auroc, "meets_conditions": ok, "threshold": 0.0}
+    # balanced_aug detects more AI texts at the same false-positive rate: it wins despite a lower AUROC
+    assert L.choose({"balanced": r(0.88, 0.977), "balanced_aug": r(0.91, 0.975)})["chosen"] == "balanced_aug"
+    # within one point of recall, the higher AUROC decides
+    assert L.choose({"balanced": r(0.905, 0.970), "balanced_large": r(0.91, 0.980)})["chosen"] == "balanced_large"
+    # within one point and 0.005 of AUROC, the simpler variant
+    assert L.choose({"balanced": r(0.905, 0.978), "ens_ft": r(0.91, 0.980)})["chosen"] == "balanced"
+    # a variant that fails the conditions is not chosen while another meets them
+    assert L.choose({"balanced": r(0.80, 0.95), "balanced_large": r(0.95, 0.99, ok=False)})["chosen"] == "balanced"

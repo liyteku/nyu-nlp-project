@@ -35,11 +35,27 @@ A variant's score for a text is its logit margin (AI minus human), so that confi
 
 The choice is recorded in `results/v2/choice.json` before the test run.
 
+## Iteration 2 (30 November, evening: after the first dev round, before any test score)
+
+The first dev round chose the balanced variant (mean family AUROC 0.977; every variant met the conditions). We then asked for a stronger model and for a choice that weighs the detector's decisions, not only its ranking. Written before any of the following was trained:
+
+- **New variants.** `balanced_aug`: the balanced texts, half of them (drawn afresh for every batch) shown without punctuation, against the format shortcut the probe found. `balanced_large`: up to 8,000 texts per platform and label, without the limit that kept the deepseek-only variant comparable (33,952 texts instead of 23,226; DeepSeek 17.5% of the AI side). `balanced_large_aug`: both. `ens_ft`: the mean of the six fine-tuned variants' margins, each standardized on the dev texts.
+- **Measures, for every detector.** Besides AUROC, at the threshold that flags 5% of the dev human texts: recall, balanced accuracy and F1 (as many AI as human texts), raw accuracy, the worst family's recall and the worst platform's AUROC; and the recall at a stricter threshold that flags 1% of the dev human texts.
+- **The rule, for the variants of both rounds.** The same conditions; then the highest mean family recall at the threshold (the share of AI texts caught when 5% of human texts are flagged, each family weighted equally). Recalls within 1 point of the best are a tie, broken by the mean family AUROC; within 0.005 of that, the simpler variant (balanced, balanced_ls, balanced_aug, balanced_large, balanced_large_aug, deepseek_only, ens_ft).
+- Choosing among more variants makes the chosen one's dev numbers optimistic; its test numbers are not, since the test split is still scored once.
+
+**The main model (decided 30 November, after the iteration-2 dev round, before any test score): `balanced_large_aug`, against the rule.** The rule keeps `balanced`: its mean family recall (0.903) is within 1 point of the best and its mean family AUROC (0.977) within 0.005 of the best. But `balanced_large_aug` is as good or better on every dev measure (recall 0.907, AUROC 0.980, balanced accuracy 0.929 against 0.921) and far more robust without punctuation (recall 0.891 against 0.778 at the same threshold), which the rule did not weigh. The report states this deviation; every variant is still scored on the test split and reported (`results/v2/choice.json`).
+
+**Error analysis on dev, and the decision to stop (before any test score).** The main model's misses concentrate in very short texts (15–25 characters: recall 80%, against 95–98% above 70 characters), in Weibo replies (82%) and in RedNote-Vibe's AI notes (87%, against 93% for the OpenRouter texts), whose chunks include word lists, dialogue snippets and diary fragments; its false positives are mostly polished, promotional human notes on Xiaohongshu. Of its 718 missed AI texts, 398 are missed by every fine-tuned variant, and of its 315 false positives, 98 are flagged by every one. More data helped on Xiaohongshu (recall up 2 to 7 points by family) but not on the replies (DeepSeek replies 84% before, 83% after), and the ensemble or a combination with maxent adds less than one point. Further variants would gain little, so iteration 2 is the last.
+
 ## The one test run
+
+Done on 30 November 2026 (20:25 to 22:30): `results/v2/test.json`, one run, every detector. The paper's numbers, intervals and tables are computed from the saved scores only (`scripts/paper_numbers.py`).
 
 Every variant is scored once on every test set, after the choice is recorded; nothing is changed afterwards. So are the maxent detectors and four released detectors, with thresholds set on the v2 dev split by the same rule: the AIGC short detector without fine-tuning (every variant's starting point), the HC3 Chinese RoBERTa detector, and Fast-DetectGPT and Binoculars with Qwen2.5-1.5B (and its Instruct model). Reported, at the dev threshold:
 
 - in-domain test: AUROC and recall per platform and per family, seen and held-out (Claude, Seed) families apart; human false-positive rate per platform and for code-switched against Chinese-only posts;
 - Douban (unseen platform), the forum sentences (unseen genre), C-ReD (external; by domain and generator; long texts are read up to 160 tokens);
 - Q2 on the forum sentences, the same content with and without English: a student's code-switched sentence against its Chinese translation, and an AI sentence against its Chinese-only rewrite (share of pairs where the code-switched version scores lower, Wilcoxon signed-rank test; flagged shares, McNemar's test);
-- the attacks: the share of Q4's comments (all four conditions) and of the rewrites flagged.
+- the attacks: the share of Q4's comments (all four conditions) and of the rewrites flagged;
+- robustness (added on 30 November after the format probe's alarm on dev, AUROC 0.70 against the 0.6 line, before the test run): every fine-tuned variant, maxent detector and released classifier scores the in-domain test texts again without punctuation, symbols and spacing (`strip_punctuation`, as in run 2's -nopunct check): AUROC, and the false-positive rate and recall at the threshold of the texts as they are. Length (0.52) and the share of English (0.47) alone separate nothing.

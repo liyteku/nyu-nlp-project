@@ -1,0 +1,85 @@
+{
+ "detector": "maxent",
+ "threshold": 0.8170560000000001,
+ "n": {
+  "human": 6207,
+  "ai": 7802
+ },
+ "auroc": 0.942,
+ "auroc_by_platform": {
+  "weibo": 0.9832,
+  "reddit": 0.9557,
+  "xhs": 0.9026,
+  "lccc": 0.9277
+ },
+ "auroc_by_family": {
+  "DeepSeek": 0.954,
+  "GLM": 0.932,
+  "GPT": 0.9132,
+  "Gemini": 0.9173,
+  "Gemma": 0.9762,
+  "Hunyuan": 0.9719,
+  "InternLM": 0.9156,
+  "Kimi": 0.9593,
+  "Llama": 0.9075,
+  "MiniMax": 0.9629,
+  "Mistral": 0.9726,
+  "Qwen": 0.9412
+ },
+ "recall_by_platform": {
+  "weibo": 0.8943,
+  "reddit": 0.8064,
+  "xhs": 0.635,
+  "lccc": 0.7284
+ },
+ "recall_by_family": {
+  "DeepSeek": 0.8072,
+  "GLM": 0.7,
+  "GPT": 0.6693,
+  "Gemini": 0.6769,
+  "Gemma": 0.8966,
+  "Hunyuan": 0.8484,
+  "InternLM": 0.554,
+  "Kimi": 0.8098,
+  "Llama": 0.6299,
+  "MiniMax": 0.8323,
+  "Mistral": 0.8628,
+  "Qwen": 0.7634
+ },
+ "fpr_by_platform": {
+  "weibo": 0.04,
+  "reddit": 0.0533,
+  "xhs": 0.0437,
+  "lccc": 0.0625
+ },
+ "fpr_cs": 0.0251,
+ "fpr_mono": 0.0519,
+ "recall_cs": 0.8586,
+ "recall_mono": 0.7194,
+ "recall": 0.7579,
+ "fpr": 0.0469,
+ "balanced_accuracy": 0.8555,
+ "precision_balanced": 0.9417,
+ "f1_balanced": 0.8399,
+ "accuracy": 0.8444,
+ "mean_family_recall": 0.7542,
+ "worst_family_recall": 0.554,
+ "worst_platform_auroc": 0.9026,
+ "mean_family_auroc": 0.9436,
+ "meets_conditions": true,
+ "threshold_1pct": 2.1778250000000003,
+ "recall_1pct": 0.507,
+ "fpr_1pct": 0.0077,
+ "nopunct": {
+  "n": 14009,
+  "auroc": 0.9285,
+  "auroc_by_platform": {
+   "weibo": 0.9687,
+   "reddit": 0.9443,
+   "xhs": 0.8936,
+   "lccc": 0.9118
+  },
+  "fpr": 0.03,
+  "recall": 0.6289
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B",
+ "split": "dev",
+ "date": "2026-12-01 00:30",
+ "seconds": 135,
+ "human": {
+  "texts": 1157,
+  "tokens": 52681,
+  "latin_share": 0.0749226476338718,
+  "mean_surprisal_latin": 7.58347996691714,
+  "mean_surprisal_other": 4.7337993394835145,
+  "text_mean_surprisal_all": 5.36752597687557,
+  "text_mean_surprisal_without_latin": 5.07449737820314,
+  "by_platform": {
+   "weibo": {
+    "texts": 750,
+    "tokens": 34148,
+    "latin_share": 0.07136581937448752,
+    "mean_surprisal_latin": 7.81396072818653,
+    "mean_surprisal_other": 4.859389392726446,
+    "text_mean_surprisal_all": 5.496960969045594,
+    "text_mean_surprisal_without_latin": 5.208880125422923
+   },
+   "reddit": {
+    "texts": 150,
+    "tokens": 5147,
+    "latin_share": 0.0915096172527686,
+    "mean_surprisal_latin": 8.559042318232482,
+    "mean_surprisal_other": 5.034920935110516,
+    "text_mean_surprisal_all": 6.025175644950906,
+    "text_mean_surprisal_without_latin": 5.5318563801217815
+   },
+   "xhs": {
+    "texts": 257,
+    "tokens": 13386,
+    "latin_share": 0.07761840729119976,
+    "mean_surprisal_latin": 6.600639271360803,
+    "mean_surprisal_other": 4.297204963559124,
+    "text_mean_surprisal_all": 4.605955181782896,
+    "text_mean_surprisal_without_latin": 4.415388776247367
+   }
+  }
+ },
+ "ai": {
+  "texts": 2156,
+  "tokens": 89005,
+  "latin_share": 0.07028818605696309,
+  "mean_surprisal_latin": 8.26372938905942,
+  "mean_surprisal_other": 4.326638188927481,
+  "text_mean_surprisal_all": 4.989802707460544,
+  "text_mean_surprisal_without_latin": 4.632122508555902,
+  "by_platform": {
+   "weibo": {
+    "texts": 1322,
+    "tokens": 53829,
+    "latin_share": 0.07042672165561314,
+    "mean_surprisal_latin": 8.386909597275249,
+    "mean_surprisal_other": 4.360404614881909,
+    "text_mean_surprisal_all": 4.994143108647957,
+    "text_mean_surprisal_without_latin": 4.6389658914990965
+   },
+   "reddit": {
+    "texts": 530,
+    "tokens": 18903,
+    "latin_share": 0.0825794847378723,
+    "mean_surprisal_latin": 8.725219130696344,
+    "mean_surprisal_other": 4.520568240089347,
+    "text_mean_surprisal_all": 5.4076922390407365,
+    "text_mean_surprisal_without_latin": 4.941453281654645
+   },
+   "xhs": {
+    "texts": 304,
+    "tokens": 16273,
+    "latin_share": 0.055552141584219256,
+    "mean_surprisal_latin": 6.950276229721551,
+    "mean_surprisal_other": 3.997876436753834,
+    "text_mean_surprisal_all": 4.2423702663182405,
+    "text_mean_surprisal_without_latin": 4.063069015157097
+   }
+  }
+ }
+}

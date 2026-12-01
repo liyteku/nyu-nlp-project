@@ -167,6 +167,7 @@ let batchMode = false;
 let lastBatch = [];
 let order = "ai";
 let truth = new Map();  // example text -> its true provenance and condition
+let thresholds = null;  // the verdict lines, from /api/info
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -309,7 +310,8 @@ function renderSingle(item) {
     for (const [label, cls] of notes(item)) box.append(el("span", "tag " + cls, label));
     box.append(el("span", "tag", item.chars + " characters"));
   }
-  $("s-detail").textContent = empty ? "" : "Detector score " + item.score.toFixed(3) + " (0–1, not a probability by itself).";
+  const lines = thresholds ? "; possibly AI from " + thresholds.possibly_ai.score.toFixed(2) + ", likely AI from " + thresholds.likely_ai.score.toFixed(2) : "";
+  $("s-detail").textContent = empty ? "" : "Detector score " + item.score.toFixed(3) + " (the model's margin of AI over human, not a probability" + lines + ").";
 }
 
 function renderBatch(items) {
@@ -376,6 +378,7 @@ async function loadInfo() {
   try {
     const info = await (await fetch("/api/info")).json();
     const t = info.thresholds;
+    thresholds = t;
     $("thresholds").innerHTML = "";
     $("thresholds").append(
       el("b", "", "Verdicts"),
@@ -395,6 +398,7 @@ async function loadInfo() {
       if (r.test_auroc_held_out != null) parts.push(r.test_auroc_held_out.toFixed(2) + " on texts by Claude and Seed, which it never saw");
       if (r.test_douban_auroc != null) parts.push(r.test_douban_auroc.toFixed(2) + " on Douban film reviews");
       if (r.test_cred_auroc != null) parts.push(r.test_cred_auroc.toFixed(2) + " on the C-ReD benchmark");
+      if (r.test_forum_auroc) parts.push("but only " + r.test_forum_auroc.map((x) => x.toFixed(2)).join("–") + " on students' forum sentences, a genre it never saw");
       $("where").append(document.createTextNode(" Results of the one test run: " + parts.join(", ") + " (1 is perfect, 0.5 is chance)."));
     }
   } catch (err) { /* the static sentences stay */ }

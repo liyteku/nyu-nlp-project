@@ -7,6 +7,7 @@ the rule written in the plan, and score every variant and baseline once on every
     python scripts/v2_lab.py --dev                 # dev checks of every trained variant, and the choice
     python scripts/v2_lab.py --baselines           # the released detectors on dev (their thresholds)
     python scripts/v2_lab.py --final               # the one test run, every detector (refuses twice)
+    python scripts/v2_lab.py --labels              # labels without text, for tables made from the saved scores
 
 Variants: balanced, deepseek_only, balanced_ls (label smoothing 0.1). A fine-tuned model's score is
 its logit margin (AI minus human), so that confident texts do not tie at a probability of 1.
@@ -50,8 +51,18 @@ SEED = 2026
 EPOCHS, LR, BATCH, MAX_LEN = 3, 2e-5, 16, 160
 VARIANTS = {"balanced": {"ai": "balanced", "smoothing": 0.0},
             "balanced_ls": {"ai": "balanced", "smoothing": 0.1},
-            "deepseek_only": {"ai": "deepseek", "smoothing": 0.0}}
-SIMPLER_FIRST = ("balanced", "balanced_ls", "deepseek_only")
+            "deepseek_only": {"ai": "deepseek", "smoothing": 0.0},
+            # iteration 2 (30 Nov, after the first dev round, before any test score; docs/v2_plan.md):
+            # strip = the share of training texts shown without punctuation (fresh each epoch); large =
+            # up to LARGE_CAP texts per platform and label, without the deepseek-only comparison's limit
+            "balanced_aug": {"ai": "balanced", "smoothing": 0.0, "strip": 0.5},
+            "balanced_large": {"ai": "balanced", "smoothing": 0.0, "large": True},
+            "balanced_large_aug": {"ai": "balanced", "smoothing": 0.0, "large": True, "strip": 0.5}}
+# the mean of the members' margins, each standardized on the dev texts
+ENSEMBLES = {"ens_ft": ("balanced", "balanced_ls", "deepseek_only", "balanced_aug", "balanced_large", "balanced_large_aug")}
+SIMPLER_FIRST = ("balanced", "balanced_ls", "balanced_aug", "balanced_large", "balanced_large_aug", "deepseek_only", "ens_ft")
+LARGE_CAP = 8000
+NEAR = 0.01  # iteration 2's rule: detection rates this close count as a tie
 BASELINES = ("aigc_short_zh", "hc3_roberta_zh", "fast_detectgpt", "binoculars")
 # The course-method detector (feature groups of scripts/our_detector.py: G1 character n-grams, G2 the
 # trigram LM's surprisals, G3 code-switching features) and its ablation; then the shortcut probes
@@ -61,6 +72,10 @@ PROBES = {"probe_length": ("length",), "probe_format": ("format",), "probe_engli
 L2_GRID = (1e-5, 1e-4, 1e-3, 1e-2, 1e-1)
 LM_PATH = REPO_ROOT / "models" / "trigram_kn.pkl"  # trained on lm_pool (run 1's posts outside every block)
 SURPRISALS = V2 / "surprisal.jsonl"
+# Robustness (added after the format probe's alarm on dev, before the test run): these detectors score
+# the texts again without punctuation, symbols and spacing, to see how much they lean on format.
+NOPUNCT = (*VARIANTS, *ENSEMBLES, *MAXENT, "aigc_short_zh", "hc3_roberta_zh")
+_STRIPPED: dict = {}
 FAMILY_RULES = (("claude", "Claude"), ("anthropic", "Claude"), ("doubao", "Seed"), ("bytedance", "Seed"),
                 ("seed-2", "Seed"), ("seed (", "Seed"), ("deepseek", "DeepSeek"), ("qwen", "Qwen"),
                 ("internlm", "InternLM"), ("gemma", "Gemma"), ("gemini", "Gemini"), ("glm", "GLM"), ("gpt", "GPT"),
@@ -136,10 +151,12 @@ def cells(records: list[dict]) -> dict:
     return out
 
 
-def cell_sizes(cs: dict) -> dict:
-    """Texts per label in each cell, the same for every variant: at most CAP per platform (the
-    code-switched cell at most half of it), and no more than every variant can fill: the human
-    texts, the balanced AI texts (MAX_SHARE) and the DeepSeek texts of the cell."""
+def cell_sizes(cs: dict, cap: int | None = None, match_deepseek: bool = True) -> dict:
+    """Texts per label in each cell: at most ``cap`` per platform (the code-switched cell at most
+    half of it), and no more than the human texts and the balanced AI texts (MAX_SHARE) can fill;
+    with ``match_deepseek`` (the first round's variants), no more than the cell's DeepSeek texts
+    either, so that the deepseek-only variant has the same sizes."""
+    cap = CAP if cap is None else cap
     sizes = {}
     for p in IN_DOMAIN:
         used = 0
@@ -147,7 +164,9 @@ def cell_sizes(cs: dict) -> dict:
             c = cs.get((p, cond))
             if not c or not c["human"]:
                 continue
-            upper = min(len(c["human"]), (CAP // 2) if cond == "cs" else CAP - used, len(c["ai"].get("DeepSeek", [])))
+            upper = min(len(c["human"]), (cap // 2) if cond == "cs" else cap - used)
+            if match_deepseek:
+                upper = min(upper, len(c["ai"].get("DeepSeek", [])))
             sizes[(p, cond)] = feasible({f: len(v) for f, v in c["ai"].items()}, upper)
             used += sizes[(p, cond)]
     return sizes
@@ -158,8 +177,10 @@ def training_mix(variant: str) -> list[dict]:
     balanced: the AI texts of a cell spread over the training families (quotas); deepseek: all by
     DeepSeek models."""
     cs = cells(load("train"))
+    large = VARIANTS[variant].get("large", False)
+    sizes = cell_sizes(cs, LARGE_CAP, match_deepseek=False) if large else cell_sizes(cs)
     mix = []
-    for (p, cond), n in sorted(cell_sizes(cs).items()):
+    for (p, cond), n in sorted(sizes.items()):
         c = cs[(p, cond)]
         mix += random.Random(f"{SEED}|human|{p}|{cond}").sample(c["human"], n)
         if VARIANTS[variant]["ai"] == "deepseek":
@@ -204,6 +225,9 @@ def train(variant: str) -> dict:
     model = AutoModelForSequenceClassification.from_pretrained(str(INIT), num_labels=2).cuda()
     texts = [r["text"] for r in mix]
     labels = [1 if r["provenance"] == "ai" else 0 for r in mix]
+    strip = cfg.get("strip", 0.0)  # share of texts shown without punctuation, drawn afresh for every batch
+    bare = [(x["text"] or r["text"]) for r, x in zip(mix, without_punctuation(mix, keep_empty=True))] if strip else texts
+    aug_rng = random.Random(SEED + 1)  # its own generator: the order of the texts stays that of the other variants
     order = list(range(len(mix)))
     steps = EPOCHS * math.ceil(len(order) / BATCH)
     optim = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.01)
@@ -215,8 +239,8 @@ def train(variant: str) -> dict:
         rng.shuffle(order)
         for start in range(0, len(order), BATCH):
             idx = order[start:start + BATCH]
-            enc = tok([texts[i] for i in idx], truncation=True, max_length=MAX_LEN, padding=True,
-                      return_tensors="pt").to("cuda")
+            batch = [bare[i] if strip and aug_rng.random() < strip else texts[i] for i in idx]
+            enc = tok(batch, truncation=True, max_length=MAX_LEN, padding=True, return_tensors="pt").to("cuda")
             y = torch.tensor([labels[i] for i in idx], device="cuda")
             with torch.autocast("cuda", dtype=torch.float16):
                 logits = model(**enc).logits
@@ -382,8 +406,21 @@ def scorer_for(name: str):
     return lambda records: by_text([r["text"] for r in records])
 
 
+def ensemble_scores(name: str, split: str, records: list[dict]) -> np.ndarray:
+    """The mean of the members' margins, each standardized by its mean and spread on the dev texts."""
+    dev = [r for r in load("dev") if platform(r) in IN_DOMAIN]
+    z = []
+    for member in ENSEMBLES[name]:
+        d = scores(member, "dev", dev)
+        mu, sd = float(np.nanmean(d)), float(np.nanstd(d)) or 1.0
+        z.append((scores(member, split, records) - mu) / sd)
+    return np.mean(z, axis=0)
+
+
 def scores(name: str, split: str, records: list[dict]) -> np.ndarray:
     """Scores of ``records`` (NaN where a detector gives none), cached by text id."""
+    if name in ENSEMBLES:
+        return ensemble_scores(name, split, records)
     path = SCORES / f"{split}_{name}.jsonl"
     have = {r["id"]: r["score"] for r in read_jsonl(path)} if path.exists() else {}
     todo = [r for r in records if r["id"] not in have]
@@ -454,6 +491,20 @@ def in_domain(rs: list[dict], s: np.ndarray, t: float) -> dict:
         "recall_cs": rate(vals(rs, s, lambda r: is_ai(r) and r.get("condition") == "cs"), t),
         "recall_mono": rate(vals(rs, s, lambda r: is_ai(r) and r.get("condition") == "mono"), t),
     }
+    # iteration 2's panel: not only the ranking (AUROC) but the decisions at the threshold
+    r_all, f_all = rate(vals(rs, s, is_ai), t), rate(vals(rs, s, is_human), t)
+    out.update(recall=r_all, fpr=f_all)
+    if r_all is not None and f_all is not None:
+        n_ai, n_h = out["n"]["ai"], out["n"]["human"]
+        prec = r_all / (r_all + f_all) if r_all + f_all else 0.0  # as many AI as human texts
+        out.update(balanced_accuracy=round((r_all + 1 - f_all) / 2, 4), precision_balanced=round(prec, 4),
+                   f1_balanced=round(2 * prec * r_all / (prec + r_all), 4) if prec + r_all else 0.0,
+                   accuracy=round((r_all * n_ai + (1 - f_all) * n_h) / (n_ai + n_h), 4))
+    fam_rec = [v for v in out["recall_by_family"].values() if v is not None]
+    plat_au = [v for v in out["auroc_by_platform"].values() if v is not None]
+    out["mean_family_recall"] = round(float(np.mean(fam_rec)), 4) if fam_rec else None
+    out["worst_family_recall"] = min(fam_rec) if fam_rec else None
+    out["worst_platform_auroc"] = min(plat_au) if plat_au else None
     if any(family(r) in HELD_OUT for r in rs if is_ai(r)):
         for name, keep in (("seen", lambda r: is_ai(r) and family(r) not in HELD_OUT),
                            ("held_out", lambda r: is_ai(r) and family(r) in HELD_OUT)):
@@ -465,6 +516,36 @@ def in_domain(rs: list[dict], s: np.ndarray, t: float) -> dict:
     return out
 
 
+def without_punctuation(records: list[dict], keep_empty: bool = False) -> list[dict]:
+    """Copies of ``records`` without punctuation, symbols and spacing (features.strip_punctuation,
+    as in run 2's -nopunct configurations), under new ids; texts left empty are dropped (or kept
+    empty with ``keep_empty``, so that the output lines up with the input)."""
+    from csdetect.detector.features import strip_punctuation
+
+    out = []
+    for r in records:
+        r = with_tokens(r)
+        text, tokens, _ = strip_punctuation(r["text"], r["tokens"])
+        if (text and tokens) or keep_empty:
+            out.append({**r, "id": r["id"] + "#nopunct", "text": text, "tokens": tokens})
+    return out
+
+
+def nopunct_measures(name: str, split: str, rs: list[dict], t: float) -> dict:
+    """The robustness check: ``rs`` scored again without punctuation, at the threshold ``t`` of the
+    texts as they are."""
+    key = (split, len(rs), rs[0]["id"] if rs else "")
+    if key not in _STRIPPED:
+        _STRIPPED[key] = without_punctuation(rs)
+    stripped = _STRIPPED[key]
+    s = scores(name, f"{split}_nopunct", stripped)
+    return {"n": len(stripped), "auroc": au(vals(stripped, s, is_ai), vals(stripped, s, is_human)),
+            "auroc_by_platform": {p: au(vals(stripped, s, lambda r: is_ai(r) and platform(r) == p),
+                                        vals(stripped, s, lambda r: is_human(r) and platform(r) == p))
+                                  for p in IN_DOMAIN},
+            "fpr": rate(vals(stripped, s, is_human), t), "recall": rate(vals(stripped, s, is_ai), t)}
+
+
 def dev_report(name: str) -> dict:
     dev = [r for r in load("dev") if platform(r) in IN_DOMAIN]
     s = scores(name, "dev", dev)
@@ -474,21 +555,35 @@ def dev_report(name: str) -> dict:
     out["mean_family_auroc"] = round(float(np.mean(fam)), 4)
     out["meets_conditions"] = bool(max(v for v in out["fpr_by_platform"].values() if v is not None) <= MAX_PLATFORM_FPR
                                    and abs(out["fpr_cs"] - out["fpr_mono"]) <= MAX_GAP)
+    # a stricter operating point: the score that flags 1% of the dev human texts
+    t1 = balanced_threshold({p: vals(dev, s, lambda r: is_human(r) and platform(r) == p) for p in IN_DOMAIN}, 0.01)
+    out.update(threshold_1pct=t1, recall_1pct=rate(vals(dev, s, is_ai), t1), fpr_1pct=rate(vals(dev, s, is_human), t1))
+    if name in NOPUNCT:
+        out["nopunct"] = nopunct_measures(name, "dev", dev, t)
     (RESULTS / f"dev_{name}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     return out
 
 
 def choose(results: dict[str, dict]) -> dict:
-    eligible = [v for v in SIMPLER_FIRST if v in results and results[v]["meets_conditions"]]
-    pool = eligible or [v for v in SIMPLER_FIRST if v in results]
-    best = max(results[v]["mean_family_auroc"] for v in pool)
-    chosen = next(v for v in pool if results[v]["mean_family_auroc"] >= best - TIE)
+    """Iteration 2's rule (docs/v2_plan.md): among the variants that meet the conditions, the highest
+    mean family recall at the dev threshold (the detection rate when 5% of human texts are flagged,
+    each AI family weighted equally); rates within NEAR of the best are a tie, broken by the mean
+    family AUROC (a difference under TIE counts as none), then by simplicity (SIMPLER_FIRST)."""
+    order = [v for v in SIMPLER_FIRST if v in results]
+    eligible = [v for v in order if results[v]["meets_conditions"]]
+    pool = eligible or order
+    best = max(results[v]["mean_family_recall"] for v in pool)
+    near = [v for v in pool if results[v]["mean_family_recall"] >= best - NEAR]
+    best_auroc = max(results[v]["mean_family_auroc"] for v in near)
+    chosen = next(v for v in near if results[v]["mean_family_auroc"] >= best_auroc - TIE)
     return {"chosen": chosen, "eligible": eligible, "date": time.strftime("%Y-%m-%d %H:%M"),
+            "mean_family_recall": {v: r["mean_family_recall"] for v, r in results.items()},
             "mean_family_auroc": {v: r["mean_family_auroc"] for v, r in results.items()},
             "thresholds": {v: r["threshold"] for v, r in results.items()},
-            "rule": "docs/v2_plan.md: at the dev threshold (5% of dev human texts, platforms weighted equally) every "
-                    "platform's FPR <= 8% and |FPR cs - FPR mono| <= 3 points; then the highest mean AUROC over the dev "
-                    "AI families; a difference under 0.005 goes to the simpler variant"}
+            "rule": "docs/v2_plan.md, iteration 2: at the dev threshold (5% of dev human texts, platforms weighted "
+                    "equally) every platform's FPR <= 8% and |FPR cs - FPR mono| <= 3 points; then the highest mean "
+                    "family recall at that threshold; within 1 point, the higher mean family AUROC; within 0.005, "
+                    "the simpler variant"}
 
 
 # --------------------------------------------------------------------------- the one test run
@@ -527,6 +622,8 @@ def test_report(name: str, test: list[dict], t: float) -> dict:
 
     ind = [i for p in IN_DOMAIN for i in by[p]]
     out = {"threshold": t, "in_domain": in_domain([test[i] for i in ind], s[ind], t)}
+    if name in NOPUNCT:
+        out["in_domain_nopunct"] = nopunct_measures(name, "test", [test[i] for i in ind], t)
     rs, x = part("douban")
     hs = vals(rs, x, is_human)
     out["douban"] = {
@@ -579,6 +676,7 @@ def final() -> dict:
         raise SystemExit("no results/v2/choice.json: run --dev first")
     choice = json.loads(choice_path.read_text(encoding="utf-8"))
     names = ([v for v in VARIANTS if (MODELS / v).exists()]
+             + [e for e in ENSEMBLES if (RESULTS / f"dev_{e}.json").exists()]
              + [m for m in MAXENT if (MODELS / "maxent" / f"{m}.pkl").exists()]
              + [b for b in BASELINES if (RESULTS / f"dev_{b}.json").exists()])
     missing = [n for n in names if not (RESULTS / f"dev_{n}.json").exists()]
@@ -587,10 +685,35 @@ def final() -> dict:
     test = load("test")
     report = {"chosen": choice["chosen"], "date": time.strftime("%Y-%m-%d %H:%M"), "detectors": {}}
     for name in names:
-        t = json.loads((RESULTS / f"dev_{name}.json").read_text(encoding="utf-8"))["threshold"]
-        report["detectors"][name] = test_report(name, test, t)
+        dev = json.loads((RESULTS / f"dev_{name}.json").read_text(encoding="utf-8"))
+        report["detectors"][name] = test_report(name, test, dev["threshold"])
+        if dev.get("threshold_1pct") is not None:  # the stricter operating point, on the four platforms' test texts
+            ind = [r for r in test if platform(r) in IN_DOMAIN]
+            s = scores(name, "test", ind)
+            report["detectors"][name]["in_domain"].update(
+                threshold_1pct=dev["threshold_1pct"], recall_1pct=rate(vals(ind, s, is_ai), dev["threshold_1pct"]),
+                fpr_1pct=rate(vals(ind, s, is_human), dev["threshold_1pct"]))
     out_path.write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report
+
+
+def export_labels() -> int:
+    """results/v2/labels.jsonl: for every dev and test text, what the measures need and no text, so
+    that tables, intervals and figures can be made from the saved scores without the data (``chars``:
+    the length of the normalized text; ``pool``: where the text came from, see v2_build.py)."""
+    rows = []
+    for r in load():
+        if r["split"] == "train":
+            continue
+        meta = r.get("meta") or {}
+        rows.append({"id": r["id"], "split": r["split"], "platform": platform(r), "provenance": r["provenance"],
+                     "condition": r.get("condition"), "family": family(r) if is_ai(r) else None,
+                     "version": r.get("version"), "attack_condition": r.get("attack_condition"),
+                     "group": meta.get("v2_group") or r.get("group_id"), "domain": meta.get("domain"),
+                     "generator": meta.get("generator") if platform(r) == "cred" else None,
+                     "chars": len(r["text"]), "pool": meta.get("v2_pool")})
+    write_jsonl(rows, RESULTS / "labels.jsonl")
+    return len(rows)
 
 
 def main(argv=None) -> int:
@@ -601,8 +724,11 @@ def main(argv=None) -> int:
     ap.add_argument("--dev", action="store_true")
     ap.add_argument("--baselines", action="store_true")
     ap.add_argument("--final", action="store_true")
+    ap.add_argument("--labels", action="store_true", help="results/v2/labels.jsonl (no text) for the dev and test texts")
     args = ap.parse_args(argv)
     RESULTS.mkdir(parents=True, exist_ok=True)
+    if args.labels:
+        print(export_labels(), "labels -> results/v2/labels.jsonl")
     if args.mix:
         for v in VARIANTS:
             print(v, json.dumps(describe_mix(training_mix(v)), ensure_ascii=False))
@@ -617,9 +743,13 @@ def main(argv=None) -> int:
                                                       "fpr_cs", "fpr_mono")}), flush=True)
     if args.dev:
         results = {v: dev_report(v) for v in VARIANTS if (MODELS / v).exists()}
+        for e, members in ENSEMBLES.items():
+            if all(m in results for m in members):
+                results[e] = dev_report(e)
         for v, r in results.items():
-            print(v, json.dumps({k: r[k] for k in ("mean_family_auroc", "auroc_by_platform", "fpr_by_platform",
-                                                   "fpr_cs", "fpr_mono", "meets_conditions")}))
+            print(v, json.dumps({k: r[k] for k in ("mean_family_recall", "mean_family_auroc", "worst_family_recall",
+                                                   "recall_1pct", "balanced_accuracy", "fpr_by_platform", "fpr_cs",
+                                                   "fpr_mono", "meets_conditions")}), flush=True)
         if results:
             choice = choose(results)
             (RESULTS / "choice.json").write_text(json.dumps(choice, indent=1), encoding="utf-8")

@@ -1,0 +1,73 @@
+{
+ "detector": "probe_english_share",
+ "threshold": 0.06363600000000001,
+ "n": {
+  "human": 6207,
+  "ai": 7802
+ },
+ "auroc": 0.4787,
+ "auroc_by_platform": {
+  "weibo": 0.5174,
+  "reddit": 0.5144,
+  "xhs": 0.5222,
+  "lccc": 0.4971
+ },
+ "auroc_by_family": {
+  "DeepSeek": 0.4468,
+  "GLM": 0.5163,
+  "GPT": 0.5157,
+  "Gemini": 0.4921,
+  "Gemma": 0.1216,
+  "Hunyuan": 0.516,
+  "InternLM": 0.4624,
+  "Kimi": 0.51,
+  "Llama": 0.5531,
+  "MiniMax": 0.5189,
+  "Mistral": 0.4985,
+  "Qwen": 0.4721
+ },
+ "recall_by_platform": {
+  "weibo": 0.0,
+  "reddit": 0.0,
+  "xhs": 0.0,
+  "lccc": 0.0
+ },
+ "recall_by_family": {
+  "DeepSeek": 0.0,
+  "GLM": 0.0,
+  "GPT": 0.0,
+  "Gemini": 0.0,
+  "Gemma": 0.0,
+  "Hunyuan": 0.0,
+  "InternLM": 0.0,
+  "Kimi": 0.0,
+  "Llama": 0.0,
+  "MiniMax": 0.0,
+  "Mistral": 0.0,
+  "Qwen": 0.0
+ },
+ "fpr_by_platform": {
+  "weibo": 0.0,
+  "reddit": 0.0,
+  "xhs": 0.0,
+  "lccc": 0.0
+ },
+ "fpr_cs": 0.0,
+ "fpr_mono": 0.0,
+ "recall_cs": 0.0,
+ "recall_mono": 0.0,
+ "recall": 0.0,
+ "fpr": 0.0,
+ "balanced_accuracy": 0.5,
+ "precision_balanced": 0.0,
+ "f1_balanced": 0.0,
+ "accuracy": 0.4431,
+ "mean_family_recall": 0.0,
+ "worst_family_recall": 0.0,
+ "worst_platform_auroc": 0.4971,
+ "mean_family_auroc": 0.4686,
+ "meets_conditions": true,
+ "threshold_1pct": 0.06363600000000001,
+ "recall_1pct": 0.0,
+ "fpr_1pct": 0.0
+}

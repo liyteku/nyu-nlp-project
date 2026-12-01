@@ -34,6 +34,21 @@ def test_platt_class_weights_remove_the_prior():
     assert abs(b) < 0.1  # equal priors: the midpoint between the classes maps to one half
 
 
+def test_platt_converges_on_wide_margins():
+    # v2 scores are logit margins (dev: about -8 to 11, most texts far from the boundary, a few
+    # overlapping); Newton's method from a unit slope diverged on such scores and mapped every score
+    # above about 0 to an AI probability above 99%
+    rng = np.random.default_rng(3)
+    human = np.concatenate([rng.normal(-4, 1.5, 5700), rng.normal(4, 3, 300)])
+    ai = np.concatenate([rng.normal(9.8, 0.5, 7200), rng.normal(2, 3, 800)])
+    z, y = np.concatenate([human, ai]), np.concatenate([np.zeros(6000), np.ones(8000)])
+    w = np.where(y == 1, 14000 / 16000, 14000 / 12000)
+    a, b = app.platt(z, y, w)
+    p = 1 / (1 + np.exp(-(a * z + b)))
+    assert 0.2 < a < 2 and abs(np.sum(w * (p - y))) < 1e-3 * len(z)  # at the optimum the residuals cancel
+    assert 1 / (1 + np.exp(-(a * -4 + b))) < 0.05 and 1 / (1 + np.exp(-(a * 9.8 + b))) > 0.95
+
+
 def test_draw_examples_covers_every_category_from_different_groups():
     pools = {
         ("ai", "cs"): {"weibo": {"DeepSeek-V4.1-Flash": [("a1", "Weibo-style post", False)]},

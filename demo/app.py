@@ -190,23 +190,35 @@ def split_texts(text: str, batch: bool) -> list[str]:
 
 
 def platt(z, y, weights=None, iters: int = 100) -> tuple[float, float]:
-    """Logistic calibration, P(AI) = 1 / (1 + exp(-(a*z + b))), fitted by Newton's method with a
-    tiny ridge so that perfectly separated data still gives finite weights; ``weights`` per text
-    (for example to weight the classes equally)."""
+    """Logistic calibration, P(AI) = 1 / (1 + exp(-(a*z + b))), fitted by Newton's method on
+    standardized scores, from zero and with step halving, so that it converges for scores of any
+    scale (the v2 margins run from about -8 to 11); a tiny ridge keeps perfectly separated data
+    finite. ``weights`` per text (for example to weight the classes equally)."""
     z, y = np.asarray(z, dtype=float), np.asarray(y, dtype=float)
     s = np.ones_like(z) if weights is None else np.asarray(weights, dtype=float)
-    x = np.stack([z, np.ones_like(z)], axis=1)
-    w = np.array([1.0, 0.0])
+    mu, sd = float(z.mean()), float(z.std()) or 1.0
+    x = np.stack([(z - mu) / sd, np.ones_like(z)], axis=1)
     ridge = 1e-3 * np.eye(2)
+
+    def loss(w):
+        eta = x @ w
+        return float(s @ (np.logaddexp(0.0, eta) - y * eta) + 0.5 * w @ ridge @ w)
+
+    w = np.zeros(2)
+    current = loss(w)
     for _ in range(iters):
-        p = 1 / (1 + np.exp(-(x @ w)))
+        p = 0.5 * (1 + np.tanh(0.5 * (x @ w)))  # the logistic function, without overflow
         grad = x.T @ (s * (p - y)) + ridge @ w
         hess = x.T @ (x * (s * p * (1 - p))[:, None]) + ridge
         step = np.linalg.solve(hess, grad)
-        w = w - step
-        if np.abs(step).max() < 1e-10:
+        t = 1.0
+        while loss(w - t * step) > current and t > 1e-8:
+            t /= 2
+        w = w - t * step
+        current = loss(w)
+        if np.abs(t * step).max() < 1e-10:
             break
-    return float(w[0]), float(w[1])
+    return float(w[0] / sd), float(w[1] - w[0] * mu / sd)
 
 
 def verdict(score: float, t5: float, t1: float, probability: float) -> str:
@@ -258,8 +270,10 @@ class Detector:
         out = {"dev_mean_family_auroc": dev["mean_family_auroc"], "dev_auroc_by_platform": dev["auroc_by_platform"]}
         if tested:
             t = json.loads((L.RESULTS / "test.json").read_text(encoding="utf-8"))["detectors"][self.variant]
+            forum = [x for x in (t["forum"].get("auroc_cs"), t["forum"].get("auroc_mono")) if x is not None]
             out.update({"test_auroc": t["in_domain"]["auroc"], "test_auroc_held_out": t["in_domain"].get("auroc_held_out"),
-                        "test_douban_auroc": t["douban"]["auroc"], "test_cred_auroc": t["cred"]["auroc"]})
+                        "test_douban_auroc": t["douban"]["auroc"], "test_cred_auroc": t["cred"]["auroc"],
+                        "test_forum_auroc": [min(forum), max(forum)] if forum else None})
         return out
 
     def examples(self, n: int) -> list[dict]:

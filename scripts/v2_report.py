@@ -14,11 +14,13 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RESULTS = REPO_ROOT / "results" / "v2"
-VARIANTS = ("balanced", "balanced_ls", "deepseek_only")
+VARIANTS = ("balanced", "balanced_ls", "deepseek_only", "balanced_aug", "balanced_large", "balanced_large_aug", "ens_ft")
 MAXENT = ("maxent", "maxent_G1", "maxent_G1_G2", "maxent_G3")
 PROBES = ("probe_length", "probe_format", "probe_english_share")
 BASELINES = ("aigc_short_zh", "hc3_roberta_zh", "fast_detectgpt", "binoculars")
 NAMES = {"balanced": "v2 balanced", "balanced_ls": "v2 balanced + label smoothing", "deepseek_only": "v2 DeepSeek only",
+         "balanced_aug": "v2 balanced + punctuation dropout", "balanced_large": "v2 balanced, more data",
+         "balanced_large_aug": "v2 balanced, more data + punctuation dropout", "ens_ft": "v2 ensemble of the six",
          "maxent": "maxent: n-grams + trigram LM + code-switching", "maxent_G1": "maxent: n-grams only",
          "maxent_G1_G2": "maxent: n-grams + trigram LM", "maxent_G3": "maxent: code-switching features only",
          "probe_length": "probe: length only", "probe_format": "probe: format only",
@@ -45,7 +47,11 @@ def load(name: str):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def data_report() -> str:
+def data_report() -> tuple[str, dict]:
+    """results/v2/data.md, and the same counts as a dict (results/v2/data.json, which
+    scripts/paper_numbers.py reads, so that the paper's numbers need no data)."""
+    import numpy as np
+
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
     import v2_lab as L
 
@@ -54,12 +60,19 @@ def data_report() -> str:
     plats = ("weibo", "reddit", "xhs", "lccc", "douban", "forum", "attack", "cred")
     c = Counter((L.platform(r), r["split"], r["provenance"]) for r in rs)
     rows = [[p, *[str(c[(p, s, prov)]) for s in ("train", "dev", "test") for prov in ("human", "ai")]] for p in plats]
+    data = {"texts": {p: {f"{s}/{prov}": c[(p, s, prov)] for s in ("train", "dev", "test") for prov in ("human", "ai")}
+                      for p in plats},
+            "median_chars": {p: float(np.median([len(r["text"]) for r in rs if L.platform(r) == p]))
+                             for p in plats if any(L.platform(r) == p for r in rs)},
+            "pools": dict(sorted(Counter(f"{L.platform(r)}/{r['split']}/{(r.get('meta') or {}).get('v2_pool')}/"
+                                         f"{r['provenance']}" for r in rs).items()))}
     out = ["# v2 data", "", "## Texts per platform, split and label", "",
            table(["platform", "train human", "train AI", "dev human", "dev AI", "test human", "test AI"], rows), ""]
     ind = [r for r in rs if L.platform(r) in L.IN_DOMAIN and r["provenance"] == "ai"]
     fc = Counter((L.family(r), r["split"]) for r in ind)
     fams = sorted({L.family(r) for r in ind}, key=lambda fam: -sum(fc[(fam, s)] for s in ("train", "dev", "test")))
     rows = [[fam, *[str(fc[(fam, s)]) for s in ("train", "dev", "test")]] for fam in fams]
+    data["families"] = {fam: {s: fc[(fam, s)] for s in ("train", "dev", "test")} for fam in fams}
     out += ["## AI texts of the in-domain platforms by model family", "",
             "Claude and Seed write only for test groups (held out).", "",
             table(["family", "train", "dev", "test"], rows), ""]
@@ -69,6 +82,7 @@ def data_report() -> str:
         if path.exists():
             g = json.loads(path.read_text(encoding="utf-8"))
             rows = [[m, str(v["planned"]), str(v["accepted"]), f(v["rate"], True)] for m, v in g["by_model"].items()]
+            data[name.removesuffix(".json")] = {k: v for k, v in g.items() if k != "log"}
             out += [f"## OpenRouter generation: {title}", "", table(["model", "planned", "accepted", "accepted %"], rows), ""]
     cache = REPO_ROOT / "data" / "raw" / "generation" / "v2_cache"
     if cache.exists():  # every request is cached once, with the cost OpenRouter reported
@@ -82,21 +96,24 @@ def data_report() -> str:
                 cost += float(((entry.get("response") or {}).get("usage") or {}).get("cost") or 0)
                 n += 1
         out += [f"OpenRouter requests: {n}, total cost ${cost:.2f} (descriptions, every attempt, all passes).", ""]
-    mixes = {v: L.describe_mix(L.training_mix(v)) for v in ("balanced", "deepseek_only")}
+        data["openrouter"] = {"requests": n, "cost_usd": round(cost, 2)}
+    mixes = {v: L.describe_mix(L.training_mix(v)) for v in ("balanced", "deepseek_only", "balanced_large")}
+    data["mixes"] = mixes
     cells = sorted(mixes["balanced"]["cells"])
     out += ["## Training mix (texts per label in each cell; the same for every variant)", "",
             table(["cell", "texts per label"], [[cell, str(mixes["balanced"]["cells"][cell])] for cell in cells]), "",
             f"Total {mixes['balanced']['n']} texts. Balanced AI side by family: " +
             ", ".join(f"{k} {v}" for k, v in mixes["balanced"]["ai_by_family"].items()) +
             f" (DeepSeek {100 * mixes['balanced']['deepseek_share_ai']:.1f}%).", ""]
-    return "\n".join(out)
+    return "\n".join(out), data
 
 
 def main() -> int:
     if "--data" in sys.argv[1:]:
-        text = data_report()
+        text, data = data_report()
         RESULTS.mkdir(parents=True, exist_ok=True)
         (RESULTS / "data.md").write_text(text, encoding="utf-8")
+        (RESULTS / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print(text)
         return 0
     out = ["# v2 results", "", "AUROC: 0.5 is chance, 1 is perfect. Rates in %, at each detector's dev threshold "
@@ -115,6 +132,24 @@ def main() -> int:
                  "yes" if r.get("meets_conditions") else "no"] for n, r in dev.items()]
         out += [table(["detector", "mean family AUROC", *[f"AUROC {p}" for p in PLATFORMS],
                        *[f"FPR {p}" for p in PLATFORMS], "FPR cs", "FPR mono", "meets"], rows), ""]
+        rows = [[NAMES[n], f(r.get("mean_family_recall"), True), f(r.get("recall"), True), f(r.get("recall_1pct"), True),
+                 f(r.get("balanced_accuracy"), True), f(r.get("f1_balanced"), True), f(r.get("worst_family_recall"), True),
+                 f(r.get("worst_platform_auroc"))] for n, r in dev.items() if "mean_family_recall" in r]
+        if rows:
+            out += ["### Decisions at the threshold (dev)", "",
+                    "Recall: AI texts caught when 5% of human texts are flagged (mean over families, and over all AI "
+                    "texts); at 1%: the same at a threshold that flags 1% of human texts. Balanced accuracy and F1 as if "
+                    "AI and human texts were equally many.", "",
+                    table(["detector", "mean family recall", "recall", "recall at 1% FPR", "balanced accuracy", "F1",
+                           "worst family recall", "worst platform AUROC"], rows), ""]
+    nopunct = {n: r for n, r in dev.items() if r.get("nopunct")}
+    if nopunct:
+        rows = [[NAMES[n], f(r["auroc"]), f(r["nopunct"]["auroc"]), f(r["nopunct"]["fpr"], True), f(r["nopunct"]["recall"], True)]
+                for n, r in nopunct.items()]
+        out += ["### Without punctuation (dev)", "",
+                "The same dev texts with punctuation, symbols and spacing removed, scored at the threshold of the texts as "
+                "they are: how much a detector leans on format.", "",
+                table(["detector", "AUROC", "AUROC without punctuation", "FPR", "recall"], rows), ""]
     if probes:
         rows = [[NAMES[n], f(r["auroc"]), *[f(r["auroc_by_platform"][p]) for p in PLATFORMS],
                  "ALARM" if r["auroc"] is not None and r["auroc"] > 0.6 else "ok"] for n, r in probes.items()]
@@ -133,11 +168,25 @@ def main() -> int:
                 for n, r in dets.items()]
         out += [table(["detector", "AUROC", *[f"AUROC {p}" for p in PLATFORMS], "AUROC seen families",
                        "AUROC held-out families", "recall seen", "recall held-out"], rows), ""]
+        rows = [[NAMES[n], f(r["in_domain"].get("mean_family_recall"), True), f(r["in_domain"].get("recall"), True),
+                 f(r["in_domain"].get("recall_1pct"), True), f(r["in_domain"].get("balanced_accuracy"), True),
+                 f(r["in_domain"].get("f1_balanced"), True), f(r["in_domain"].get("worst_family_recall"), True)]
+                for n, r in dets.items()]
+        out += ["### Decisions at the dev threshold (in-domain test)", "",
+                table(["detector", "mean family recall", "recall", "recall at 1% FPR", "balanced accuracy", "F1",
+                       "worst family recall"], rows), ""]
         rows = [[NAMES[n], *[f(r["in_domain"]["fpr_by_platform"][p], True) for p in PLATFORMS],
                  f(r["in_domain"]["fpr_cs"], True), f(r["in_domain"]["fpr_mono"], True),
                  f(r["in_domain"]["recall_cs"], True), f(r["in_domain"]["recall_mono"], True)] for n, r in dets.items()]
         out += ["### False positives and code-switching", "",
                 table(["detector", *[f"FPR {p}" for p in PLATFORMS], "FPR cs", "FPR mono", "recall cs", "recall mono"], rows), ""]
+        rows = [[NAMES[n], f(r["in_domain"]["auroc"]), f(r["in_domain_nopunct"]["auroc"]),
+                 f(r["in_domain_nopunct"]["fpr"], True), f(r["in_domain_nopunct"]["recall"], True)]
+                for n, r in dets.items() if r.get("in_domain_nopunct")]
+        if rows:
+            out += ["### Without punctuation (in-domain test)", "",
+                    "The same test texts with punctuation, symbols and spacing removed, at each detector's dev threshold.", "",
+                    table(["detector", "AUROC", "AUROC without punctuation", "FPR", "recall"], rows), ""]
         fams = sorted({fam for r in dets.values() for fam in r["in_domain"]["recall_by_family"]})
         rows = [[NAMES[n], *[f(r["in_domain"]["recall_by_family"].get(fam), True) for fam in fams]] for n, r in dets.items()]
         out += ["### Recall by model family (in-domain test)", "", table(["detector", *fams], rows), ""]
