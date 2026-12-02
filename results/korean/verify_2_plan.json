@@ -1,0 +1,17 @@
+{
+  "batch": 2,
+  "n": 400,
+  "requested": 400,
+  "by_source": {
+    "beep": 154,
+    "nsmc": 154,
+    "kote": 92
+  },
+  "drawn_from": "rule level 1-2, Block C filters, not in the gate or an earlier batch",
+  "rule_version": "ko1",
+  "seed": 3028,
+  "written": "2026-12-01",
+  "rated_upto": 200,
+  "cut_short": "2026-12-01",
+  "cut_reason": "annotator time; rows are in random order, so rows 1-N are a random subsample; decided before any detector was run"
+}
