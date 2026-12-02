@@ -1,0 +1,32 @@
+{
+  "pool_texts": 1587087,
+  "pool_tokens": 19684934,
+  "dev_texts": 399,
+  "add_k": {
+    "0.1": 158377.41,
+    "0.01": 107586.19,
+    "0.001": 82386.98
+  },
+  "kn": {
+    "ney": 1859.68,
+    "0.6": 2262.38,
+    "0.75": 2002.94,
+    "0.9": 1873.1
+  },
+  "best_kn": {
+    "setting": "ney",
+    "dev_perplexity": 1859.68,
+    "smoothing": "kn",
+    "k": 1.0,
+    "min_count": 2,
+    "discount": null,
+    "discounts_used": [
+      0.05,
+      0.8412660521276899,
+      0.9303517482818662
+    ],
+    "vocabulary": 714153,
+    "train_tokens": 21272021,
+    "trigram_types": 16566995
+  }
+}
