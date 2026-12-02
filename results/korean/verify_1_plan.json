@@ -1,0 +1,14 @@
+{
+  "batch": 1,
+  "n": 400,
+  "requested": 400,
+  "by_source": {
+    "beep": 134,
+    "nsmc": 133,
+    "kote": 133
+  },
+  "drawn_from": "rule level 1-2, Block C filters, not in the gate or an earlier batch",
+  "rule_version": "ko1",
+  "seed": 3027,
+  "written": "2026-12-01"
+}

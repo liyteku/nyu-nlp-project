@@ -1,0 +1,39 @@
+{
+  "batch": 1,
+  "rated": 400,
+  "cannot_judge": 0,
+  "by_level": {
+    "0": 59,
+    "1": 84,
+    "2": 257
+  },
+  "verified_cs": 341,
+  "rule_precision": 0.8525,
+  "by_source": {
+    "beep": {
+      "rated": 134,
+      "verified_cs": 106,
+      "rule_precision": 0.791
+    },
+    "nsmc": {
+      "rated": 133,
+      "verified_cs": 127,
+      "rule_precision": 0.9549
+    },
+    "kote": {
+      "rated": 133,
+      "verified_cs": 108,
+      "rule_precision": 0.812
+    }
+  },
+  "by_rule_level": {
+    "1": {
+      "rated": 183,
+      "rule_precision": 0.7705
+    },
+    "2": {
+      "rated": 217,
+      "rule_precision": 0.9217
+    }
+  }
+}
