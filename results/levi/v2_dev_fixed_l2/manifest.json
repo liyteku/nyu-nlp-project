@@ -1,0 +1,121 @@
+{
+  "status": "complete_development_only_not_final_results",
+  "l2": 0.01,
+  "l2_selection": "fixed before development scores; no grid tuning",
+  "train": {
+    "n": 23226,
+    "ai": 11613,
+    "human": 11613,
+    "cells": {
+      "lccc/mono": 2713,
+      "reddit/cs": 450,
+      "reddit/mono": 450,
+      "weibo/cs": 2000,
+      "weibo/mono": 2000,
+      "xhs/cs": 543,
+      "xhs/mono": 3457
+    },
+    "ai_cells": {
+      "lccc/mono": 2713,
+      "reddit/cs": 450,
+      "reddit/mono": 450,
+      "weibo/cs": 2000,
+      "weibo/mono": 2000,
+      "xhs/cs": 543,
+      "xhs/mono": 3457
+    },
+    "ai_by_family": {
+      "Qwen": 1546,
+      "DeepSeek": 1545,
+      "GPT": 1163,
+      "Gemini": 1162,
+      "GLM": 1139,
+      "Hunyuan": 923,
+      "MiniMax": 922,
+      "Kimi": 916,
+      "Mistral": 896,
+      "Llama": 858,
+      "InternLM": 427,
+      "Gemma": 116
+    },
+    "ai_by_source": {
+      "openrouter": 7953,
+      "rednote": 1847,
+      "block_a": 1230,
+      "extra": 483,
+      "lccc_pool": 100
+    },
+    "deepseek_share_ai": 0.133
+  },
+  "n_dev": 14009,
+  "dev_labels": {
+    "human": 6207,
+    "ai": 7802
+  },
+  "input_sha256": {
+    "data/processed/v2/records.jsonl": "71f4c5a1dace5b9569160e099136b28e418f6da780e8a6e3a268881027429b3a",
+    "data/processed/v2/ai_openrouter.jsonl": "7c7488956260480090987ad88f41268c27d2c2b4e5ce673c8ca0ec07434e4803",
+    "data/processed/v2/ai_openrouter_supplement.jsonl": "52d438baa5158e256934674b8dbcc1d704d7dbfde2320a0b546d16548b3dcee8",
+    "data/processed/v2/cred.jsonl": "81b74e29d84a7749449c0a7d6150eb51d295e2d214445c73ec68cea770495071",
+    "models/trigram_kn.pkl": "769d9f221791b6da43302966ebd88d27d2303513144fdcc830d04ff790d6ce15"
+  },
+  "code_sha256": {
+    "scripts/run_levi_v2.py": "2ebd7246ab7121059925352701e8ec2404f8380f55d689f7dd9580ace740c6e4",
+    "scripts/v2_lab.py": "50e3368d5ddd815df560edd7f052ecab1a33ac2b868d555f3931b5ece330bde1",
+    "csdetect/__init__.py": "57da048f955cbb7b1f101b39c463cac58896e45b2928ef5f3d58bc0bf666663c",
+    "csdetect/codeswitch.py": "44f25dc596d83a850e232d5b8b4468142404146f5f3ce092b06ee47c464545ba",
+    "csdetect/data/__init__.py": "2ea106a8cdad2f2af5e6b3a2169a88ee715b2fc5bc22fd55f7ca25f77de56ca6",
+    "csdetect/data/blocks.py": "aaaaadab41dd230ec883da968d39c8b1b80e5ba5392a7cd005d0d9c9321fe8c2",
+    "csdetect/data/candidates.py": "f6c67b45bb83c0ef8de767ab399b555b9c60cb579b3d8a779d7dd2904e38b7c2",
+    "csdetect/data/filters.py": "23bfff80a2215d175c1f2d0dc339458c91682b05ca2b43c9deb67ca1e8010ebf",
+    "csdetect/data/loaders.py": "bad6deef1f5730791f77b9cb368d096c005553c6266797d6b2bfaf8f55f8fb07",
+    "csdetect/data/normalize.py": "5705cb949c53a3807badd50b9db141659958280c51a10bedede2f361395826e0",
+    "csdetect/data/prepared.py": "ffdf980173a3f4ed848119b5fe441bc3d8f8a03c5c3b15bc1097bf6d41b458ca",
+    "csdetect/data/stoplist.py": "ff8166c3c9f24666b7c4693256b26fb98fd06cf466959392fc187c1710fc88a8",
+    "csdetect/data/tokenizer.py": "350a48d404c35e7de3ee23263493892ef0864d19a89a80b7c49707c35df36f15",
+    "csdetect/detector/__init__.py": "b8d90830533ff2074cf776cbe1a3f4b45b9a16c5c867ecf4a217e8f37e580d1a",
+    "csdetect/detector/classifier.py": "b8f25a50d7c08f78fcd41f536bf83eb09e99b86c13d425bc9d447eed456dd0e4",
+    "csdetect/detector/features.py": "f50902c0fe2941101118ace34fa128ccf25f06be53119cdef52944b9c57ecc6e",
+    "csdetect/evaluation/__init__.py": "407b962a89580a707182a0c0b8cabf0aba67b4e260b3a8610dac451c74d22f72",
+    "csdetect/evaluation/agreement.py": "f66b11d53a0b56319747c87bc31943e5a8e4b51a1e0b780a2b9897b75bc71661",
+    "csdetect/evaluation/baselines.py": "b62db912af791da7ddb9d181308c055547841b35456c8116a6b707c994d2c25a",
+    "csdetect/evaluation/metrics.py": "11c50288aa9a4a6e19615d09bfff0f4a7e6c3d5b0cfbb42a8808fb5f544493a9",
+    "csdetect/evaluation/splits.py": "3e4f2bcab2c840e6f3120a84b63bb76df49e8dfb14672684cbe348c58af33692",
+    "csdetect/evaluation/stats.py": "3a3db079dc6c4fdc277d0dd9235778c03caf7b30318ebb9007aa3244eb0c6b50",
+    "csdetect/generation/__init__.py": "c0f2cee7b9a0483506a7c92c32046e42a0efdd7c1a0996aa6a197d0084e08f84",
+    "csdetect/generation/attack_prompts.py": "b7b3563cd9b7dfc74a3911daa7145286e1e9021f7dc5e902f040ece3fa17147e",
+    "csdetect/generation/clean.py": "db413571ee7bab3913ae64e58da8f935367747280a9aac261b18fa2ab884c815",
+    "csdetect/generation/generate.py": "ee1cd7ac766eb3353f20b81efc09378c6ea6dcd836771a60ef56775e8b7e1fd0",
+    "csdetect/generation/prompts.py": "9d9856df2296d9fbc210989e731a937856a015b4706bd8c80959d24812618235",
+    "csdetect/generation/server.py": "e335b05acf6b2b75f6f26f4ac5a0f6ae86c20b1213e7040c885dc0945bd32b03",
+    "csdetect/io.py": "7696bc510d3f9d1763dab96b175abc743554fcf5a614a3c24aaec5bfaa5b8acc",
+    "csdetect/levi/__init__.py": "8d21df8b9c6355716947519fe45f1674fb7b6d66f0605930e761335bba8b3fd8",
+    "csdetect/levi/classifier.py": "c13feb3a99871b254dbfb48acc6b84f35738330bfcc0e52202c22372b5522adf",
+    "csdetect/levi/experiments.py": "b3ed29832aa9eec1ddb5fb1cdac6f05cbdaaa7fbb8c41887c8271bbdc6d84234",
+    "csdetect/levi/features.py": "698f990378ca2e87c30a67fe974c14c7ddf738152b69c78b92a9989f011bdfaf",
+    "csdetect/lm/__init__.py": "5b8589e26d1de4bb2214871a9b917635b13a182acdea7c2ed240d4f77fb0ac69",
+    "csdetect/lm/surprisal.py": "ebc85cf62bc92d4e7f0e7fcca6c364b4eeb64687015f711356cb463fcb2cd40b",
+    "csdetect/lm/trigram.py": "adc78b1d8fe184171e5c707dec3051d185b407f4091e2eacb40830d7f656c580",
+    "csdetect/offtheshelf/__init__.py": "e52801aa29dbe733308e04166c533c92c9acddfe88a36c5af36e5641d3a2bbda",
+    "csdetect/offtheshelf/classifiers.py": "6df8800e6fd97a22d619429aace7ad50202b498606bba837e9e9840d5ea52dfc",
+    "csdetect/offtheshelf/token_stats.py": "76a7739c19cc59ae70ebfc188e4f8c001a46aa184a13aaba6d42e7efdd84d084",
+    "csdetect/offtheshelf/zero_shot.py": "bc3ee9902688344f037a6e0e1fe3e1cd198a0bdbc1f3e6c5e2ed8534e266f5c9",
+    "csdetect/schema.py": "2e85bf3d30319bf2c164502dc8b72f50274531d7979b37a976818dc32dad53ae"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "configurations": [
+    "length",
+    "format",
+    "english_share",
+    "G3",
+    "G1",
+    "G1+G2",
+    "G1+G2+G3"
+  ],
+  "train_id_sha256": "df7c01e14b4cd4d71fd9e9d058436cd17d40c1a64d7c2f528f27284081cd4b95",
+  "dev_id_sha256": "31b9dd5c0597c95af81fd7c79fd00e35895f7abe872abf16a12343168ce57d14"
+}

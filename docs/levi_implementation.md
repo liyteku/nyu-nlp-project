@@ -1,11 +1,12 @@
-# Levi: implementation and handoff (23 November 2026)
+# Levi: implementation and handoff (updated 30 November 2026)
 
 > **Where this code lives now.** When pull request #1 was merged (30 November 2026), the project's own detector had been built and run in `csdetect/detector/`, so this implementation moved to `csdetect/levi/` (`features.py`, `classifier.py`, `experiments.py`), with its tests in `tests/test_levi_detector.py` and its entry point `scripts/run_levi_experiments.py`. It needs scikit-learn and joblib (`pip install -r requirements-tested.txt`); without them its tests are skipped.
 
-Implemented from upstream snapshot c1b87f1 and integrated with main 9f9adaa (25 November). This is implementation progress,
-not evidence about detector quality. No real train/dev data or trained trigram LM
-was available. The test split has not been evaluated. Remaining group components
-are not represented as complete.
+Originally implemented from snapshot c1b87f1 and integrated with 9f9adaa. After the
+30 November merge, this code is an independent cross-check, not the implementation
+that produced the project's Run 2 tables. The v2 development cross-check uses the shared processed data and frozen LM.
+See `levi_v2_results.md` for the executed results and limits. See
+[comparison and handoff notes](levi_crosscheck.md) before comparing the two.
 
 ## What is ready
 
@@ -22,14 +23,35 @@ are not represented as complete.
 - Development score export for Gunn, AUROC diagnostics, input hashes and package versions.
   No threshold choice, final test, confidence interval or paired-test claim is made here.
 
-## Run
+## V2 development run (current workflow)
+
+Use `scripts/run_levi_v2.py` for the final project's data version:
+
+```sh
+python scripts/run_levi_v2.py --output cache/levi_v2_2026-11-30
+```
+
+This entry point calls the official `v2_lab.training_mix("balanced")`, keeps the
+same in-domain dev population, and accepts v2 mono/reply examples. It validates
+split membership, token availability, ID/group/exact-text separation and training
+generator holdouts. It does not require a human parent for every v2 AI note.
+It loads the shared frozen trigram LM and scores the stored tokens directly.
+It evaluates all seven configurations with fixed L2=.01, without tuning or test
+scoring. It exports logits and aggregate AUROC, including platform, condition and
+family breakdowns. Local scores remain in ignored `cache/`; aggregate reports are
+safe to review for submission. No main v2 outputs or model files are overwritten.
+Mixed source JSONL files contain test records; these are discarded at load time
+and never passed to feature extraction or a detector. Output directories must be
+new. No final weights are saved by this diagnostic runner.
+
+## Legacy Block A run
 
 From the repository root:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q
+.venv/bin/pip install -r requirements-tested.txt
+.venv/bin/python -m pytest tests/test_levi_detector.py tests/test_levi_runner.py -q
 .venv/bin/python scripts/run_levi_experiments.py \
   --train data/processed/train.jsonl --dev data/processed/dev.jsonl \
   --output results/levi-dev-001
@@ -50,7 +72,7 @@ For all ablations, add:
 
 The LM cache is JSON with `lm_id`, `training_description`, and `records` (an object
 keyed by record ID). Each record value contains `token_sha256` and `surprisals`.
-Compute the hash with `csdetect.detector.experiments.token_digest(tokens)`;
+Compute the hash with `csdetect.levi.experiments.token_digest(tokens)`;
 provide one finite nonnegative surprisal in bits per input token, without EOS.
 Document the LM training corpus and confirm it excludes evaluation groups.
 The hash checks token alignment, not the truth of the training description.
@@ -59,7 +81,7 @@ Alternatively, library callers can pass Lewis’s frozen `TrigramLM` directly to
 
 Outputs: `dev_scores.jsonl`, `dev_summary.csv`, `manifest.json`, and locally saved
 `models.joblib` (load only model files you trust). The manifest records detector source
-hashes; `requirements-tested.txt` records the exact tested environment. Scores increase
+hashes for `csdetect/levi/`, this runner and its shared input/feature helpers; `requirements-tested.txt` records the exact tested environment. Scores increase
 with AI probability. Gunn should consume the scores for the shared threshold,
 bootstrap and final evaluation workflow. Dev AUROC is diagnostic, not a final
 performance claim. Probes above .6 or below .4 are marked for review; small samples
@@ -83,7 +105,7 @@ need uncertainty analysis, and a flag alone does not prove a shortcut.
 - Exact-text/group checks do not replace upstream near-duplicate, author or thread checks.
 - `l2=.01` is an initial setting, not a tuned result. Any tuning belongs on dev only.
 
-## Dependencies from teammates
+## Inputs for the independent cross-check (original ownership plan)
 
 Lewis: frozen train/dev JSONL, normalization/tokenizer version, group/split manifest,
 near-duplicate checks; frozen LM or the cache above with training provenance.
@@ -93,5 +115,14 @@ Gunn: shared score/threshold/statistics integration and final test evaluation.
 Levi + bilingual team: annotation audit before changing language rules, inspect probe
 errors on dev, then freeze features/settings and generate the real ablation table.
 
-Until these inputs arrive, real ablation scores are pending. Synthetic fixtures in
-`tests/test_detector.py` validate software only; they are not a research dataset.
+The v2 package has now supplied the processed inputs and frozen LM. Synthetic fixtures in
+`tests/test_levi_detector.py` validate software only; they are not a research dataset.
+
+The example train/dev paths above are interface placeholders, not files distributed
+in Git. Run 2 stores human and AI blocks separately; v2 uses a wider sampling plan.
+This runner selects only Block A, zh-en, code-switched original/topic records and
+does not implement v2's balanced multi-platform sampling or generator holdouts.
+Agree on eligible record IDs before preparing inputs. Do not label a run of this
+script a replication of the complete v2 experiment. The main LM JSONL cache also
+needs a documented conversion to the token-hashed JSON format above; assigning
+hashes without verifying the tokens used for scoring does not prove alignment.

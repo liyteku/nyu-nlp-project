@@ -1,0 +1,61 @@
+{
+  "source_commit": "260c505d5d549cecdc31a92c7bd4fcf4d2cbf5b9",
+  "scope": "v2 input readiness; no detector fit or test scoring",
+  "core_manifest_verified_files": 100,
+  "both_archive_sha256_verified": true,
+  "training_selection": "v2_lab.training_mix balanced",
+  "train": {
+    "n": 23226,
+    "ai": 11613,
+    "human": 11613,
+    "cells": {
+      "lccc/mono": 2713,
+      "reddit/cs": 450,
+      "reddit/mono": 450,
+      "weibo/cs": 2000,
+      "weibo/mono": 2000,
+      "xhs/cs": 543,
+      "xhs/mono": 3457
+    },
+    "ai_cells": {
+      "lccc/mono": 2713,
+      "reddit/cs": 450,
+      "reddit/mono": 450,
+      "weibo/cs": 2000,
+      "weibo/mono": 2000,
+      "xhs/cs": 543,
+      "xhs/mono": 3457
+    },
+    "ai_by_family": {
+      "Qwen": 1546,
+      "DeepSeek": 1545,
+      "GPT": 1163,
+      "Gemini": 1162,
+      "GLM": 1139,
+      "Hunyuan": 923,
+      "MiniMax": 922,
+      "Kimi": 916,
+      "Mistral": 896,
+      "Llama": 858,
+      "InternLM": 427,
+      "Gemma": 116
+    },
+    "ai_by_source": {
+      "openrouter": 7953,
+      "rednote": 1847,
+      "block_a": 1230,
+      "extra": 483,
+      "lccc_pool": 100
+    },
+    "deepseek_share_ai": 0.133
+  },
+  "dev_n": 14009,
+  "train_id_sha256": "df7c01e14b4cd4d71fd9e9d058436cd17d40c1a64d7c2f528f27284081cd4b95",
+  "dev_id_sha256": "31b9dd5c0597c95af81fd7c79fd00e35895f7abe872abf16a12343168ce57d14",
+  "group_overlap": 0,
+  "exact_text_overlap": 0,
+  "missing_tokens": 0,
+  "lm_feature_smoke_samples": 32,
+  "lm_feature_smoke_passed": true,
+  "needs_adapter": "Legacy prepare restricts to Block A CS original/topic; v2 includes mono and reply. Preserve v2 selection explicitly."
+}
